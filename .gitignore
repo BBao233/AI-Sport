@@ -134,3 +134,14 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# WeChat Mini Program
+project.private.config.json
+miniprogram_npm/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# cloud functions
+cloudfunctions/node_modules/

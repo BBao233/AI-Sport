@@ -1,0 +1,84 @@
+<view class="page">
+  <view class="summary">
+    <view>
+      <view class="eyebrow">CAMPUS BUDDY</view>
+      <view class="title">找搭子</view>
+      <view class="subtitle">选择匹配模式，系统为你寻找正在校园内活跃的运动伙伴。</view>
+    </view>
+    <view class="online">
+      <view class="online-count">{{onlineCount}}</view>
+      <view class="online-label">在线</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">匹配模式</view>
+    <view class="mode-grid">
+      <block wx:for="{{modes}}" wx:key="key">
+        <view
+          class="mode-card {{mode === item.key ? 'is-active' : ''}} {{status === 'matching' ? 'is-disabled' : ''}}"
+          data-mode="{{item.key}}"
+          bindtap="selectMode"
+        >
+          <view class="mode-icon">{{item.icon}}</view>
+          <view class="mode-content">
+            <view class="mode-name">{{item.name}}</view>
+            <view class="mode-desc">{{item.desc}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="match-stage {{status}}">
+    <view class="pulse-wrap">
+      <view class="pulse-ring ring-one"></view>
+      <view class="pulse-ring ring-two"></view>
+      <view class="avatar-core {{status === 'matching' ? 'is-searching' : ''}}">
+        <text>{{coreText}}</text>
+      </view>
+    </view>
+
+    <view class="status-title">{{statusTitle}}</view>
+    <view class="status-desc">{{statusDesc}}</view>
+
+    <view wx:if="{{status === 'matching'}}" class="wait-box">
+      <view class="wait-item">
+        <view class="wait-value">{{waitSeconds}}s</view>
+        <view class="wait-label">已等待</view>
+      </view>
+      <view class="wait-divider"></view>
+      <view class="wait-item">
+        <view class="wait-value">{{timeoutSeconds}}s</view>
+        <view class="wait-label">超时退出</view>
+      </view>
+    </view>
+
+    <view wx:if="{{matchedUser}}" class="matched-user">
+      <view class="target-avatar">{{matchedUser.avatarText}}</view>
+      <view>
+        <view class="target-name">{{matchedUser.nickname}}</view>
+        <view class="target-meta">Lv.{{matchedUser.level}} · {{matchedUser.tagsText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button
+      wx:if="{{status !== 'matching'}}"
+      class="primary-btn"
+      hover-class="btn-hover"
+      bindtap="startMatch"
+    >
+      开始匹配
+    </button>
+    <button
+      wx:else
+      class="secondary-btn"
+      hover-class="btn-hover"
+      bindtap="cancelMatch"
+    >
+      取消匹配
+    </button>
+  </view>
+</view>

@@ -1,0 +1,64 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 48rpx 32rpx;
+  background: #f5f7fa;
+}
+
+.room-card {
+  padding: 42rpx 32rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 16rpx 44rpx rgba(15, 23, 42, 0.1);
+}
+
+.label {
+  color: #1890ff;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.title {
+  margin-top: 14rpx;
+  color: #172033;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.room-id {
+  margin-top: 24rpx;
+  padding: 20rpx;
+  color: #0f172a;
+  font-size: 28rpx;
+  word-break: break-all;
+  background: #f0f5ff;
+  border-radius: 12rpx;
+}
+
+.desc {
+  margin-top: 22rpx;
+  color: #64748b;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  margin-top: 36rpx;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 800;
+  background: #1890ff;
+  border-radius: 48rpx;
+}
+
+.back-btn::after {
+  border: none;
+}
+
+.btn-hover {
+  opacity: 0.86;
+}
