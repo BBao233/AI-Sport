@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 顶部搜索 -->
+  <view class="header">
+    <view class="search-box">
+      <view class="search-icon-wrap">
+        <text class="search-icon">⌕</text>
+      </view>
+      <input
+        class="search-input"
+        placeholder="搜索食堂或菜品名称"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+    </view>
+
+    <!-- 校区 Tab -->
+    <scroll-view class="campus-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="campus-tabs">
+        <view
+          class="campus-tab {{activeCampus === 'siming' ? 'campus-tab--active' : ''}}"
+          data-campus="siming"
+          bindtap="onCampusTap"
+        >思明校区</view>
+        <view
+          class="campus-tab {{activeCampus === 'xiangan' ? 'campus-tab--active' : ''}}"
+          data-campus="xiangan"
+          bindtap="onCampusTap"
+        >翔安校区</view>
+        <view
+          class="campus-tab {{activeCampus === 'zhangzhou' ? 'campus-tab--active' : ''}}"
+          data-campus="zhangzhou"
+          bindtap="onCampusTap"
+        >漳州校区</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <scroll-view class="food-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="food-list">
+
+      <view class="food-card">
+        <view class="food-img food-img--1">
+          <text class="food-img-label">图</text>
+        </view>
+        <view class="food-body">
+          <text class="food-name">闽南卤面</text>
+          <text class="food-canteen">勤业餐厅 · 面食档口</text>
+          <view class="food-footer">
+            <text class="food-calories">约 420 千卡</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="food-card">
+        <view class="food-img food-img--2">
+          <text class="food-img-label">图</text>
+        </view>
+        <view class="food-body">
+          <text class="food-name">清蒸鲈鱼</text>
+          <text class="food-canteen">芙蓉餐厅 · 海鲜窗口</text>
+          <view class="food-footer">
+            <text class="food-calories">约 180 千卡</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="food-card">
+        <view class="food-img food-img--3">
+          <text class="food-img-label">图</text>
+        </view>
+        <view class="food-body">
+          <text class="food-name">咖喱鸡饭</text>
+          <text class="food-canteen">南光餐厅 · 快餐档口</text>
+          <view class="food-footer">
+            <text class="food-calories">约 550 千卡</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="food-card">
+        <view class="food-img food-img--4">
+          <text class="food-img-label">图</text>
+        </view>
+        <view class="food-body">
+          <text class="food-name">杂粮饭拼盘</text>
+          <text class="food-canteen">东苑食堂 · 轻食窗口</text>
+          <view class="food-footer">
+            <text class="food-calories">约 320 千卡</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="list-footer">
+        <text class="list-footer-text">— 以上为模拟数据，仅供排版预览 —</text>
+      </view>
+
+    </view>
+  </scroll-view>
+</view>

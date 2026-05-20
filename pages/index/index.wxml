@@ -1,0 +1,43 @@
+<view class="page">
+  <!-- 未开始：引导区 -->
+  <block wx:if="{{!isDetecting}}">
+    <view class="hero">
+      <text class="title">AI 动作捕捉</text>
+      <text class="desc">开启摄像头，实时识别运动姿态与动作规范</text>
+    </view>
+    <button class="primary-btn" bindtap="onStartCapture" loading="{{connecting}}" disabled="{{connecting}}">
+      开始检测
+    </button>
+    <text class="hint-text">请允许使用摄像头权限</text>
+  </block>
+
+  <!-- 检测中：摄像头 + 骨架画布 -->
+  <block wx:else>
+    <view class="camera-wrapper">
+      <camera
+        id="camera"
+        class="camera"
+        device-position="front"
+        flash="off"
+        frame-size="medium"
+        binderror="onCameraError"
+      />
+      <canvas type="2d" id="poseCanvas" class="pose-canvas"></canvas>
+    </view>
+
+    <view class="detect-panel">
+      <view class="status-row">
+        <text class="status-label">状态</text>
+        <text class="status-value">{{statusText}}</text>
+      </view>
+      <view class="status-row" wx:if="{{lastCount > 0}}">
+        <text class="status-label">计数</text>
+        <text class="status-value">{{lastCount}} 次</text>
+      </view>
+      <view class="feedback-row" wx:if="{{lastFeedback}}">
+        <text class="feedback-text">{{lastFeedback}}</text>
+      </view>
+      <button class="stop-btn" bindtap="onStopCapture">停止检测</button>
+    </view>
+  </block>
+</view>

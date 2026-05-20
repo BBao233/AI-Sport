@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="room-card">
+    <view class="label">ROOM</view>
+    <view class="title">已进入匹配房间</view>
+    <view class="room-id">{{roomId}}</view>
+    <view class="desc">这里可以继续接入聊天、约练打卡、语音或组队任务等功能。</view>
+    <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
+  </view>
+</view>
