@@ -1,0 +1,24 @@
+<view class="page">
+  <view class="lead">
+    <view class="lead-title">提醒设置</view>
+    <view class="lead-desc">只推你真正用得上的消息，随时可关。</view>
+  </view>
+  <view class="push-card">
+    <view class="push-card-title">消息推送</view>
+    <view class="push-row">
+      <view class="push-left">
+        <view class="push-mark">练</view>
+        <text class="push-label">运动提醒</text>
+      </view>
+      <switch checked="{{pushSport}}" bindchange="onPushSportChange" color="#2c7a6b" />
+    </view>
+    <view class="push-divider"></view>
+    <view class="push-row">
+      <view class="push-left">
+        <view class="push-mark">约</view>
+        <text class="push-label">找搭子消息提醒</text>
+      </view>
+      <switch checked="{{pushPartner}}" bindchange="onPushPartnerChange" color="#2c7a6b" />
+    </view>
+  </view>
+</view>

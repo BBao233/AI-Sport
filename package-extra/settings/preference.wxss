@@ -1,0 +1,70 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28rpx 32rpx calc(42rpx + env(safe-area-inset-bottom));
+  background: #f6f5f1;
+}
+
+.lead {
+  margin-bottom: 20rpx;
+  padding: 4rpx 4rpx 8rpx;
+}
+
+.lead-title {
+  color: #2c2a26;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.lead-desc {
+  margin-top: 10rpx;
+  color: #8a857c;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+  background: #fff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
+}
+
+.card-title {
+  display: block;
+  color: #2c2a26;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.card-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.chip {
+  padding: 14rpx 26rpx;
+  color: #6f6a62;
+  font-size: 26rpx;
+  background: #f6f5f1;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 999rpx;
+}
+
+.chip--on {
+  color: #fff;
+  font-weight: 700;
+  background: #2c7a6b;
+  border-color: #2c7a6b;
+}
