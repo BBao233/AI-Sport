@@ -1,0 +1,165 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  background: #f6f5f1;
+}
+
+.intro,
+.card {
+  background: #ffffff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
+}
+
+.intro {
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  color: #2c2a26;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.intro-desc {
+  margin-top: 10rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.card {
+  padding: 28rpx 24rpx;
+}
+
+.field + .field {
+  margin-top: 24rpx;
+}
+
+.label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: #2c2a26;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.input,
+.textarea,
+.picker-value {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20rpx 22rpx;
+  color: #2c2a26;
+  font-size: 28rpx;
+  background: #f6f5f1;
+  border-radius: 16rpx;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+}
+
+.picker-card {
+  padding: 18rpx;
+  background: #f6f5f1;
+  border-radius: 16rpx;
+}
+
+.picker-label {
+  display: block;
+  color: #8a857c;
+  font-size: 22rpx;
+}
+
+.picker-card .picker-value {
+  display: block;
+  margin-top: 8rpx;
+  padding: 0;
+  color: #2c2a26;
+  font-size: 28rpx;
+  font-weight: 700;
+  background: transparent;
+}
+
+.textarea {
+  min-height: 140rpx;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.chip,
+.tag-item {
+  padding: 14rpx 22rpx;
+  color: #6f6a62;
+  font-size: 24rpx;
+  background: #f6f5f1;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 999rpx;
+}
+
+.chip--active {
+  color: #ffffff;
+  font-weight: 700;
+  background: #2c7a6b;
+  border-color: #2c7a6b;
+}
+
+.tag-input-row {
+  display: flex;
+  gap: 10rpx;
+  margin-bottom: 12rpx;
+}
+
+.tag-input {
+  flex: 1;
+}
+
+.tag-add {
+  display: flex;
+  flex: 0 0 120rpx;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 700;
+  background: #2c7a6b;
+  border-radius: 999rpx;
+}
+
+.tag-item {
+  color: #2c7a6b;
+  background: #eef6f3;
+  border-color: #eef6f3;
+}
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  margin: 28rpx 0 0;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+  background: #2c7a6b;
+  border-radius: 999rpx;
+}
+
+.submit-btn--disabled,
+.submit-btn[disabled] {
+  opacity: 0.55;
+  background: #b8b2a8;
+}
+
+.btn-hover {
+  opacity: 0.88;
+}

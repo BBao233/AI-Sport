@@ -1,0 +1,9 @@
+<view wx:if="{{show}}" class="mask" catchtouchmove="noop">
+  <view class="sheet" catchtap="noop">
+    <view class="mark">证</view>
+    <view class="title">找搭子需要确认学生身份</view>
+    <view class="desc">这是校园功能，需要确认你是在校学生。信息只做一次性验证，不会公开，也不会挪作他用。</view>
+    <button class="primary-btn" hover-class="btn-hover" bindtap="onConfirmTap">去验证</button>
+    <view class="ghost-btn" bindtap="onCloseTap">稍后再说</view>
+  </view>
+</view>

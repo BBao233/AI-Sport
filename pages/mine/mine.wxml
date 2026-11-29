@@ -1,14 +1,143 @@
 <view class="page">
   <view class="profile-card">
-    <image class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <view class="avatar">{{userInfo.avatarText || '登'}}</view>
     <view class="profile-info">
-      <text class="nickname">{{nickName}}</text>
-      <text class="subtitle">个人主页</text>
+      <!-- 已登录：显示昵称与掩码手机号；未登录：显示未登录文案 -->
+      <text class="nickname">{{userInfo.isLoggedIn ? userInfo.nickname : '未登录'}}</text>
+      <text wx:if="{{userInfo.isLoggedIn}}" class="phone-text">{{userInfo.phoneMasked}}</text>
+      <text wx:else class="phone-text phone-text--guest">登录后可记录训练、找搭子</text>
+      <view class="profile-tags">
+        <text class="profile-tag">{{targetLabel}}</text>
+        <text class="profile-tag profile-tag--quiet">{{activityLabel}}</text>
+      </view>
     </view>
   </view>
-  <view class="menu-list">
-    <view class="menu-item" bindtap="onGoQa">AI教练答疑</view>
-    <view class="menu-item" bindtap="onMenuTap" data-type="record">运动记录</view>
-    <view class="menu-item" bindtap="onMenuTap" data-type="setting">设置</view>
+
+  <view class="account-card">
+    <view class="account-row">
+      <text class="account-label">登录</text>
+      <text class="account-value {{userInfo.isLoggedIn ? 'account-value--ok' : ''}}">{{userInfo.isLoggedIn ? '已登录' : '未登录'}}</text>
+    </view>
+    <view class="account-row">
+      <text class="account-label">学生身份</text>
+      <text class="account-value account-value--{{studentVerifyMeta.tone}}">{{studentVerifyMeta.label}}</text>
+    </view>
+    <view class="account-desc">{{studentVerifyMeta.desc}}</view>
+    <!-- 未登录：去登录；已登录：退出登录 -->
+    <button
+      wx:if="{{!userInfo.isLoggedIn}}"
+      class="login-btn"
+      bindtap="onLoginTap"
+      hover-class="btn-hover"
+    >去登录</button>
+    <block wx:else>
+      <button
+        wx:if="{{studentVerifyMeta.status !== 'verified'}}"
+        class="verify-btn"
+        bindtap="onGoVerify"
+        hover-class="btn-hover"
+      >去验证学生身份</button>
+      <button
+        wx:else
+        class="ghost-btn"
+        bindtap="onGoVerify"
+        hover-class="btn-hover"
+      >查看验证信息</button>
+      <button class="logout-btn" hover-class="btn-hover" bindtap="onLogoutTap">退出登录</button>
+    </block>
   </view>
+
+  <view class="status-panel">
+    <view class="status-item">
+      <text class="status-value">{{weekTraining}}</text>
+      <text class="status-label">本周训练</text>
+    </view>
+    <view class="status-item">
+      <text class="status-value">{{mealRecords}}</text>
+      <text class="status-label">饮食记录</text>
+    </view>
+    <view class="status-item">
+      <text class="status-value">{{buddyInvites}}</text>
+      <text class="status-label">搭子邀约</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">这周的目标</view>
+    <view class="goal-card" bindtap="onMenuTap" data-type="campus">
+      <view>
+        <text class="goal-title">{{goalTitle}}</text>
+        <text class="goal-desc">{{goalDesc}} 点这里改天数。</text>
+      </view>
+      <view class="goal-progress">
+        <text class="goal-progress-value">{{goalProgress}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">常用</view>
+    <view class="menu-list">
+      <view class="menu-row" bindtap="onGoQa">
+        <text class="menu-emoji">💬</text>
+        <view class="menu-copy">
+          <text class="menu-title">运动教练</text>
+          <text class="menu-desc">有问题随时问</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-row" bindtap="onGoNutrition">
+        <text class="menu-emoji">🥗</text>
+        <view class="menu-copy">
+          <text class="menu-title">饮食记录</text>
+          <text class="menu-desc">看看今天吃了多少</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-row" bindtap="onMenuTap" data-type="training-record">
+        <text class="menu-emoji">🏋</text>
+        <view class="menu-copy">
+          <text class="menu-title">训练记录</text>
+          <text class="menu-desc">看看这周练了多少</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-row" bindtap="onMenuTap" data-type="student-verify">
+        <text class="menu-emoji">🎓</text>
+        <view class="menu-copy">
+          <text class="menu-title">学生验证</text>
+          <text class="menu-desc">验证后可找搭子</text>
+        </view>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="setting-list">
+    <view class="setting-item" bindtap="onMenuTap" data-type="campus">
+      <text>校区与运动频率</text>
+      <text class="setting-value">{{campusActivityText}} ›</text>
+    </view>
+    <view class="setting-item" bindtap="onMenuTap" data-type="notice">
+      <text>提醒设置</text>
+      <text class="setting-value">轻提醒 ›</text>
+    </view>
+    <view class="setting-item" bindtap="onMenuTap" data-type="feedback">
+      <text>反馈与建议</text>
+      <text class="setting-value">去填写 ›</text>
+    </view>
+  </view>
+
+  <view class="version-foot">版本 {{appVersion}} · {{appVersionName}}</view>
 </view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

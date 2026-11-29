@@ -1,8 +1,39 @@
 {
   "compileType": "miniprogram",
-  "libVersion": "trial",
+  "libVersion": "3.4.0",
+  "projectname": "AI体育",
+  "description": "AI体育小程序 v1.1.0",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "value": ".md",
+        "type": "suffix"
+      },
+      {
+        "value": ".pdf",
+        "type": "suffix"
+      },
+      {
+        "value": ".log",
+        "type": "suffix"
+      },
+      {
+        "value": ".env",
+        "type": "suffix"
+      },
+      {
+        "value": "server",
+        "type": "folder"
+      },
+      {
+        "value": "services",
+        "type": "folder"
+      },
+      {
+        "value": "_merge_tmp",
+        "type": "folder"
+      }
+    ],
     "include": []
   },
   "setting": {
@@ -20,7 +51,7 @@
     },
     "compileWorklet": false,
     "uglifyFileName": false,
-    "uploadWithSourceMap": true,
+    "uploadWithSourceMap": false,
     "packNpmManually": false,
     "minifyWXSS": true,
     "minifyWXML": true,

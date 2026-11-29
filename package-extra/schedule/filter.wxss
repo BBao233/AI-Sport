@@ -1,0 +1,150 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 28rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  background: #f6f5f1;
+}
+
+.intro,
+.card {
+  background: #ffffff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
+}
+
+.intro {
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.intro-title {
+  color: #2c2a26;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.intro-desc {
+  margin-top: 10rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.55;
+}
+
+.card {
+  padding: 8rpx 24rpx 28rpx;
+}
+
+.section + .section {
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #f0eeea;
+}
+
+.section-title {
+  margin-bottom: 16rpx;
+  color: #2c2a26;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.field-label {
+  margin-bottom: 12rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+}
+
+.field-label--spaced {
+  margin-top: 18rpx;
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+}
+
+.picker-card {
+  padding: 18rpx;
+  background: #f6f5f1;
+  border-radius: 16rpx;
+}
+
+.picker-label {
+  display: block;
+  color: #8a857c;
+  font-size: 22rpx;
+}
+
+.picker-value {
+  display: block;
+  margin-top: 8rpx;
+  color: #2c2a26;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.chip {
+  padding: 14rpx 22rpx;
+  color: #6f6a62;
+  font-size: 24rpx;
+  background: #f6f5f1;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 999rpx;
+}
+
+.chip--active {
+  color: #ffffff;
+  font-weight: 700;
+  background: #2c7a6b;
+  border-color: #2c7a6b;
+}
+
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 140rpx;
+  padding: 20rpx 22rpx;
+  color: #2c2a26;
+  font-size: 28rpx;
+  background: #f6f5f1;
+  border-radius: 16rpx;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 12rpx;
+  margin-top: 28rpx;
+}
+
+.ghost-btn,
+.primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  margin: 0;
+  font-size: 28rpx;
+  font-weight: 700;
+  border-radius: 999rpx;
+}
+
+.ghost-btn {
+  color: #6f6a62;
+  background: #f0eeea;
+}
+
+.primary-btn {
+  color: #ffffff;
+  background: #2c7a6b;
+}
+
+.btn-hover {
+  opacity: 0.88;
+}

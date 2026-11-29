@@ -1,0 +1,119 @@
+<view class="page">
+  <view class="hero hero--{{status}}">
+    <view class="hero-badge">{{verifyMeta.label}}</view>
+    <view class="hero-title">学生身份验证</view>
+    <view class="hero-desc">{{verifyMeta.desc}}</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">隐私承诺</view>
+    <view class="promise-item">仅用于确认在校学生身份，解锁找搭子功能</view>
+    <view class="promise-item">验证材料不会公开展示，也不会用于其他商业用途</view>
+    <view class="promise-item">这是一次性验证，通过后长期有效</view>
+  </view>
+
+  <!-- 已通过：展示验证成功 + 解除绑定 -->
+  <view wx:if="{{status === 'verified'}}" class="card success-card">
+    <view class="success-icon">✓</view>
+    <view class="success-title">验证成功</view>
+    <view class="success-desc">学生身份已通过，可以找搭子、组局了</view>
+    <button class="unbind-btn" bindtap="onUnbindTap" hover-class="unbind-btn--hover">解除绑定</button>
+  </view>
+
+  <!-- 审核中：提示并禁用操作 -->
+  <view wx:elif="{{status === 'pending'}}" class="card">
+    <view class="pending-panel">
+      <view class="pending-title">审核中</view>
+      <view class="pending-desc">
+        材料已提交。正式环境会由人工审核；现在可以先按演示通过，继续试用找搭子。
+      </view>
+      <button
+        wx:if="{{showDevTools}}"
+        class="primary-btn demo-pass-btn"
+        bindtap="onDemoApprove"
+      >演示通过</button>
+    </view>
+
+    <view class="method-card method-card--disabled">
+      <view class="method-head">
+        <view class="method-icon method-icon--blue">闪</view>
+        <view>
+          <view class="method-name">云闪付大学生认证</view>
+          <view class="method-desc">跳转云闪付完成大学生身份认证</view>
+        </view>
+      </view>
+      <view class="method-action method-action--disabled">审核中不可操作</view>
+    </view>
+
+    <view class="method-card method-card--photo method-card--disabled">
+      <view class="method-head">
+        <view class="method-icon method-icon--green">证</view>
+        <view>
+          <view class="method-name">上传实体学生证</view>
+          <view class="method-desc">拍摄或上传学生证照片，人工审核</view>
+        </view>
+      </view>
+      <view wx:if="{{photoPath}}" class="photo-preview">
+        <image class="photo-image" src="{{photoPath}}" mode="aspectFill" />
+      </view>
+      <view class="photo-actions">
+        <button class="ghost-btn photo-action-btn" disabled>选择照片</button>
+        <button class="primary-btn photo-action-btn" disabled>提交审核</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未验证：显示可操作按钮 -->
+  <view wx:else class="card">
+    <view class="card-title">验证方式（任选其一）</view>
+
+    <view class="method-card" bindtap="onUnionPayTap">
+      <view class="method-head">
+        <view class="method-icon method-icon--blue">闪</view>
+        <view>
+          <view class="method-name">云闪付大学生认证</view>
+          <view class="method-desc">跳转云闪付完成大学生身份认证</view>
+        </view>
+      </view>
+      <view class="method-action">去认证</view>
+    </view>
+
+    <view class="method-card method-card--photo">
+      <view class="method-head">
+        <view class="method-icon method-icon--green">证</view>
+        <view>
+          <view class="method-name">上传实体学生证</view>
+          <view class="method-desc">拍摄或上传学生证照片，人工审核</view>
+        </view>
+      </view>
+
+      <view wx:if="{{photoPath}}" class="photo-preview">
+        <image class="photo-image" src="{{photoPath}}" mode="aspectFill" />
+      </view>
+
+      <view class="photo-actions">
+        <button class="ghost-btn photo-action-btn" bindtap="onChoosePhoto">选择照片</button>
+        <button class="primary-btn photo-action-btn" bindtap="onSubmitPhoto">提交审核</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="dev-card" wx:if="{{showDevTools}}">
+    <view class="dev-title">开发调试</view>
+    <view class="dev-row">
+      <text class="dev-label">模拟审核通过</text>
+      <switch checked="{{mockApproved}}" bindchange="onMockApproveChange" color="#2c7a6b" />
+    </view>
+  </view>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

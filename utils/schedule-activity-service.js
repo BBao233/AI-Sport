@@ -612,7 +612,7 @@ function resolvePlazaEmptyState(options = {}) {
   if (keyword) {
     return {
       reason: 'search',
-      emoji: '🔎',
+      mark: '搜',
       title: `没有找到「${keyword}」相关的局`,
       desc: appendOnlineHint('换个关键词试试，或者清掉搜索再逛逛', onlineCount),
       primaryAction: 'clearSearch',
@@ -625,7 +625,7 @@ function resolvePlazaEmptyState(options = {}) {
   if (advancedFilterActive) {
     return {
       reason: 'filter',
-      emoji: '🎯',
+      mark: '筛',
       title: '当前筛选太窄了',
       desc: appendOnlineHint('取消精准筛选，或改改条件再找一轮', onlineCount),
       primaryAction: 'clearFilter',
@@ -638,7 +638,7 @@ function resolvePlazaEmptyState(options = {}) {
   if (plazaCampus !== 'all' || plazaSport !== 'all' || plazaSort === 'today') {
     return {
       reason: 'chip',
-      emoji: '📍',
+      mark: '空',
       title: '这个条件下暂时没有局',
       desc: appendOnlineHint('重置校区、项目或「只看今天」后再看看', onlineCount),
       primaryAction: 'resetChips',
@@ -650,7 +650,7 @@ function resolvePlazaEmptyState(options = {}) {
 
   return {
     reason: 'default',
-    emoji: '🏃',
+    mark: '约',
     title: '这会儿还没有合适的局',
     desc: appendOnlineHint('自己发一个等人来 +1，或者去马上约找现在有空的人', onlineCount),
     primaryAction: 'create',

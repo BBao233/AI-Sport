@@ -1,24 +1,16 @@
-// app.js
 App({
   onLaunch() {
-    // 展示本地存储能力
-    const logs = wx.getStorageSync('logs') || []
-    logs.unshift(Date.now())
-    wx.setStorageSync('logs', logs)
+    const authService = require('./utils/auth-service')
+    authService.applySessionToApp(this)
 
-    // 登录
     wx.login({
-      success: res => {
-        // 发送 res.code 到后台换取 openId, sessionKey, unionId
-      }
+      success: () => {},
     })
   },
   globalData: {
-    userInfo: {
-      id: 'u_1001',
-      nickname: '同学',
-      level: 12,
-      tags: ['跑步', '健身', '篮球'],
-    },
+    userInfo: null,
+    // 业务版本；上传微信时请与开发者工具填写的版本保持一致
+    appVersion: '1.1.0',
+    appVersionName: '找搭子体验改进',
   },
 })

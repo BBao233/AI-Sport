@@ -1,0 +1,78 @@
+<view class="page">
+  <block wx:if="{{roomMissing}}">
+    <view class="room-empty">
+      <view class="room-empty-mark">失</view>
+      <view class="room-empty-title">房间信息丢失</view>
+      <view class="room-empty-desc">可能是匹配已取消，或本地会话已清理。请返回找搭子重新匹配或进入组局。</view>
+      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="room-header">
+      <view class="partner-row">
+        <view class="partner-avatar">{{matchedUser.avatarText || (isGroup ? '群' : '搭')}}</view>
+        <view class="partner-copy">
+          <text class="partner-name">{{isGroup ? (activityTitle || '组局群聊') : (matchedUser.nickname || '运动搭子')}}</text>
+          <text class="partner-meta">
+            {{isGroup ? (memberCount + '/' + maxMembers + ' 人 · ' + (location || campus || '待定地点')) : ((goal || '运动') + ' · ' + (campus || '校区') + ' · ' + (matchKind === 'instant' ? '即时' : '预约'))}}
+          </text>
+        </view>
+      </view>
+      <text class="room-id">{{isGroup ? '组局群聊' : '一对一聊天'}}</text>
+    </view>
+
+    <view wx:if="{{isGroup && groupMembers.length}}" class="member-strip">
+      <text wx:for="{{groupMembers}}" wx:key="id" class="member-chip">{{item.avatarText}}</text>
+      <text class="member-strip-text">{{memberCount}} 人已加入</text>
+    </view>
+
+    <view class="tab-row">
+      <view class="tab {{activeTab === 'chat' ? 'tab--active' : ''}}" data-tab="chat" bindtap="switchTab">聊天约见</view>
+      <view class="tab {{activeTab === 'contact' ? 'tab--active' : ''}}" data-tab="contact" bindtap="switchTab">留联系方式</view>
+    </view>
+
+    <block wx:if="{{activeTab === 'chat'}}">
+      <scroll-view class="chat-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+        <block wx:for="{{messages}}" wx:key="id">
+          <view class="msg msg--{{item.role}}">
+            <text wx:if="{{item.role === 'partner' && item.senderName}}" class="msg-name">{{item.senderName}}</text>
+            <text class="msg-text">{{item.content}}</text>
+          </view>
+        </block>
+        <view id="room-bottom"></view>
+      </scroll-view>
+      <view class="chat-input-row">
+        <input class="chat-input" placeholder="约时间、地点…" value="{{draft}}" bindinput="onDraftInput" confirm-type="send" bindconfirm="sendMessage" />
+        <view class="send-btn {{canSend ? 'send-btn--active' : ''}}" bindtap="sendMessage">发送</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="contact-panel">
+        <text class="contact-title">自行交换联系方式</text>
+        <text class="contact-desc">不想在聊天里反复确认时，可以直接留微信或手机号。</text>
+        <view class="contact-field">
+          <text class="field-label">我的联系方式</text>
+          <input class="field-input" placeholder="微信号 / 手机号" value="{{myContact}}" bindinput="onContactInput" />
+        </view>
+        <view class="contact-field">
+          <text class="field-label">对方联系方式</text>
+          <view class="partner-contact">{{partnerContact || '匹配后可见'}}</view>
+        </view>
+        <button class="copy-btn" bindtap="copyContact">复制对方联系方式</button>
+      </view>
+    </block>
+
+    <view class="room-actions">
+      <button
+        wx:if="{{canLeaveGroup}}"
+        class="leave-btn"
+        hover-class="btn-hover"
+        bindtap="onLeaveGroupTap"
+      >退出组局</button>
+      <button class="topic-btn" hover-class="btn-hover" bindtap="goDailyTopic">聊聊今日话题</button>
+      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
+    </view>
+  </block>
+</view>

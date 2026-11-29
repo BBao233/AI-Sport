@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "学生身份验证",
+  "navigationBarBackgroundColor": "#f6f5f1",
+  "backgroundColor": "#f6f5f1",
+  "usingComponents": {
+    "login-modal": "/components/login-modal/login-modal",
+    "student-verify-modal": "/components/student-verify-modal/student-verify-modal"
+  }
+}
