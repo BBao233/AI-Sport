@@ -776,8 +776,8 @@
 }
 
 .mine-status--open {
-  color: #0f766e;
-  background: #ecfdf5;
+  color: #2c7a6b;
+  background: #eef6f3;
 }
 
 .mine-status--full {
@@ -786,8 +786,8 @@
 }
 
 .mine-status--ended {
-  color: #64748b;
-  background: #f1f5f9;
+  color: #8a857c;
+  background: #f0eeea;
 }
 
 .mine-actions {

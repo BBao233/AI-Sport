@@ -1,0 +1,128 @@
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 30rpx 28rpx calc(42rpx + env(safe-area-inset-bottom));
+  background: #f6f5f1;
+}
+
+.hero,
+.rule-card,
+.safety-panel,
+.action-panel {
+  background: #ffffff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
+}
+
+.hero {
+  padding: 28rpx;
+}
+
+.eyebrow {
+  display: block;
+  color: #2c7a6b;
+  font-size: 21rpx;
+  font-weight: 800;
+}
+
+.title,
+.rule-title,
+.panel-title {
+  display: block;
+  color: #2c2a26;
+  font-weight: 800;
+}
+
+.title {
+  margin-top: 12rpx;
+  font-size: 40rpx;
+  line-height: 1.32;
+}
+
+.desc,
+.rule-desc,
+.panel-desc {
+  display: block;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.58;
+}
+
+.desc {
+  margin-top: 12rpx;
+}
+
+.rule-list {
+  margin-top: 18rpx;
+}
+
+.rule-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+  padding: 20rpx;
+}
+
+.rule-index {
+  display: flex;
+  flex: 0 0 52rpx;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  color: #ffffff;
+  font-size: 24rpx;
+  font-weight: 800;
+  background: #2c7a6b;
+  border-radius: 20rpx;
+}
+
+.rule-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.rule-title {
+  font-size: 27rpx;
+}
+
+.rule-desc {
+  margin-top: 7rpx;
+  font-size: 23rpx;
+}
+
+.safety-panel,
+.action-panel {
+  margin-top: 18rpx;
+  padding: 24rpx;
+}
+
+.panel-title {
+  font-size: 29rpx;
+}
+
+.panel-desc {
+  margin-top: 10rpx;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14rpx;
+  min-height: 78rpx;
+  color: #2c2a26;
+  font-size: 25rpx;
+  border-bottom: 1rpx solid #ebe8e2;
+}
+
+.action-row:last-child {
+  border-bottom: none;
+}
+
+.action-value {
+  color: #2c7a6b;
+  font-size: 23rpx;
+  font-weight: 800;
+}

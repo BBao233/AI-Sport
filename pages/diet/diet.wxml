@@ -1,102 +1,216 @@
 <view class="page">
-  <!-- 顶部搜索 -->
   <view class="header">
-    <view class="search-box">
-      <view class="search-icon-wrap">
-        <text class="search-icon">⌕</text>
+    <view class="intro">
+      <view>
+        <text class="kicker">饮食</text>
+        <text class="title">吃了什么？</text>
+        <text class="subtitle">随便写，缺的我帮你估</text>
       </view>
-      <input
-        class="search-input"
-        placeholder="搜索食堂或菜品名称"
-        placeholder-class="search-placeholder"
-        confirm-type="search"
-        bindinput="onSearchInput"
-        bindconfirm="onSearch"
-      />
+      <view class="goal-chip" bindtap="goNutrition">我的记录</view>
     </view>
 
-    <!-- 校区 Tab -->
-    <scroll-view class="campus-scroll" scroll-x enhanced show-scrollbar="{{false}}">
-      <view class="campus-tabs">
-        <view
-          class="campus-tab {{activeCampus === 'siming' ? 'campus-tab--active' : ''}}"
-          data-campus="siming"
-          bindtap="onCampusTap"
-        >思明校区</view>
-        <view
-          class="campus-tab {{activeCampus === 'xiangan' ? 'campus-tab--active' : ''}}"
-          data-campus="xiangan"
-          bindtap="onCampusTap"
-        >翔安校区</view>
-        <view
-          class="campus-tab {{activeCampus === 'zhangzhou' ? 'campus-tab--active' : ''}}"
-          data-campus="zhangzhou"
-          bindtap="onCampusTap"
-        >漳州校区</view>
-      </view>
-    </scroll-view>
+    <view wx:if="{{isLoggedIn && todaySummary.targetKcal}}" class="today-bar">
+      <text class="today-label">今天已记</text>
+      <text class="today-value">{{todaySummary.kcal}}</text>
+      <text class="today-target">/ {{todaySummary.targetKcal}} kcal</text>
+    </view>
+
+    <view class="mode-tabs">
+      <view
+        class="mode-tab {{recordMode === 'campus' ? 'mode-tab--active' : ''}}"
+        data-mode="campus"
+        bindtap="switchRecordMode"
+      >食堂选餐</view>
+      <view
+        class="mode-tab {{recordMode === 'manual' ? 'mode-tab--active' : ''}}"
+        data-mode="manual"
+        bindtap="switchRecordMode"
+      >自己记</view>
+    </view>
   </view>
 
-  <!-- 菜品列表 -->
-  <scroll-view class="food-scroll" scroll-y enhanced show-scrollbar="{{false}}">
-    <view class="food-list">
+  <block wx:if="{{recordMode === 'manual'}}">
+    <view class="manual-panel">
+      <view class="manual-lead">
+        <text class="manual-title">自由记录一餐</text>
+        <text class="manual-desc">菜名、热量、随口描述都行，缺的我来补</text>
+      </view>
 
-      <view class="food-card">
-        <view class="food-img food-img--1">
-          <text class="food-img-label">图</text>
+      <view class="meal-key-row">
+        <block wx:for="{{mealChoices}}" wx:key="key">
+          <view
+            class="meal-key {{activeMealKey === item.key ? 'meal-key--active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="selectMealKey"
+          >{{item.label}}</view>
+        </block>
+      </view>
+
+      <view class="manual-form">
+        <input
+          class="wide-input"
+          placeholder="吃了什么，如 黄焖鸡、半个汉堡"
+          value="{{manualMeal.name}}"
+          data-field="name"
+          bindinput="onManualInput"
+        />
+        <textarea
+          class="note-input"
+          maxlength="120"
+          placeholder="补充说明（选填）：外卖、半份、加了蛋、少饭…"
+          value="{{manualMeal.note}}"
+          data-field="note"
+          bindinput="onManualInput"
+        />
+
+        <view class="macro-form macro-form--open">
+          <input class="mini-input" type="number" placeholder="热量" value="{{manualMeal.kcal}}" data-field="kcal" bindinput="onManualInput" />
+          <input class="mini-input" type="number" placeholder="蛋白" value="{{manualMeal.protein}}" data-field="protein" bindinput="onManualInput" />
+          <input class="mini-input" type="number" placeholder="碳水" value="{{manualMeal.carb}}" data-field="carb" bindinput="onManualInput" />
+          <input class="mini-input" type="number" placeholder="脂肪" value="{{manualMeal.fat}}" data-field="fat" bindinput="onManualInput" />
         </view>
-        <view class="food-body">
-          <text class="food-name">闽南卤面</text>
-          <text class="food-canteen">勤业餐厅 · 面食档口</text>
-          <view class="food-footer">
-            <text class="food-calories">约 420 千卡</text>
-          </view>
+        <text class="field-hint">都可以空着，会按常见份量估一个大概</text>
+
+        <button
+          class="ai-btn"
+          hover-class="btn-hover"
+          loading="{{aiEstimating}}"
+          disabled="{{aiEstimating}}"
+          bindtap="runAiEstimate"
+        >帮我估一下</button>
+
+        <view wx:if="{{aiEstimate}}" class="ai-result">
+          <view class="ai-result-title">估算结果</view>
+          <view class="ai-result-line">{{aiEstimate.name}} · {{aiEstimate.kcal}} kcal</view>
+          <view class="ai-result-line">蛋白 {{aiEstimate.protein}}g · 碳水 {{aiEstimate.carb}}g · 脂肪 {{aiEstimate.fat}}g</view>
+          <view class="ai-result-note">{{aiEstimate.note}}</view>
+        </view>
+
+        <button
+          class="submit-btn"
+          hover-class="btn-hover"
+          loading="{{aiEstimating}}"
+          disabled="{{aiEstimating}}"
+          bindtap="submitManualMeal"
+        >记好这一餐</button>
+      </view>
+
+      <view class="manual-tip">
+        信息不全时会按常见份量估一个大概，仅供参考。
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="campus-panel">
+      <view class="meal-key-row">
+        <block wx:for="{{mealChoices}}" wx:key="key">
+          <view
+            class="meal-key {{activeMealKey === item.key ? 'meal-key--active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="selectMealKey"
+          >{{item.label}}</view>
+        </block>
+      </view>
+
+      <view class="search-box">
+        <input
+          class="search-input"
+          placeholder="搜菜品、食堂或窗口"
+          placeholder-class="search-placeholder"
+          confirm-type="search"
+          value="{{keyword}}"
+          bindinput="onSearchInput"
+          bindconfirm="onSearch"
+        />
+      </view>
+
+      <scroll-view class="campus-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="campus-tabs">
+          <block wx:for="{{campuses}}" wx:key="key">
+            <view
+              class="campus-tab {{activeCampus === item.key ? 'campus-tab--active' : ''}}"
+              data-campus="{{item.key}}"
+              bindtap="onCampusTap"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </scroll-view>
+
+      <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+        <view class="filter-row">
+          <block wx:for="{{targets}}" wx:key="key">
+            <view
+              class="filter-chip {{item.selected ? 'filter-chip--active' : ''}}"
+              data-target="{{item.key}}"
+              bindtap="onTargetTap"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </scroll-view>
+
+      <view class="recommend-card">
+        <view class="recommend-copy">
+          <text class="section-label">今日推荐</text>
+          <text class="recommend-title">{{recommend.title}}</text>
+          <text class="recommend-desc">{{recommend.desc}}</text>
+        </view>
+        <view class="recommend-kcal">
+          <text class="kcal-value">{{recommend.kcal}}</text>
+          <text class="kcal-label">kcal</text>
         </view>
       </view>
 
-      <view class="food-card">
-        <view class="food-img food-img--2">
-          <text class="food-img-label">图</text>
-        </view>
-        <view class="food-body">
-          <text class="food-name">清蒸鲈鱼</text>
-          <text class="food-canteen">芙蓉餐厅 · 海鲜窗口</text>
-          <view class="food-footer">
-            <text class="food-calories">约 180 千卡</text>
-          </view>
-        </view>
+      <view class="list-head">
+        <text class="section-title">食堂菜品</text>
+        <text class="list-meta">{{filteredFoods.length}} 个</text>
       </view>
 
-      <view class="food-card">
-        <view class="food-img food-img--3">
-          <text class="food-img-label">图</text>
-        </view>
-        <view class="food-body">
-          <text class="food-name">咖喱鸡饭</text>
-          <text class="food-canteen">南光餐厅 · 快餐档口</text>
-          <view class="food-footer">
-            <text class="food-calories">约 550 千卡</text>
+      <block wx:for="{{filteredFoods}}" wx:key="id">
+        <view class="food-card">
+          <view class="food-img {{item.tone}}">
+            <text class="food-img-label">{{item.mark}}</text>
+          </view>
+          <view class="food-body">
+            <view class="food-top">
+              <text class="food-name">{{item.name}}</text>
+              <text class="food-calories">{{item.kcal}} kcal</text>
+            </view>
+            <text class="food-canteen">{{item.place}}</text>
+            <view class="tag-row">
+              <block wx:for="{{item.tags}}" wx:key="*this">
+                <text class="food-tag">{{item}}</text>
+              </block>
+            </view>
+            <view class="macro-row">
+              <text>蛋白 {{item.protein}}g</text>
+              <text>碳水 {{item.carb}}g</text>
+              <button class="add-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="addFood">加入记录</button>
+            </view>
           </view>
         </view>
-      </view>
+      </block>
 
-      <view class="food-card">
-        <view class="food-img food-img--4">
-          <text class="food-img-label">图</text>
-        </view>
-        <view class="food-body">
-          <text class="food-name">杂粮饭拼盘</text>
-          <text class="food-canteen">东苑食堂 · 轻食窗口</text>
-          <view class="food-footer">
-            <text class="food-calories">约 320 千卡</text>
-          </view>
-        </view>
+      <view wx:if="{{filteredFoods.length === 0}}" class="empty-card">
+        <view class="empty-mark">空</view>
+        <view class="empty-title">暂时没有对上的菜</view>
+        <view class="empty-desc">不在食堂吃的话，切到「自己记」，写个名字就能估。</view>
       </view>
 
       <view class="list-footer">
-        <text class="list-footer-text">— 以上为模拟数据，仅供排版预览 —</text>
+        <text class="list-footer-text">食堂数据为估算值；校外或外卖请用「自己记」。</text>
       </view>
-
     </view>
-  </scroll-view>
+  </block>
 </view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>
