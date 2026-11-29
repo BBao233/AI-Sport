@@ -125,13 +125,13 @@
   overflow: hidden;
   margin-bottom: 20rpx;
   border-radius: 22rpx;
-  box-shadow: 0 12rpx 28rpx rgba(44, 122, 107, 0.18);
+  border: 1rpx solid #ebe8e2;
 }
 
 .hero-detect-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #2c7a6b 0%, #134e4a 55%, #2c2a26 100%);
+  background: linear-gradient(135deg, #3d8b7e 0%, #2c7a6b 55%, #24685c 100%);
 }
 
 .hero-detect-content {
@@ -348,13 +348,13 @@
 .mini-ring--kcal {
   color: #2c7a6b;
   background: #eef6f3;
-  border: 4rpx solid #10b981;
+  border: 4rpx solid #2c7a6b;
 }
 
 .mini-ring--protein {
-  color: #1d4ed8;
-  background: #eff6ff;
-  border: 4rpx solid #2c7a6b;
+  color: #2c7a6b;
+  background: #eef6f3;
+  border: 4rpx solid #7cb8a8;
 }
 
 .mini-ring-value {

@@ -32,7 +32,7 @@
   margin-top: 16rpx;
   color: #2c2a26;
   font-size: 38rpx;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .desc {

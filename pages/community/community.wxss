@@ -263,9 +263,18 @@
   border-radius: 20rpx;
 }
 
-.quick-emoji {
-  font-size: 32rpx;
-  line-height: 1;
+.quick-mark {
+  display: flex;
+  flex: 0 0 52rpx;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  color: #2c7a6b;
+  font-size: 24rpx;
+  font-weight: 700;
+  background: #eef6f3;
+  border-radius: 50%;
 }
 
 .quick-copy {
@@ -590,7 +599,7 @@
   font-weight: 600;
   background: #2c7a6b;
   border-radius: 999rpx;
-  box-shadow: 0 12rpx 32rpx rgba(44, 122, 107, 0.28);
+  border: 1rpx solid rgba(44, 122, 107, 0.18);
 }
 
 .fab-plus {

@@ -79,7 +79,7 @@
     <view class="section-title">常用</view>
     <view class="menu-list">
       <view class="menu-row" bindtap="onGoQa">
-        <text class="menu-emoji">💬</text>
+        <view class="menu-mark">问</view>
         <view class="menu-copy">
           <text class="menu-title">运动教练</text>
           <text class="menu-desc">有问题随时问</text>
@@ -87,7 +87,7 @@
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-row" bindtap="onGoNutrition">
-        <text class="menu-emoji">🥗</text>
+        <view class="menu-mark">吃</view>
         <view class="menu-copy">
           <text class="menu-title">饮食记录</text>
           <text class="menu-desc">看看今天吃了多少</text>
@@ -95,7 +95,7 @@
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-row" bindtap="onMenuTap" data-type="training-record">
-        <text class="menu-emoji">🏋</text>
+        <view class="menu-mark">练</view>
         <view class="menu-copy">
           <text class="menu-title">训练记录</text>
           <text class="menu-desc">看看这周练了多少</text>
@@ -103,7 +103,7 @@
         <text class="menu-arrow">›</text>
       </view>
       <view class="menu-row" bindtap="onMenuTap" data-type="student-verify">
-        <text class="menu-emoji">🎓</text>
+        <view class="menu-mark">证</view>
         <view class="menu-copy">
           <text class="menu-title">学生验证</text>
           <text class="menu-desc">验证后可找搭子</text>

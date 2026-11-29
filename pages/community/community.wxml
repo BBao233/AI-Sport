@@ -91,7 +91,7 @@
       <view class="quick-row">
         <block wx:for="{{quickEntries}}" wx:key="key">
           <view class="quick-pill" data-key="{{item.key}}" bindtap="onQuickEntryTap">
-            <text class="quick-emoji">{{item.icon}}</text>
+            <view class="quick-mark">{{item.icon}}</view>
             <view class="quick-copy">
               <text class="quick-name">{{item.name}}</text>
               <text class="quick-desc">{{item.desc}}</text>

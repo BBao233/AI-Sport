@@ -108,7 +108,7 @@
 }
 
 .macro-cell--over {
-  box-shadow: 0 14rpx 34rpx rgba(180, 83, 9, 0.14);
+  border: 1rpx solid #fde68a;
 }
 
 .macro-bar {
@@ -473,6 +473,13 @@
   display: block;
   margin-top: 12rpx;
   line-height: 1.5;
+}
+
+.empty-tip-card {
+  margin-top: 16rpx;
+  background: #ffffff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
 }
 
 .wide-input,
