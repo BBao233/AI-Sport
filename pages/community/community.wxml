@@ -1,84 +1,384 @@
 <view class="page">
-  <view class="summary">
-    <view>
-      <view class="eyebrow">CAMPUS BUDDY</view>
-      <view class="title">找搭子</view>
-      <view class="subtitle">选择匹配模式，系统为你寻找正在校园内活跃的运动伙伴。</view>
+  <view class="hero">
+    <view class="hero-kicker">找搭子</view>
+    <view class="hero-title">今天想找人一起动吗？</view>
+    <view class="hero-sub">干净约一场，少一点来回确认</view>
+    <view class="hero-stats">
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{boardStats.openCount}}</text>
+        <text class="hero-stat-label">在组局</text>
+      </view>
+      <view class="hero-stat-divider"></view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{onlineCount}}</text>
+        <text class="hero-stat-label">在线</text>
+      </view>
+      <view class="hero-stat-divider"></view>
+      <view class="hero-stat">
+        <text class="hero-stat-value">{{boardStats.myCount || 0}}</text>
+        <text class="hero-stat-label">我的局</text>
+      </view>
     </view>
-    <view class="online">
-      <view class="online-count">{{onlineCount}}</view>
-      <view class="online-label">在线</view>
-    </view>
+    <view class="hero-sync" wx:if="{{boardSyncLabel}}">{{boardSyncLabel}}</view>
   </view>
 
-  <view class="panel">
-    <view class="section-title">匹配模式</view>
-    <view class="mode-grid">
-      <block wx:for="{{modes}}" wx:key="key">
-        <view
-          class="mode-card {{mode === item.key ? 'is-active' : ''}} {{status === 'matching' ? 'is-disabled' : ''}}"
-          data-mode="{{item.key}}"
-          bindtap="selectMode"
-        >
-          <view class="mode-icon">{{item.icon}}</view>
-          <view class="mode-content">
-            <view class="mode-name">{{item.name}}</view>
-            <view class="mode-desc">{{item.desc}}</view>
+  <view class="main-tabs">
+    <block wx:for="{{mainTabs}}" wx:key="key">
+      <view
+        class="main-tab {{activeTab === item.key ? 'main-tab--active' : ''}}"
+        data-tab="{{item.key}}"
+        bindtap="switchMainTab"
+      >
+        {{item.name}}
+        <text wx:if="{{item.key === 'mine' && boardStats.myBadgeText}}" class="tab-badge">{{boardStats.myBadgeText}}</text>
+      </view>
+    </block>
+  </view>
+
+  <block wx:if="{{activeTab === 'plaza'}}">
+    <view class="toolbar">
+      <view class="search-box">
+        <input
+          class="search-input"
+          placeholder="搜项目、地点，或者发起人"
+          placeholder-class="search-placeholder"
+          value="{{searchKeyword}}"
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <text wx:if="{{searchKeyword}}" class="search-clear" bindtap="clearSearch">×</text>
+      </view>
+      <view class="filter-link" bindtap="openFilterPage">
+        筛选<text wx:if="{{filterCount > 0}}" class="filter-dot"></text>
+      </view>
+    </view>
+
+    <scroll-view class="chip-scroll" scroll-x enable-flex>
+      <view class="chip-row">
+        <block wx:for="{{campuses}}" wx:key="key">
+          <view
+            class="soft-chip {{plazaCampus === item.key ? 'soft-chip--active' : ''}}"
+            data-campus="{{item.key}}"
+            bindtap="selectPlazaCampus"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </scroll-view>
+
+    <swiper
+      wx:if="{{banners.length > 0}}"
+      class="banner-swiper"
+      circular
+      autoplay
+      interval="5000"
+      indicator-dots
+      indicator-color="rgba(44,42,38,0.15)"
+      indicator-active-color="#2c7a6b"
+    >
+      <block wx:for="{{banners}}" wx:key="id">
+        <swiper-item>
+          <view class="banner-card" data-id="{{item.id}}" bindtap="openBanner">
+            <view class="banner-kicker">{{item.sportName}} · 热门</view>
+            <view class="banner-title">{{item.title}}</view>
+            <view class="banner-desc">{{item.timeLabel}}，{{item.desc}}</view>
+          </view>
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <scroll-view class="quick-scroll" scroll-x enable-flex>
+      <view class="quick-row">
+        <block wx:for="{{quickEntries}}" wx:key="key">
+          <view class="quick-pill" data-key="{{item.key}}" bindtap="onQuickEntryTap">
+            <text class="quick-emoji">{{item.icon}}</text>
+            <view class="quick-copy">
+              <text class="quick-name">{{item.name}}</text>
+              <text class="quick-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+
+    <view class="topic-entry" bindtap="openDailyTopic">
+      <view class="topic-entry-copy">
+        <text class="topic-entry-kicker">每日话题</text>
+        <text class="topic-entry-title">{{dailyTopic.title}}</text>
+        <text class="topic-entry-desc">{{dailyTopic.desc}}</text>
+      </view>
+      <text class="topic-entry-action">去聊聊</text>
+    </view>
+
+    <view wx:if="{{advancedFilterActive}}" class="active-filter">
+      <text class="active-filter-text">{{preferenceSummary}}</text>
+      <text class="active-filter-clear" bindtap="clearAdvancedFilter">取消筛选</text>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-label">怎么排</view>
+      <scroll-view class="chip-scroll chip-scroll--inline" scroll-x enable-flex>
+        <view class="chip-row">
+          <block wx:for="{{sortOptions}}" wx:key="key">
+            <view
+              class="soft-chip {{plazaSort === item.key ? 'soft-chip--active' : ''}}"
+              data-sort="{{item.key}}"
+              bindtap="selectPlazaSort"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="filter-section">
+      <view class="filter-label">想玩什么</view>
+      <scroll-view class="chip-scroll chip-scroll--inline" scroll-x enable-flex>
+        <view class="chip-row">
+          <block wx:for="{{sportFilters}}" wx:key="key">
+            <view
+              class="soft-chip {{plazaSport === item.key ? 'soft-chip--active' : ''}}"
+              data-sport="{{item.key}}"
+              bindtap="selectPlazaSport"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="feed-intro">
+      <text>正在组的局</text>
+      <text class="feed-count">{{activities.length}} 场</text>
+    </view>
+
+    <block wx:if="{{activities.length > 0}}">
+      <block wx:for="{{activities}}" wx:key="id">
+        <view class="post-card" data-id="{{item.id}}" bindtap="openActivityDetail">
+          <view class="post-head">
+            <view class="host-avatar">{{item.hostAvatar}}</view>
+            <view class="host-copy">
+              <view class="host-line">
+                <text class="host-name">{{item.hostName}}</text>
+                <text class="post-sport">{{item.sportName}}</text>
+              </view>
+              <view class="host-meta">{{item.timeLabel}} · {{item.campusName}}</view>
+            </view>
+            <view
+              class="join-pill {{item.canJoin ? '' : 'join-pill--muted'}}"
+              data-id="{{item.id}}"
+              catchtap="joinActivity"
+            >{{item.canJoin ? '+1' : item.joinLabel}}</view>
+          </view>
+
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-location">{{item.location}}</view>
+
+          <view class="post-tags">
+            <text wx:if="{{item.hot}}" class="post-tag post-tag--warm">热门</text>
+            <text wx:if="{{item.isAlmostFull}}" class="post-tag">还差 {{item.spotsLeft}} 人</text>
+            <text wx:if="{{item.joined}}" class="post-tag post-tag--mine">已加入</text>
+            <text class="post-tag">{{item.experienceName}}</text>
+            <text class="post-tag">{{item.genderReqName}}</text>
+          </view>
+
+          <view class="post-foot">
+            <view class="avatar-stack">
+              <text wx:for="{{item.memberAvatars}}" wx:key="*this" class="stack-avatar">{{item}}</text>
+            </view>
+            <text class="post-members">{{item.memberCount}}/{{item.maxMembers}} 人 · {{item.membersPreview}} 等</text>
           </view>
         </view>
       </block>
-    </view>
-  </view>
+    </block>
 
-  <view class="match-stage {{status}}">
-    <view class="pulse-wrap">
-      <view class="pulse-ring ring-one"></view>
-      <view class="pulse-ring ring-two"></view>
-      <view class="avatar-core {{status === 'matching' ? 'is-searching' : ''}}">
-        <text>{{coreText}}</text>
+    <view wx:elif="{{emptyState}}" class="empty-state">
+      <view class="empty-mark">{{emptyState.mark || '空'}}</view>
+      <view class="empty-title">{{emptyState.title}}</view>
+      <view class="empty-desc">{{emptyState.desc}}</view>
+      <view class="empty-actions">
+        <button
+          wx:if="{{emptyState.secondaryText}}"
+          class="ghost-btn"
+          hover-class="btn-hover"
+          bindtap="onEmptySecondaryTap"
+        >{{emptyState.secondaryText}}</button>
+        <button
+          class="primary-btn"
+          hover-class="btn-hover"
+          bindtap="onEmptyPrimaryTap"
+        >{{emptyState.primaryText}}</button>
       </view>
     </view>
 
-    <view class="status-title">{{statusTitle}}</view>
-    <view class="status-desc">{{statusDesc}}</view>
+    <view class="fab-spacer"></view>
+    <view class="fab" bindtap="goCreateActivity">
+      <text class="fab-plus">+</text>
+      <text>组一局</text>
+    </view>
+  </block>
 
-    <view wx:if="{{status === 'matching'}}" class="wait-box">
-      <view class="wait-item">
-        <view class="wait-value">{{waitSeconds}}s</view>
-        <view class="wait-label">已等待</view>
+  <block wx:elif="{{activeTab === 'instant'}}">
+    <view class="sheet">
+      <view class="sheet-lead">
+        <view class="sheet-title">不想等？直接约一个</view>
+        <view class="sheet-desc">选好练什么、在哪个校区，帮你找现在有空的同学。</view>
       </view>
-      <view class="wait-divider"></view>
-      <view class="wait-item">
-        <view class="wait-value">{{timeoutSeconds}}s</view>
-        <view class="wait-label">超时退出</view>
+
+      <view class="sheet-block">
+        <view class="sheet-label">想达成什么</view>
+        <view class="chip-row chip-row--wrap">
+          <block wx:for="{{goals}}" wx:key="key">
+            <view
+              class="soft-chip {{goal === item.key ? 'soft-chip--active' : ''}}"
+              data-goal="{{item.key}}"
+              bindtap="selectGoal"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </view>
+
+      <view class="sheet-block">
+        <view class="sheet-label">在哪个校区</view>
+        <view class="chip-row chip-row--wrap">
+          <block wx:for="{{campuses}}" wx:key="key">
+            <view
+              wx:if="{{item.key !== 'all'}}"
+              class="soft-chip {{campus === item.key ? 'soft-chip--active' : ''}}"
+              data-campus="{{item.key}}"
+              bindtap="selectCampus"
+            >{{item.name}}</view>
+          </block>
+        </view>
+      </view>
+
+      <view class="match-panel match-panel--{{status}}">
+        <view class="match-core {{status === 'matching' ? 'match-core--pulse' : ''}}">
+          <text class="match-core-text">{{coreText}}</text>
+        </view>
+        <view class="match-copy">
+          <view class="match-title">{{statusTitle}}</view>
+          <view class="match-desc">{{statusDesc}}</view>
+          <view class="match-tags">
+            <text>{{selectedGoalName}}</text>
+            <text>{{selectedCampusName}}</text>
+          </view>
+          <view wx:if="{{status === 'idle' || status === 'failed'}}" class="match-online">
+            当前约 {{onlineCount}} 位同学在线
+          </view>
+        </view>
+
+        <view wx:if="{{status === 'matching'}}" class="match-wait">
+          已等待 {{waitSeconds}} 秒 · 同校区优先
+        </view>
+
+        <view wx:if="{{matchedUser}}" class="matched-card">
+          <view class="matched-avatar">{{matchedUser.avatarText}}</view>
+          <view>
+            <view class="matched-name">匹配到 {{matchedUser.nickname}}</view>
+            <view class="matched-meta">{{matchedUser.tagsText}}</view>
+          </view>
+        </view>
+
+        <block wx:if="{{status === 'matching'}}">
+          <button
+            class="ghost-btn ghost-btn--block"
+            hover-class="btn-hover"
+            bindtap="cancelMatch"
+          >先不找了</button>
+        </block>
+        <block wx:elif="{{status === 'matched'}}">
+          <button
+            class="primary-btn primary-btn--block"
+            hover-class="btn-hover"
+            bindtap="enterMatchRoom"
+          >进入聊天室</button>
+          <button
+            class="ghost-btn ghost-btn--block"
+            hover-class="btn-hover"
+            bindtap="rematchFromSuccess"
+          >再匹配一次</button>
+        </block>
+        <block wx:else>
+          <button
+            class="primary-btn primary-btn--block"
+            hover-class="btn-hover"
+            bindtap="startMatch"
+          >{{status === 'failed' ? '再试一次' : '开始匹配'}}</button>
+        </block>
       </view>
     </view>
+  </block>
 
-    <view wx:if="{{matchedUser}}" class="matched-user">
-      <view class="target-avatar">{{matchedUser.avatarText}}</view>
-      <view>
-        <view class="target-name">{{matchedUser.nickname}}</view>
-        <view class="target-meta">Lv.{{matchedUser.level}} · {{matchedUser.tagsText}}</view>
+  <block wx:else>
+    <view class="sheet">
+      <view class="sheet-lead">
+        <view class="sheet-title">我的局</view>
+        <view class="sheet-desc" wx:if="{{!isLoggedIn}}">登录后可查看你加入和发起的组局</view>
+        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0 && boardStats.hostCount > 0}}">共 {{boardStats.myCount}} 场（含 {{boardStats.hostCount}} 场我发起的），点进去就能聊</view>
+        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0}}">共 {{boardStats.myCount}} 场，点进去就能聊</view>
+        <view class="sheet-desc" wx:else>还没有加入的局，去逛逛广场吧</view>
+      </view>
+
+      <block wx:if="{{!isLoggedIn}}">
+        <view class="empty-state">
+          <view class="empty-mark">登</view>
+          <view class="empty-title">登录后查看我的局</view>
+          <view class="empty-desc">加入或发起的组局都会出现在这里</view>
+          <view class="empty-actions">
+            <button class="primary-btn" hover-class="btn-hover" bindtap="goLoginForMine">去登录</button>
+          </view>
+        </view>
+      </block>
+
+      <block wx:elif="{{myActivities.length > 0}}">
+        <block wx:for="{{myActivities}}" wx:key="id">
+          <view class="post-card post-card--mine">
+            <view class="mine-card-head">
+              <view class="post-title">{{item.title}}</view>
+              <text class="mine-status mine-status--{{item.statusTone}}">{{item.statusLabel}}</text>
+            </view>
+            <view class="post-location">{{item.timeLabel}} · {{item.campusName}} · {{item.sportName}}</view>
+            <view class="post-tags">
+              <text class="post-tag {{item.isHost ? 'post-tag--mine' : ''}}">{{item.roleLabel}}</text>
+              <text class="post-tag">{{item.memberCount}}/{{item.maxMembers}} 人</text>
+            </view>
+            <view class="mine-actions">
+              <button class="ghost-btn ghost-btn--small" data-id="{{item.id}}" bindtap="openActivityDetail">详情</button>
+              <button
+                wx:if="{{item.canLeave}}"
+                class="ghost-btn ghost-btn--small ghost-btn--danger"
+                data-id="{{item.id}}"
+                bindtap="onLeaveMyActivity"
+              >退出</button>
+              <button
+                wx:if="{{item.statusTone !== 'ended'}}"
+                class="primary-btn primary-btn--small"
+                data-id="{{item.id}}"
+                bindtap="enterMyRoom"
+              >进群聊</button>
+            </view>
+          </view>
+        </block>
+      </block>
+
+      <view wx:else class="empty-state">
+        <view class="empty-mark">空</view>
+        <view class="empty-title">还没有加入任何局</view>
+        <view class="empty-desc">去广场逛逛，看到合适的直接 +1 就行</view>
+        <view class="empty-actions">
+          <button class="primary-btn" hover-class="btn-hover" bindtap="goPlaza">去逛逛</button>
+        </view>
       </view>
     </view>
-  </view>
-
-  <view class="actions">
-    <button
-      wx:if="{{status !== 'matching'}}"
-      class="primary-btn"
-      hover-class="btn-hover"
-      bindtap="startMatch"
-    >
-      开始匹配
-    </button>
-    <button
-      wx:else
-      class="secondary-btn"
-      hover-class="btn-hover"
-      bindtap="cancelMatch"
-    >
-      取消匹配
-    </button>
-  </view>
+  </block>
 </view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>
