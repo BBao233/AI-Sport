@@ -232,8 +232,8 @@
 }
 
 .secondary-btn {
-  color: #ffffff;
-  background: #2c7a6b;
+  color: #2c7a6b;
+  background: #eef6f3;
 }
 
 .ghost-btn {

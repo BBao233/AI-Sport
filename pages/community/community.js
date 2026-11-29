@@ -152,8 +152,9 @@ Page({
     wx.navigateTo({ url: '/package-extra/topic/topic' })
   },
 
-  onPullDownRefresh() {
+  async onPullDownRefresh() {
     this.refreshOnlineCount()
+    await this.refreshSharedBoard()
     this.loadPlaza()
     wx.stopPullDownRefresh()
   },
