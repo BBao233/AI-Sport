@@ -2,21 +2,42 @@
   "pages": [
     "pages/index/index",
     "pages/diet/diet",
+    "pages/ledger/ledger",
     "pages/community/community",
-    "pages/mine/mine",
-    "pages/qa/qa",
-    "pages/room/index"
+    "pages/mine/mine"
+  ],
+  "subPackages": [
+    {
+      "root": "package-extra",
+      "name": "extra",
+      "pages": [
+        "nutrition/nutrition",
+        "qa/qa",
+        "room/index",
+        "rules/rules",
+        "topic/topic",
+        "schedule/detail",
+        "schedule/create",
+        "schedule/filter",
+        "verify/student",
+        "webview/webview",
+        "settings/notice",
+        "settings/preference",
+        "settings/feedback"
+      ]
+    }
   ],
   "window": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "AI体育",
-    "navigationBarBackgroundColor": "#ffffff"
+    "navigationBarBackgroundColor": "#f6f5f1",
+    "backgroundColor": "#f6f5f1"
   },
   "tabBar": {
-    "color": "#999999",
-    "selectedColor": "#1890FF",
+    "color": "#8a857c",
+    "selectedColor": "#2c7a6b",
     "backgroundColor": "#ffffff",
-    "borderStyle": "black",
+    "borderStyle": "white",
     "list": [
       {
         "pagePath": "pages/index/index",
@@ -29,6 +50,12 @@
         "text": "饮食",
         "iconPath": "assets/tabbar/diet.png",
         "selectedIconPath": "assets/tabbar/diet-active.png"
+      },
+      {
+        "pagePath": "pages/ledger/ledger",
+        "text": "记录",
+        "iconPath": "assets/tabbar/ledger.png",
+        "selectedIconPath": "assets/tabbar/ledger-active.png"
       },
       {
         "pagePath": "pages/community/community",
@@ -50,7 +77,11 @@
   "lazyCodeLoading": "requiredComponents",
   "permission": {
     "scope.camera": {
-      "desc": "用于 AI 动作识别与姿态检测"
+      "desc": "用于 AI 动作检测时拍摄训练画面"
     }
+  },
+  "usingComponents": {
+    "login-modal": "/components/login-modal/login-modal",
+    "student-verify-modal": "/components/student-verify-modal/student-verify-modal"
   }
 }

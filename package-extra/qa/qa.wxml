@@ -1,0 +1,151 @@
+<view class="page">
+  <view class="coach-head">
+    <view class="coach-title-row">
+      <view>
+        <text class="title">{{mode === 'nutrition' ? '估一估这顿' : '有什么想问的？'}}</text>
+      </view>
+    </view>
+
+    <view class="mode-row">
+      <view
+        class="mode-chip {{mode === 'coach' ? 'mode-chip--active' : ''}}"
+        data-mode="coach"
+        bindtap="onModeTap"
+      >教练问答</view>
+      <view
+        class="mode-chip {{mode === 'nutrition' ? 'mode-chip--active' : ''}}"
+        data-mode="nutrition"
+        bindtap="onModeTap"
+      >营养估算</view>
+    </view>
+
+    <text class="coach-desc">
+      {{mode === 'nutrition'
+        ? '描述今天吃了什么，帮你估算热量和营养。'
+        : '训练、饮食、动作问题都可以问。'}}
+    </text>
+
+    <scroll-view class="prompt-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+      <view class="prompt-row">
+        <block wx:for="{{mode === 'nutrition' ? estimatePrompts : quickPrompts}}" wx:key="*this">
+          <view class="prompt-chip" data-prompt="{{item}}" bindtap="onPromptTap">{{item}}</view>
+        </block>
+      </view>
+    </scroll-view>
+  </view>
+
+  <block wx:if="{{mode === 'coach'}}">
+    <scroll-view
+      class="chat-scroll"
+      scroll-y
+      scroll-with-animation
+      scroll-into-view="{{scrollIntoView}}"
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view class="message-list">
+        <view
+          wx:for="{{messageList}}"
+          wx:key="id"
+          id="msg-{{item.id}}"
+          class="message-row {{item.role === 'user' ? 'message-row--user' : 'message-row--ai'}}"
+        >
+          <view wx:if="{{item.role === 'ai'}}" class="avatar avatar--ai">
+            <text class="avatar-text">教</text>
+          </view>
+
+          <view
+            class="bubble {{item.role === 'user' ? 'bubble--user' : 'bubble--ai'}} {{item.isTyping ? 'bubble--typing' : ''}}"
+          >
+            <block wx:if="{{item.isTyping}}">
+              <text class="bubble-text bubble-text--typing">{{item.content}}</text>
+              <view class="typing-dots">
+                <text class="typing-dot">·</text>
+                <text class="typing-dot">·</text>
+                <text class="typing-dot">·</text>
+              </view>
+            </block>
+            <block wx:else>
+              <text class="bubble-text" user-select>{{item.content}}</text>
+            </block>
+          </view>
+
+          <view wx:if="{{item.role === 'user'}}" class="avatar avatar--user">
+            <text class="avatar-text">我</text>
+          </view>
+        </view>
+
+        <view class="list-bottom-spacer" id="msg-bottom"></view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <block wx:else>
+    <scroll-view class="chat-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="estimate-panel">
+        <text class="estimate-status" wx:if="{{estimateStatus}}">{{estimateStatus}}</text>
+        <view class="estimate-card" wx:if="{{estimateResult}}">
+          <text class="estimate-name">{{estimateResult.name}}</text>
+          <view class="estimate-grid">
+            <view class="estimate-cell">
+              <text class="estimate-value">{{estimateResult.kcal}}</text>
+              <text class="estimate-label">kcal</text>
+            </view>
+            <view class="estimate-cell">
+              <text class="estimate-value">{{estimateResult.protein}}g</text>
+              <text class="estimate-label">蛋白</text>
+            </view>
+            <view class="estimate-cell">
+              <text class="estimate-value">{{estimateResult.carb}}g</text>
+              <text class="estimate-label">碳水</text>
+            </view>
+            <view class="estimate-cell">
+              <text class="estimate-value">{{estimateResult.fat}}g</text>
+              <text class="estimate-label">脂肪</text>
+            </view>
+          </view>
+          <text class="estimate-note">{{estimateResult.note}}</text>
+          <text class="estimate-source">{{estimateResult.source === 'remote' ? '智能估算' : '本地估算'}}</text>
+        </view>
+        <view class="estimate-empty ui-empty" wx:if="{{!estimateResult && !isAiTyping}}">
+          <view class="ui-empty__mark">估</view>
+          <text class="ui-empty__title">还没有估算结果</text>
+          <text class="ui-empty__desc">点上方示例，或输入今天的餐食。</text>
+        </view>
+      </view>
+    </scroll-view>
+  </block>
+
+  <view class="input-bar">
+    <input
+      class="chat-input"
+      type="text"
+      confirm-type="send"
+      placeholder="{{isAiTyping ? '处理中…' : (mode === 'nutrition' ? '输入餐食描述…' : '输入你的健身或饮食问题…')}}"
+      placeholder-class="chat-input-placeholder"
+      value="{{inputValue}}"
+      bindinput="onInputChange"
+      bindconfirm="onSend"
+      disabled="{{isAiTyping}}"
+    />
+    <button
+      class="send-btn"
+      bindtap="onSend"
+      disabled="{{!canSend || isAiTyping}}"
+      loading="{{isAiTyping}}"
+    >
+      {{mode === 'nutrition' ? '估算' : '发送'}}
+    </button>
+  </view>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

@@ -297,9 +297,18 @@
   border-bottom: none;
 }
 
-.menu-emoji {
-  font-size: 32rpx;
-  line-height: 1;
+.menu-mark {
+  display: flex;
+  flex: 0 0 56rpx;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  color: #2c7a6b;
+  font-size: 24rpx;
+  font-weight: 700;
+  background: #eef6f3;
+  border-radius: 50%;
 }
 
 .menu-copy {

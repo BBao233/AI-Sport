@@ -69,11 +69,11 @@ const SORT_OPTIONS = [
 ]
 
 const QUICK_ENTRIES = [
-  { key: 'instant', name: '马上约', desc: '现在就能练', icon: '⚡' },
-  { key: 'filter', name: '慢慢挑', desc: '按条件找', icon: '🔍' },
-  { key: 'topic', name: '今日话题', desc: '热聊一下', icon: '💬' },
-  { key: 'create', name: '我来组', desc: '缺人你来发', icon: '✦' },
-  { key: 'mine', name: '我的局', desc: '已加入的', icon: '☺' },
+  { key: 'instant', name: '马上约', desc: '现在就能练', icon: '约' },
+  { key: 'filter', name: '慢慢挑', desc: '按条件找', icon: '筛' },
+  { key: 'topic', name: '今日话题', desc: '热聊一下', icon: '题' },
+  { key: 'create', name: '我来组', desc: '缺人你来发', icon: '组' },
+  { key: 'mine', name: '我的局', desc: '已加入的', icon: '我' },
 ]
 
 const CAMPUS_MAP = {

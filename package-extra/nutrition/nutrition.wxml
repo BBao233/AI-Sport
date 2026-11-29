@@ -1,0 +1,216 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="title">今天的营养和训练</text>
+      <text class="subtitle">{{today}} · {{targets.goalLabel}}</text>
+    </view>
+    <view class="hero-kcal">
+      <text class="hero-kcal-value">{{summary.totals.kcal || 0}}</text>
+      <text class="hero-kcal-label">/{{targets.kcal}} kcal</text>
+    </view>
+  </view>
+
+  <view class="summary-grid">
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.totals.protein || 0}}/{{targets.protein}}g</text>
+      <text class="summary-label">蛋白</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.totals.carb || 0}}/{{targets.carb}}g</text>
+      <text class="summary-label">碳水</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-value">{{summary.totals.fat || 0}}/{{targets.fat}}g</text>
+      <text class="summary-label">脂肪</text>
+    </view>
+  </view>
+
+  <view class="notice-panel">
+    <view class="panel-head">
+      <text class="panel-title">今日汇总</text>
+      <text class="quiet">{{summary.completedMeals || 0}}/4 餐次已记</text>
+    </view>
+    <block wx:for="{{summary.notices}}" wx:key="*this">
+      <text class="notice-line">{{item}}</text>
+    </block>
+    <text class="science-note">热量和配比为个人估算起点，需结合饥饿感、训练表现与健康情况调整。</text>
+  </view>
+
+  <view class="section">
+    <view class="panel-head">
+      <text class="panel-title">基础信息</text>
+      <text class="quiet">安静时大约 {{targets.bmr}} · 一天活动下来 {{targets.tdee}}</text>
+    </view>
+    <view class="profile-grid">
+      <view class="field">
+        <text class="field-label">性别</text>
+        <picker range="{{sexChoices}}" range-key="label" value="{{sexIndex}}" bindchange="onSexChange">
+          <view class="picker-value">{{sexChoices[sexIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">年龄</text>
+        <input class="field-input" type="number" value="{{profile.age}}" data-field="age" bindinput="onProfileInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">身高 cm</text>
+        <input class="field-input" type="number" value="{{profile.height}}" data-field="height" bindinput="onProfileInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">体重 kg</text>
+        <input class="field-input" type="digit" value="{{profile.weight}}" data-field="weight" bindinput="onProfileInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">体测 BMR 可选</text>
+        <input class="field-input" type="number" placeholder="{{targets.estimatedBmr}}" value="{{profile.bmrOverride}}" data-field="bmrOverride" bindinput="onProfileInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">活动量</text>
+        <picker range="{{activityChoices}}" range-key="label" value="{{activityIndex}}" bindchange="onActivityChange">
+          <view class="picker-value">{{activityChoices[activityIndex].label}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="field-label">目标</text>
+        <picker range="{{targetChoices}}" range-key="label" value="{{targetIndex}}" bindchange="onTargetChange">
+          <view class="picker-value">{{targetChoices[targetIndex].label}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="ratio-row">
+      <text>蛋白 {{targets.ratios.protein}}%</text>
+      <text>碳水 {{targets.ratios.carb}}%</text>
+      <text>脂肪 {{targets.ratios.fat}}%</text>
+    </view>
+    <button class="primary-btn" bindtap="saveProfile">更新营养目标</button>
+  </view>
+
+  <view class="section">
+    <view class="panel-head">
+      <text class="panel-title">三餐登记</text>
+      <picker range="{{mealChoices}}" range-key="label" value="{{mealIndex}}" bindchange="onMealChange">
+        <view class="small-picker">{{mealChoices[mealIndex].label}}</view>
+      </picker>
+    </view>
+    <view class="meal-form">
+      <input class="wide-input" placeholder="餐食名（选填）" value="{{manualMeal.name}}" data-field="name" bindinput="onMealInput" />
+      <textarea class="note-input" maxlength="120" placeholder="补充说明（选填）" value="{{manualMeal.note}}" data-field="note" bindinput="onMealInput" />
+      <view class="macro-form">
+        <input class="mini-input" type="number" placeholder="kcal" value="{{manualMeal.kcal}}" data-field="kcal" bindinput="onMealInput" />
+        <input class="mini-input" type="number" placeholder="蛋白g" value="{{manualMeal.protein}}" data-field="protein" bindinput="onMealInput" />
+        <input class="mini-input" type="number" placeholder="碳水g" value="{{manualMeal.carb}}" data-field="carb" bindinput="onMealInput" />
+        <input class="mini-input" type="number" placeholder="脂肪g" value="{{manualMeal.fat}}" data-field="fat" bindinput="onMealInput" />
+      </view>
+      <text class="field-hint">都可以空着，缺的我帮你补</text>
+      <button class="secondary-btn" loading="{{aiEstimating}}" disabled="{{aiEstimating}}" bindtap="runAiEstimate">AI 帮我估算</button>
+      <view wx:if="{{aiEstimate}}" class="ai-result">
+        <text class="ai-result-line">{{aiEstimate.name}} · {{aiEstimate.kcal}} kcal</text>
+        <text class="ai-result-note">{{aiEstimate.note}}</text>
+      </view>
+      <button class="secondary-btn" loading="{{aiEstimating}}" disabled="{{aiEstimating}}" bindtap="addManualMeal">登记到今天</button>
+    </view>
+
+    <block wx:for="{{summary.mealCards}}" wx:key="key" wx:for-item="meal">
+      <view class="meal-card">
+        <view class="meal-head">
+          <text class="meal-title">{{meal.label}}</text>
+          <text class="quiet">{{meal.kcal}} / {{meal.targetKcal}} kcal</text>
+        </view>
+        <text class="meal-target">目标 P{{meal.targetProtein}}g · C{{meal.targetCarb}}g · F{{meal.targetFat}}g</text>
+        <block wx:for="{{meal.items}}" wx:key="id" wx:for-item="food">
+          <view class="record-row">
+            <view class="record-copy">
+              <text class="record-name">{{food.name}}</text>
+              <text class="record-meta">{{food.kcal}} kcal · P{{food.protein}} C{{food.carb}} F{{food.fat}}</text>
+            </view>
+            <text class="remove" data-id="{{food.id}}" bindtap="removeMeal">删除</text>
+          </view>
+        </block>
+        <view wx:if="{{meal.items.length === 0}}" class="empty-line-card ui-empty">
+          <view class="ui-empty__mark">空</view>
+          <text class="ui-empty__title">这餐还没记录</text>
+          <text class="ui-empty__desc">饮食页可以选食堂，也可以自己填热量。</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="section">
+    <view class="panel-head">
+      <text class="panel-title">打卡日记</text>
+      <text class="quiet">当天复盘</text>
+    </view>
+    <view class="checkin-row">
+      <block wx:for="{{checkinChoices}}" wx:key="key">
+        <view class="checkin-chip {{day.checkin === item.key ? 'checkin-chip--active' : ''}}" data-key="{{item.key}}" bindtap="onCheckinTap">{{item.label}}</view>
+      </block>
+    </view>
+    <textarea class="reflection" maxlength="240" placeholder="写一句：今天哪餐最稳？哪次想改？训练感受如何？" value="{{day.reflection}}" bindinput="onReflectionInput" />
+    <button class="secondary-btn" bindtap="saveReflection">保存今天反思</button>
+  </view>
+
+  <view class="section training-section">
+    <view class="panel-head">
+      <text class="panel-title">训练组登记</text>
+      <text class="quiet">{{day.trainings.length || 0}} 条</text>
+    </view>
+    <view class="kind-switch">
+      <view
+        class="kind-chip {{trainingForm.kind === 'strength' ? 'kind-chip--active' : ''}}"
+        data-kind="strength"
+        bindtap="onTrainingKindChange"
+      >力量</view>
+      <view
+        class="kind-chip {{trainingForm.kind === 'cardio' ? 'kind-chip--active' : ''}}"
+        data-kind="cardio"
+        bindtap="onTrainingKindChange"
+      >有氧</view>
+    </view>
+    <input
+      class="wide-input"
+      placeholder="{{trainingForm.kind === 'cardio' ? '例如：夜跑、骑行' : '动作，如 深蹲'}}"
+      value="{{trainingForm.name}}"
+      data-field="name"
+      bindinput="onTrainingInput"
+    />
+    <view class="macro-form training-form" wx:if="{{trainingForm.kind === 'strength'}}">
+      <input class="mini-input" type="number" placeholder="组" value="{{trainingForm.sets}}" data-field="sets" bindinput="onTrainingInput" />
+      <input class="mini-input" type="number" placeholder="次数" value="{{trainingForm.reps}}" data-field="reps" bindinput="onTrainingInput" />
+      <input class="mini-input" type="digit" placeholder="重量kg" value="{{trainingForm.load}}" data-field="load" bindinput="onTrainingInput" />
+      <input class="mini-input" type="number" placeholder="分钟" value="{{trainingForm.minutes}}" data-field="minutes" bindinput="onTrainingInput" />
+    </view>
+    <input
+      wx:else
+      class="wide-input"
+      type="number"
+      placeholder="时长（分钟）"
+      value="{{trainingForm.minutes}}"
+      data-field="minutes"
+      bindinput="onTrainingInput"
+    />
+    <button class="secondary-btn" bindtap="addTraining">加入训练</button>
+    <block wx:for="{{day.trainings}}" wx:key="id" wx:for-item="training">
+      <view class="record-row training-row">
+        <view class="record-copy">
+          <view class="record-title">
+            <text class="record-meal" wx:if="{{training.kindLabel}}">{{training.kindLabel}}</text>
+            <text class="record-name">{{training.name}}</text>
+          </view>
+          <text class="record-meta">{{training.metaText}}</text>
+        </view>
+        <text class="remove" data-id="{{training.id}}" bindtap="removeTraining">删除</text>
+      </view>
+    </block>
+  </view>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

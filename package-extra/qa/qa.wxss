@@ -102,7 +102,7 @@ page {
   padding: 24rpx;
   background: #ffffff;
   border-radius: 20rpx;
-  box-shadow: 0 10rpx 28rpx rgba(15, 23, 42, 0.07);
+  border: 1rpx solid #ebe8e2;
 }
 
 .estimate-name {
@@ -185,7 +185,7 @@ page {
   color: #2c7a6b;
   font-size: 24rpx;
   background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 8rpx 20rpx rgba(37, 99, 235, 0.08);
+  border: 1rpx solid #ebe8e2;
 }
 
 .chat-scroll {
@@ -252,7 +252,7 @@ page {
 
 .bubble--ai {
   background: #ffffff;
-  box-shadow: 0 10rpx 28rpx rgba(15, 23, 42, 0.07);
+  border: 1rpx solid #ebe8e2;
 }
 
 .bubble--user {

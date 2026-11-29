@@ -105,7 +105,7 @@ page {
 .meal-card {
   background: #ffffff;
   border-radius: 20rpx;
-  box-shadow: 0 12rpx 30rpx rgba(15, 23, 42, 0.06);
+  border: 1rpx solid #ebe8e2;
 }
 
 .summary-cell {
@@ -358,6 +358,12 @@ page {
 .empty-line {
   padding: 8rpx 0;
   line-height: 1.45;
+}
+
+.empty-line-card {
+  margin-top: 8rpx;
+  background: #f6f5f1;
+  border-radius: 20rpx;
 }
 
 .checkin-row {

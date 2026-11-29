@@ -1,0 +1,234 @@
+<view class="page">
+  <view class="hero">
+    <view>
+      <text class="title">今天记了这些</text>
+      <text class="subtitle">{{today}} · {{targets.goalLabel}}</text>
+    </view>
+    <view class="hero-kcal {{summary.progress.kcal.over ? 'hero-kcal--over' : ''}}">
+      <text class="hero-kcal-value">{{summary.progress.kcal.value}}</text>
+      <text class="hero-kcal-label">/{{summary.progress.kcal.target}} kcal</text>
+      <text class="hero-kcal-over" wx:if="{{summary.progress.kcal.over}}">已超 {{summary.progress.kcal.overBy}}kcal · {{summary.progress.kcal.pct}}%</text>
+    </view>
+  </view>
+
+  <view class="checkin-card">
+    <text class="checkin-title">今天身体怎么样</text>
+    <view class="checkin-row">
+      <view
+        wx:for="{{checkinChoices}}"
+        wx:key="key"
+        class="checkin-chip {{day.checkin === item.key ? 'checkin-chip--on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onCheckinTap"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="advice" wx:if="{{summary.notices && summary.notices.length}}">{{summary.notices[0]}}</view>
+
+  <view class="macro-grid">
+    <block wx:for="{{macros}}" wx:key="key">
+      <view class="macro-cell {{item.over ? 'macro-cell--over' : ''}}">
+        <view class="macro-bar">
+          <view class="macro-bar-fill {{item.fillClass}} {{item.over ? 'macro-bar-fill--over' : ''}}" style="width: {{item.barPct}}%;"></view>
+        </view>
+        <text class="macro-value">{{item.value}}/{{item.target}}g</text>
+        <text class="macro-label">{{item.label}}</text>
+        <text class="macro-over" wx:if="{{item.over}}">已超 {{item.overBy}}g · {{item.pct}}%</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="settings-link" bindtap="goNutritionSettings">营养档案与目标 ›</view>
+
+  <view class="section section--training">
+    <view class="panel-head">
+      <text class="panel-title">今日训练</text>
+      <text class="panel-meta">{{day.trainings.length || 0}} 条</text>
+    </view>
+
+    <view class="quick-train-row">
+      <view
+        wx:for="{{quickTrainings}}"
+        wx:key="key"
+        class="quick-train"
+        data-key="{{item.key}}"
+        bindtap="onQuickTraining"
+      >{{item.name}}</view>
+    </view>
+    <text class="quick-train-hint">点一下就记上。要改组数或时长，用下面这张表。</text>
+
+    <view class="kind-switch">
+      <view
+        class="kind-chip {{trainingForm.kind === 'strength' ? 'kind-chip--active' : ''}}"
+        data-kind="strength"
+        bindtap="onTrainingKindChange"
+      >力量</view>
+      <view
+        class="kind-chip {{trainingForm.kind === 'cardio' ? 'kind-chip--active' : ''}}"
+        data-kind="cardio"
+        bindtap="onTrainingKindChange"
+      >有氧</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">训练内容</text>
+      <input
+        class="field-input"
+        placeholder="{{trainingForm.kind === 'cardio' ? '例如：夜跑、骑行、跳绳' : '例如：深蹲、卧推、引体向上'}}"
+        value="{{trainingForm.name}}"
+        data-field="name"
+        bindinput="onTrainingInput"
+      />
+    </view>
+
+    <block wx:if="{{trainingForm.kind === 'strength'}}">
+      <view class="field-row">
+        <view class="field field--half">
+          <text class="field-label">组数</text>
+          <input
+            class="field-input"
+            type="number"
+            placeholder="如 3"
+            value="{{trainingForm.sets}}"
+            data-field="sets"
+            bindinput="onTrainingInput"
+          />
+        </view>
+        <view class="field field--half">
+          <text class="field-label">次数</text>
+          <input
+            class="field-input"
+            type="number"
+            placeholder="如 10"
+            value="{{trainingForm.reps}}"
+            data-field="reps"
+            bindinput="onTrainingInput"
+          />
+        </view>
+      </view>
+
+      <view class="field-row">
+        <view class="field field--half">
+          <text class="field-label">负重 (kg)</text>
+          <input
+            class="field-input"
+            type="digit"
+            placeholder="选填"
+            value="{{trainingForm.load}}"
+            data-field="load"
+            bindinput="onTrainingInput"
+          />
+        </view>
+        <view class="field field--half">
+          <text class="field-label">时长 (分钟)</text>
+          <input
+            class="field-input"
+            type="number"
+            placeholder="选填"
+            value="{{trainingForm.minutes}}"
+            data-field="minutes"
+            bindinput="onTrainingInput"
+          />
+        </view>
+      </view>
+    </block>
+
+    <view class="field" wx:else>
+      <text class="field-label">时长 (分钟)</text>
+      <input
+        class="field-input"
+        type="number"
+        placeholder="例如 30"
+        value="{{trainingForm.minutes}}"
+        data-field="minutes"
+        bindinput="onTrainingInput"
+      />
+    </view>
+
+    <view class="training-submit" bindtap="addTraining">+ 记录训练</view>
+
+    <view wx:if="{{!day.trainings.length}}" class="empty-tip-card ui-empty">
+      <view class="ui-empty__mark">练</view>
+      <text class="ui-empty__title">今天还没记训练</text>
+      <text class="ui-empty__desc">点上面四个快捷项，或自己填一项。</text>
+    </view>
+
+    <block wx:for="{{day.trainings}}" wx:key="id">
+      <view class="record-row">
+        <view class="record-copy">
+          <view class="record-title">
+            <text class="record-meal" wx:if="{{item.kindLabel}}">{{item.kindLabel}}</text>
+            <text class="record-name">{{item.name}}</text>
+          </view>
+          <text class="record-meta">{{item.metaText}}</text>
+        </view>
+        <text class="remove" data-id="{{item.id}}" bindtap="removeTraining">删</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="week-panel">
+    <view class="panel-head">
+      <text class="panel-title">近 7 天</text>
+      <text class="panel-meta">柱=热量 · 点=有记录</text>
+    </view>
+    <view class="week-chart">
+      <block wx:for="{{weekCalendar}}" wx:key="label">
+        <view class="week-col {{item.isToday ? 'week-col--today' : ''}}">
+          <view class="week-bar-wrap">
+            <view class="week-bar" style="height: {{item.kcalBar}}%;"></view>
+          </view>
+          <view class="week-dots">
+            <view class="week-dot week-dot--meal" wx:if="{{item.meals > 0}}"></view>
+            <view class="week-dot week-dot--train" wx:if="{{item.trainings > 0}}"></view>
+          </view>
+          <text class="week-label">{{item.label}}</text>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="quick-row">
+    <view class="quick-btn quick-btn--primary" bindtap="goDiet">食堂选餐</view>
+    <view class="quick-btn" bindtap="goManualDiet">自己记热量</view>
+  </view>
+
+  <view class="section">
+    <view class="panel-head">
+      <text class="panel-title">今日饮食</text>
+      <text class="panel-meta">{{day.meals.length || 0}} 项 · {{summary.completedMeals || 0}}/4 餐次</text>
+    </view>
+    <block wx:if="{{day.meals.length > 0}}">
+      <block wx:for="{{day.meals}}" wx:key="id">
+        <view class="record-row">
+          <view class="record-copy">
+            <view class="record-title">
+              <text class="record-meal">{{item.mealLabel}}</text>
+              <text class="record-name">{{item.name}}</text>
+            </view>
+            <text class="record-meta">{{item.kcal}} kcal · P{{item.protein}} C{{item.carb}} F{{item.fat}}</text>
+            <text class="record-note" wx:if="{{item.note}}">{{item.note}}</text>
+          </view>
+          <text class="remove" data-id="{{item.id}}" bindtap="removeMeal">删</text>
+        </view>
+      </block>
+    </block>
+    <view wx:else class="empty-tip-card ui-empty">
+      <view class="ui-empty__mark">吃</view>
+      <text class="ui-empty__title">还没有饮食记录</text>
+      <text class="ui-empty__desc">可以选食堂菜品，或直接自己填热量。</text>
+    </view>
+  </view>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>
