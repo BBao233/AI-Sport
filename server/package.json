@@ -1,0 +1,19 @@
+{
+  "name": "ai-sports-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI体育小程序线上 API 服务",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "plaza": "python3 plaza_server.py"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
