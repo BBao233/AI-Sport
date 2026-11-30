@@ -1,5 +1,7 @@
 # Good-GYM: AI健身助手 💪
 
+> 本目录是 [yo-WASSUP/Good-GYM](https://github.com/yo-WASSUP/Good-GYM) 的 vendored 副本，用于真实 RTMPose WebSocket 服务（`python app.py`，端口 8000）。**不是**微信小程序的一部分。演示 GIF 未收录（约 14MB，运行时不需要），见上游 README。
+
 <div align="center">
 
 <img src="assets/Logo-ch.png" width="200px" alt="Good-GYM 标志">
@@ -58,9 +60,7 @@ https://www.xiaohongshu.com/explore/69a3fc8f000000001a01d824?xsec_token=YBdCMhNY
 
 ---
 
-<img src="assets/demo.gif" width="800px" alt="演示">
-
-<img src="assets/demo-status.gif" width="800px" alt="演示">
+演示动图（上游，未收录）：[demo.gif](https://github.com/yo-WASSUP/Good-GYM/blob/main/assets/demo.gif) · [demo-status.gif](https://github.com/yo-WASSUP/Good-GYM/blob/main/assets/demo-status.gif)
 
 ## ✨ 功能特点
 

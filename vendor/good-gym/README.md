@@ -1,5 +1,7 @@
 # Good-GYM: AI Fitness Assistant 💪
 
+> Vendored copy of [yo-WASSUP/Good-GYM](https://github.com/yo-WASSUP/Good-GYM) for the real RTMPose WebSocket server (`python app.py`, port 8000). This directory is **not** part of the WeChat mini-program pack. Demo GIFs are not stored here (~14MB, not needed at runtime); see the upstream README.
+
 <div align="center">
 
 <img src="assets/Logo.png" width="200px" alt="Good-GYM Logo">
@@ -58,9 +60,7 @@
 
 ---
 
-<img src="assets/demo-en.gif" width="800px" alt="演示">
-
-<img src="assets/demo-status-en.gif" width="800px" alt="演示">
+Demo GIFs (upstream, not vendored): [demo-en.gif](https://github.com/yo-WASSUP/Good-GYM/blob/main/assets/demo-en.gif) · [demo-status-en.gif](https://github.com/yo-WASSUP/Good-GYM/blob/main/assets/demo-status-en.gif)
 
 ## 🌟 Features
 

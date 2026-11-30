@@ -138,13 +138,27 @@ dist
 # WeChat Mini Program
 project.private.config.json
 miniprogram_npm/
+
+# Plaza API (Node / Python)
+backends/plaza/.env
+backends/plaza/data/
+backends/plaza/node_modules/
 server/.env
 server/data/
 
 # Local AI / pose services
+backends/pose/.venv/
+backends/pose/.env
+backends/pose/__pycache__/
 services/.venv/
 services/.env
 services/__pycache__/
+vendor/good-gym/.venv/
+vendor/good-gym/__pycache__/
+
+# Python
+__pycache__/
+*.py[cod]
 
 # Pose / ML weights (download at runtime; do not commit)
 *.onnx
@@ -157,6 +171,7 @@ services/__pycache__/
 _merge_tmp/
 
 # Local extracted fonts for PDF generation
+tools/fonts/
 scripts/fonts/
 
 # OS

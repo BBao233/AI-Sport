@@ -1,4 +1,4 @@
-"""本机组局共享服务。不依赖 Node，接口与 server/src/plaza.js 一致。"""
+"""本机组局共享服务。不依赖 Node，接口与 backends/plaza/src/plaza.js 一致。"""
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json

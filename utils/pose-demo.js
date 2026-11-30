@@ -1,6 +1,6 @@
 /**
  * 姿态服务连不上时的本机演示。
- * 协议与 services/pose_server.py 的计数、提示、关键点一致。
+ * 协议与 backends/pose/pose_server.py 的计数、提示、关键点一致。
  */
 
 function mix(a, b, t) {
