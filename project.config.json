@@ -2,7 +2,7 @@
   "compileType": "miniprogram",
   "libVersion": "3.4.0",
   "projectname": "AI体育",
-  "description": "AI体育小程序 v1.1.1",
+  "description": "AI体育小程序 v1.1.2",
   "packOptions": {
     "ignore": [
       {

@@ -14,6 +14,9 @@
       <text class="today-value">{{todaySummary.kcal}}</text>
       <text class="today-target">/ {{todaySummary.targetKcal}} kcal</text>
     </view>
+    <view wx:elif="{{!isLoggedIn}}" class="today-bar today-bar--hint" bindtap="onTodayHintTap">
+      <text class="today-label">登录后这一餐会记进今天</text>
+    </view>
 
     <view class="mode-tabs">
       <view
@@ -75,9 +78,17 @@
           class="ai-btn"
           hover-class="btn-hover"
           loading="{{aiEstimating}}"
-          disabled="{{aiEstimating}}"
+          disabled="{{aiEstimating || busySaving}}"
           bindtap="runAiEstimate"
         >帮我估一下</button>
+
+        <view wx:if="{{aiEstimateError}}" class="ai-error">
+          <view class="ai-error-text">{{aiEstimateError}}</view>
+          <view class="ai-error-actions">
+            <button class="ghost-mini" disabled="{{aiEstimating}}" bindtap="runAiEstimate">重试</button>
+            <button class="ghost-mini" disabled="{{aiEstimating}}" bindtap="applyLocalEstimate">用粗略估算</button>
+          </view>
+        </view>
 
         <view wx:if="{{aiEstimate}}" class="ai-result">
           <view class="ai-result-title">估算结果</view>
@@ -89,8 +100,8 @@
         <button
           class="submit-btn"
           hover-class="btn-hover"
-          loading="{{aiEstimating}}"
-          disabled="{{aiEstimating}}"
+          loading="{{aiEstimating || busySaving}}"
+          disabled="{{aiEstimating || busySaving}}"
           bindtap="submitManualMeal"
         >记好这一餐</button>
       </view>
@@ -185,7 +196,13 @@
             <view class="macro-row">
               <text>蛋白 {{item.protein}}g</text>
               <text>碳水 {{item.carb}}g</text>
-              <button class="add-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="addFood">加入记录</button>
+              <button
+                class="add-btn"
+                data-id="{{item.id}}"
+                loading="{{addingFoodId === item.id}}"
+                disabled="{{!!addingFoodId}}"
+                bindtap="addFood"
+              >{{addingFoodId === item.id ? '记下…' : '加入记录'}}</button>
             </view>
           </view>
         </view>
@@ -195,6 +212,7 @@
         <view class="empty-mark">空</view>
         <view class="empty-title">暂时没有对上的菜</view>
         <view class="empty-desc">不在食堂吃的话，切到「自己记」，写个名字就能估。</view>
+        <button class="empty-action" bindtap="switchToManual">去自己记</button>
       </view>
 
       <view class="list-footer">
@@ -206,11 +224,15 @@
 
 <login-modal
   show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
   bind:close="onLoginModalClose"
   bind:success="onLoginModalSuccess"
 />
 <student-verify-modal
   show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
   bind:close="onStudentVerifyModalClose"
   bind:confirm="onStudentVerifyModalConfirm"
 />

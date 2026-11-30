@@ -118,6 +118,48 @@
   line-height: 1.55;
 }
 
+.error-banner {
+  margin-bottom: 20rpx;
+  padding: 18rpx 22rpx;
+  color: #b45309;
+  font-size: 24rpx;
+  line-height: 1.5;
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+  border-radius: 16rpx;
+}
+
+.success-action {
+  width: 100%;
+  max-width: 360rpx;
+  margin-top: 28rpx;
+}
+
+.pending-browse {
+  margin-top: 16rpx;
+}
+
+.photo-empty {
+  margin-top: 16rpx;
+  padding: 24rpx 20rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.55;
+  text-align: center;
+  background: #fff;
+  border: 1rpx dashed #ebe8e2;
+  border-radius: 16rpx;
+}
+
+.method-btn {
+  width: 100%;
+  margin-top: 16rpx;
+}
+
+.btn-hover {
+  opacity: 0.88;
+}
+
 .unbind-btn {
   margin-top: 28rpx;
   padding: 0 36rpx;
@@ -310,6 +352,11 @@
 .primary-btn {
   color: #ffffff;
   background: #2c7a6b;
+}
+
+.primary-btn[disabled] {
+  color: #8a857c !important;
+  background: #f0eeea !important;
 }
 
 .ghost-btn {

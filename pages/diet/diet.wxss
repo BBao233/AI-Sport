@@ -72,6 +72,10 @@ page {
   border-radius: 24rpx;
 }
 
+.today-bar--hint {
+  color: #8a857c;
+}
+
 .today-label {
   color: #8a857c;
   font-size: 24rpx;
@@ -218,6 +222,42 @@ page {
   font-weight: 600;
   background: #eef6f3;
   border-radius: 999rpx;
+}
+
+.ai-error {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  background: #fff7ed;
+  border: 1rpx solid #fed7aa;
+  border-radius: 16rpx;
+}
+
+.ai-error-text {
+  color: #b45309;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.ai-error-actions {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.ghost-mini {
+  flex: 1;
+  height: 64rpx;
+  margin: 0;
+  color: #2c7a6b;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 64rpx;
+  background: #eef6f3;
+  border-radius: 999rpx;
+}
+
+.ghost-mini::after {
+  border: none;
 }
 
 .ai-result {
@@ -540,6 +580,27 @@ page {
   line-height: 1;
   background: #2c7a6b;
   border-radius: 999rpx;
+}
+
+.add-btn[disabled] {
+  color: #8a857c;
+  background: #f0eeea;
+}
+
+.empty-action {
+  height: 64rpx;
+  margin-top: 20rpx;
+  padding: 0 28rpx;
+  color: #2c7a6b;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 64rpx;
+  background: #eef6f3;
+  border-radius: 999rpx;
+}
+
+.empty-action::after {
+  border: none;
 }
 
 .empty-card {
