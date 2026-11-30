@@ -67,11 +67,20 @@ Page({
     boardSyncLabel: '',
     discussingCount: 18,
     waitSeconds: 0,
+    remainingSeconds: matchService.MATCH_TIMEOUT_SECONDS,
+    matchProgress: 0,
     timeoutSeconds: matchService.MATCH_TIMEOUT_SECONDS,
     matchId: '',
     matchedUser: null,
     roomId: '',
     enteringRoom: false,
+    startingMatch: false,
+    cancelling: false,
+    failKind: '',
+    joiningId: '',
+    boardLoading: false,
+    boardSyncTone: '',
+    unreadTotal: 0,
     tickTimer: null,
     pollTimer: null,
     userId: '',
@@ -119,9 +128,19 @@ Page({
   },
 
   async refreshSharedBoard() {
+    const showLoading = !(this.data.activities && this.data.activities.length)
+    if (showLoading) {
+      this.setData({ boardLoading: true })
+    }
+
     const remote = await plazaApi.listActivities()
     if (!remote) {
-      this.setData({ boardSyncLabel: '只在这台手机上' })
+      this.setData({
+        boardLoading: false,
+        boardSyncLabel: plazaApi.getLastError() === 'network' ? '同步失败，先看本机缓存' : '只在这台手机上',
+        boardSyncTone: 'warn',
+      })
+      this.loadPlaza()
       return
     }
 
@@ -139,7 +158,11 @@ Page({
       scheduleService.saveSharedActivities(list)
     }
 
-    this.setData({ boardSyncLabel: '已连上共享组局' })
+    this.setData({
+      boardLoading: false,
+      boardSyncLabel: '已连上共享组局',
+      boardSyncTone: '',
+    })
     this.loadPlaza()
   },
 
@@ -187,10 +210,15 @@ Page({
           statusDesc: '选好偏好，我们帮你在同校区找现在有空的人。',
           coreText: '我',
           waitSeconds: 0,
+          remainingSeconds: this.data.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
+          matchProgress: 0,
           matchId: '',
           matchedUser: null,
           roomId: '',
           enteringRoom: false,
+          startingMatch: false,
+          cancelling: false,
+          failKind: '',
         },
         overrides
       )
@@ -274,6 +302,41 @@ Page({
       myActivities: feed.myActivities,
       emptyState,
     })
+    this.refreshUnreadBadges(feed.myActivities)
+  },
+
+  async refreshUnreadBadges(myActivities) {
+    const list = myActivities || this.data.myActivities || []
+    if (!this.data.userId || !list.length) {
+      if (this.data.unreadTotal) {
+        const stats = Object.assign({}, this.data.boardStats, { myBadgeText: '' })
+        this.setData({ unreadTotal: 0, boardStats: stats })
+      }
+      return
+    }
+
+    const next = []
+    let unreadTotal = 0
+    for (let i = 0; i < list.length; i += 1) {
+      const item = list[i]
+      const unreadCount = await matchService.countUnreadForRoom(item.roomId, this.data.userId)
+      unreadTotal += unreadCount
+      next.push(
+        Object.assign({}, item, {
+          unreadCount,
+          unreadText: unreadCount > 99 ? '99+' : unreadCount > 0 ? String(unreadCount) : '',
+        })
+      )
+    }
+
+    const stats = Object.assign({}, this.data.boardStats, {
+      myBadgeText: unreadTotal > 99 ? '99+' : unreadTotal > 0 ? String(unreadTotal) : '',
+    })
+    this.setData({
+      myActivities: next,
+      unreadTotal,
+      boardStats: stats,
+    })
   },
 
   async switchMainTab(event) {
@@ -281,7 +344,10 @@ Page({
     if (!activeTab || activeTab === this.data.activeTab) return
 
     if (activeTab === 'mine') {
-      const ok = await authGate.requireLogin(this)
+      const ok = await authGate.requireLogin(this, {
+        title: '登录后查看我的局',
+        desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+      })
       if (!ok) return
       this.ensureUserInfo()
       this.loadPlaza()
@@ -404,7 +470,10 @@ Page({
   },
 
   async openFilterPage() {
-    const ok = await authGate.requireLogin(this)
+    const ok = await authGate.requireLogin(this, {
+      title: '登录后才能保存筛选',
+      desc: '登录后可以记住校区、项目这些偏好，下次打开还在。',
+    })
     if (!ok) return
     wx.navigateTo({ url: '/package-extra/schedule/filter' })
   },
@@ -426,7 +495,10 @@ Page({
     }
 
     if (key === 'mine') {
-      const ok = await authGate.requireLogin(this)
+      const ok = await authGate.requireLogin(this, {
+        title: '登录后查看我的局',
+        desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+      })
       if (!ok) return
       this.ensureUserInfo()
       this.loadPlaza()
@@ -461,15 +533,36 @@ Page({
     wx.navigateTo({ url: `/package-extra/schedule/detail?id=${activityId}` })
   },
 
+  async onJoinPillTap(event) {
+    const activityId = event.currentTarget.dataset.id
+    const item = (this.data.activities || []).find((row) => row.id === activityId)
+    if (!activityId || !item || this.data.joiningId) return
+
+    if (item.joined) {
+      this.enterMyRoom(event)
+      return
+    }
+    if (!item.canJoin) {
+      wx.showToast({ title: item.joinLabel || '暂时不能加入', icon: 'none' })
+      return
+    }
+    await this.joinActivity(event)
+  },
+
   async joinActivity(event) {
     const activityId = event.currentTarget.dataset.id
-    if (!activityId) return
+    if (!activityId || this.data.joiningId) return
 
-    const ok = await authGate.requireStudentVerified(this)
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '加入组局前确认学生身份',
+      desc: '组局是校园功能。验证一次后，就可以 +1 进群聊。',
+    })
     if (!ok) return
 
+    this.setData({ joiningId: activityId })
     const userInfo = authService.getCurrentUser()
     const result = scheduleService.joinActivity(activityId, userInfo)
+    this.setData({ joiningId: '' })
 
     wx.showToast({
       title: result.message,
@@ -484,6 +577,7 @@ Page({
       const previous = matchService.getRoomContext()
       const context = scheduleService.buildRoomContext(result.activity, userInfo, previous)
       matchService.saveRoomContext(context)
+      matchService.markRoomRead(result.activity.roomId, Date.now())
 
       setTimeout(() => {
         wx.navigateTo({
@@ -494,7 +588,10 @@ Page({
   },
 
   async enterMyRoom(event) {
-    const ok = await authGate.requireStudentVerified(this)
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '进群聊前确认学生身份',
+      desc: '聊天室只对已验证的同学开放，避免无关账号进群。',
+    })
     if (!ok) return
 
     const userInfo = authService.getCurrentUser()
@@ -508,6 +605,7 @@ Page({
     const context = scheduleService.buildRoomContext(activity, userInfo, previous)
     matchService.saveRoomContext(context)
 
+    matchService.markRoomRead(activity.roomId, Date.now())
     wx.navigateTo({
       url: `/package-extra/room/index?roomId=${activity.roomId}&activityId=${activity.id}`,
     })
@@ -535,7 +633,10 @@ Page({
   },
 
   async goLoginForMine() {
-    const ok = await authGate.requireLogin(this)
+    const ok = await authGate.requireLogin(this, {
+      title: '登录后查看我的局',
+      desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+    })
     if (!ok) return
     this.ensureUserInfo()
     this.loadPlaza()
@@ -543,7 +644,10 @@ Page({
   },
 
   async goCreateActivity() {
-    const ok = await authGate.requireStudentVerified(this)
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '发起组局前确认学生身份',
+      desc: '发局给同学看之前，先确认你是在校学生。',
+    })
     if (!ok) return
 
     wx.navigateTo({ url: '/package-extra/schedule/create' })
@@ -571,25 +675,44 @@ Page({
   },
 
   async startMatch() {
-    if (this.data.status === 'matching') return
+    if (this.data.status === 'matching' || this.data.startingMatch) return
+    await this.beginMatch({ demo: false })
+  },
 
-    const ok = await authGate.requireStudentVerified(this)
+  async startDemoMatch() {
+    if (this.data.status === 'matching' || this.data.startingMatch) return
+    await this.beginMatch({ demo: true })
+  },
+
+  async beginMatch(options = {}) {
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '开始匹配前确认学生身份',
+      desc: '马上约只在同校同学之间配对。验证一次后就可以继续。',
+    })
     if (!ok) return
 
     const userInfo = authService.getCurrentUser()
     const session = this.invalidateMatchSession()
+    const demo = !!options.demo
 
     this.clearTimers()
     this.setData({
       status: 'matching',
-      statusTitle: '正在帮你找人…',
-      statusDesc: '同一校区有人同时在约，会直接配上。等一会儿没有人，再给你演示一位同学。',
+      statusTitle: demo ? '演示配对中…' : '正在帮你找人…',
+      statusDesc: demo
+        ? '这是单人演示，几秒后会配上一位示例同学，方便你看聊天室。'
+        : '同一校区有人同时点马上约，会直接配上。超时后不会随便塞一个演示同学。',
       coreText: '搜',
       waitSeconds: 0,
+      remainingSeconds: this.data.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
+      matchProgress: 0,
       matchedUser: null,
       roomId: '',
       matchId: '',
       enteringRoom: false,
+      startingMatch: true,
+      cancelling: false,
+      failKind: '',
     })
 
     try {
@@ -598,6 +721,7 @@ Page({
         nickname: userInfo.nickname,
         avatarText: userInfo.avatarText,
         matchKind: 'instant',
+        demo,
         level: userInfo.level,
         tags: userInfo.tags,
         goal: this.data.selectedGoalName,
@@ -613,22 +737,32 @@ Page({
         return
       }
 
+      if (result.status === 'offline') {
+        this.showFailed(result.message, 'offline')
+        return
+      }
+
       this.setData({
+        startingMatch: false,
         matchId: result.matchId,
         timeoutSeconds: result.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
+        remainingSeconds: result.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
+        matchProgress: 0,
       })
 
       this.startTick(session)
       this.startPolling(result.pollInterval || matchService.POLL_INTERVAL_MS, session)
     } catch (error) {
       if (this.isMatchSessionActive(session)) {
-        this.showFailed('网络异常，请稍后重试。')
+        this.showFailed('网络异常，请检查后重试。', 'network')
       }
     }
   },
 
   async cancelMatch() {
+    if (this.data.cancelling) return
     const matchId = this.data.matchId
+    this.setData({ cancelling: true })
     this.invalidateMatchSession()
     this.clearTimers()
 
@@ -650,13 +784,19 @@ Page({
       }
 
       const nextSeconds = this.data.waitSeconds + 1
+      const remainingSeconds = Math.max(0, this.data.timeoutSeconds - nextSeconds)
 
       if (nextSeconds >= this.data.timeoutSeconds) {
         this.handleTimeout(session)
         return
       }
 
-      this.setData({ waitSeconds: nextSeconds })
+      const timeoutSeconds = this.data.timeoutSeconds || 1
+      this.setData({
+        waitSeconds: nextSeconds,
+        remainingSeconds,
+        matchProgress: Math.min(100, Math.round((nextSeconds / timeoutSeconds) * 100)),
+      })
     }, 1000)
 
     this.setData({ tickTimer })
@@ -683,10 +823,14 @@ Page({
 
       if (result.status === 'matched') {
         this.handleMatched(result, session)
+        return
+      }
+      if (result.status === 'error') {
+        this.showFailed(result.message || '匹配状态获取失败，请重新尝试。', 'network')
       }
     } catch (error) {
       if (this.isMatchSessionActive(session)) {
-        this.showFailed('匹配状态获取失败，请重新尝试。')
+        this.showFailed('匹配状态获取失败，请重新尝试。', 'network')
       }
     }
   },
@@ -740,6 +884,9 @@ Page({
 
     wx.navigateTo({
       url: `/package-extra/room/index?roomId=${roomId}`,
+      success: () => {
+        matchService.markRoomRead(roomId, Date.now())
+      },
       fail: () => {
         this.setData({ enteringRoom: false })
         wx.showToast({ title: '进房失败，请点「进入聊天室」重试', icon: 'none' })
@@ -765,21 +912,32 @@ Page({
       await matchService.cancelMatch(matchId)
     }
 
-    this.showFailed('暂时没有找到合适的人，换个条件再试试。')
+    this.showFailed('20 秒内同校区没有人同时在约。可以再试一次，或先去广场组局。', 'timeout')
   },
 
-  showFailed(message) {
+  showFailed(message, failKind = 'error') {
     this.invalidateMatchSession()
     this.clearTimers()
+    const titles = {
+      timeout: '这轮没有配上',
+      offline: '连不上组局服务',
+      network: '匹配暂时中断',
+      error: '这次没找到合适的人',
+    }
     this.setData({
       status: 'failed',
-      statusTitle: '这次没找到合适的人',
+      failKind,
+      statusTitle: titles[failKind] || titles.error,
       statusDesc: message,
-      coreText: '等',
+      coreText: failKind === 'timeout' ? '时' : '等',
       matchId: '',
       matchedUser: null,
       roomId: '',
       enteringRoom: false,
+      startingMatch: false,
+      cancelling: false,
+      remainingSeconds: 0,
+      matchProgress: 100,
     })
   },
 

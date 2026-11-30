@@ -1,8 +1,8 @@
 <view wx:if="{{show}}" class="mask" catchtouchmove="noop">
   <view class="sheet" catchtap="noop">
     <view class="mark">登</view>
-    <view class="title">先登录一下</view>
-    <view class="desc">用微信手机号登录后，就能记录训练、查饮食、找搭子啦。</view>
+    <view class="title">{{title || '先登录一下'}}</view>
+    <view class="desc">{{desc || '用微信手机号登录后，就能记录训练、查饮食、找搭子啦。'}}</view>
     <button
       class="primary-btn"
       open-type="getPhoneNumber"

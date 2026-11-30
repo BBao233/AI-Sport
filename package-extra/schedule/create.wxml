@@ -1,0 +1,154 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro-title">组一局</view>
+    <view class="intro-desc">时间、项目、在哪见面写清楚，同学看到就能 +1。</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="label">组局标题</text>
+      <input class="input" placeholder="例如：周末羽毛球双打缺 2 人" value="{{title}}" data-field="title" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">活动日期与时间</text>
+      <view class="picker-grid">
+        <picker mode="date" start="{{minDate}}" value="{{eventDate}}" bindchange="onDateChange">
+          <view class="picker-card">
+            <text class="picker-label">日期</text>
+            <text class="picker-value">{{eventDate || '选择日期'}}</text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{eventTime}}" bindchange="onTimeChange">
+          <view class="picker-card">
+            <text class="picker-label">时间</text>
+            <text class="picker-value">{{eventTime}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">运动项目</text>
+      <view class="chip-row">
+        <block wx:for="{{sports}}" wx:key="key">
+          <view
+            class="chip {{sport === item.key ? 'chip--active' : ''}}"
+            data-field="sport"
+            data-value="{{item.key}}"
+            bindtap="selectChip"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">校区</text>
+      <view class="chip-row">
+        <block wx:for="{{campuses}}" wx:key="key">
+          <view
+            class="chip {{campus === item.key ? 'chip--active' : ''}}"
+            data-field="campus"
+            data-value="{{item.key}}"
+            bindtap="selectChip"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">见面地点</text>
+      <input class="input" placeholder="例如：翔安体育馆 3 号场" value="{{location}}" data-field="location" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">人数上限</text>
+      <picker mode="selector" range="{{maxMemberOptions}}" bindchange="changeMaxMembers">
+        <view class="picker-value">{{maxMembers}} 人</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">运动目标</text>
+      <view class="chip-row">
+        <block wx:for="{{goals}}" wx:key="key">
+          <view
+            class="chip {{goal === item.key ? 'chip--active' : ''}}"
+            data-field="goal"
+            data-value="{{item.key}}"
+            bindtap="selectChip"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">经验要求</text>
+      <view class="chip-row">
+        <block wx:for="{{experienceOptions}}" wx:key="key">
+          <view
+            class="chip {{experience === item.key ? 'chip--active' : ''}}"
+            data-field="experience"
+            data-value="{{item.key}}"
+            bindtap="selectChip"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">性别要求</text>
+      <view class="chip-row">
+        <block wx:for="{{genderOptions}}" wx:key="key">
+          <view
+            class="chip {{genderReq === item.key ? 'chip--active' : ''}}"
+            data-field="genderReq"
+            data-value="{{item.key}}"
+            bindtap="selectChip"
+          >{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="label">补充说明</text>
+      <textarea class="textarea" placeholder="装备、集合方式、水平说明等" value="{{note}}" data-field="note" bindinput="onInput" />
+    </view>
+
+    <view class="field">
+      <text class="label">标签（最多 3 个）</text>
+      <view class="tag-input-row">
+        <input class="input tag-input" placeholder="例如：新手友好" value="{{tagInput}}" data-field="tagInput" bindinput="onInput" />
+        <view class="tag-add" bindtap="addTag">添加</view>
+      </view>
+      <view class="chip-row">
+        <view wx:for="{{tags}}" wx:for-index="index" wx:key="*this" class="tag-item" data-index="{{index}}" bindtap="removeTag">
+          {{item}} ×
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <button
+    class="submit-btn {{submitting ? 'submit-btn--disabled' : ''}}"
+    hover-class="btn-hover"
+    loading="{{submitting}}"
+    disabled="{{submitting}}"
+    bindtap="submitForm"
+  >{{submitting ? '发布中…' : '发布组局'}}</button>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

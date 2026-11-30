@@ -138,6 +138,27 @@
   border-radius: 24rpx;
 }
 
+.chat-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 36rpx 20rpx 20rpx;
+  text-align: center;
+}
+
+.chat-empty-title {
+  color: #2c2a26;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.chat-empty-desc {
+  margin-top: 8rpx;
+  color: #8a857c;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
 .msg {
   margin-bottom: 18rpx;
   max-width: 78%;
@@ -214,6 +235,10 @@
 .send-btn--active {
   color: #ffffff;
   background: #2c7a6b;
+}
+
+.send-btn--disabled {
+  opacity: 0.55;
 }
 
 .contact-panel {
@@ -324,6 +349,12 @@
   margin-top: 18rpx;
   color: #ffffff;
   background: #2c7a6b;
+}
+
+.copy-btn--disabled,
+.copy-btn[disabled] {
+  color: #8a857c;
+  background: #f0eeea;
 }
 
 .leave-btn {

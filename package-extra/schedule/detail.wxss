@@ -247,6 +247,45 @@
   font-size: 24rpx;
 }
 
+.empty-state {
+  padding: 120rpx 28rpx;
+  text-align: center;
+}
+
+.empty-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 88rpx;
+  height: 88rpx;
+  color: #2c7a6b;
+  font-size: 32rpx;
+  font-weight: 700;
+  background: #eef6f3;
+  border-radius: 50%;
+}
+
+.empty-title {
+  margin-top: 24rpx;
+  color: #2c2a26;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.empty-desc {
+  margin-top: 12rpx;
+  margin-bottom: 32rpx;
+  color: #8a857c;
+  font-size: 26rpx;
+  line-height: 1.55;
+}
+
+.primary-btn[disabled],
+.secondary-btn[disabled],
+.ghost-btn[disabled] {
+  opacity: 0.5;
+}
+
 .btn-hover {
   opacity: 0.88;
 }

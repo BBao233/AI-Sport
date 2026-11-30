@@ -19,7 +19,7 @@
         <text class="hero-stat-label">我的局</text>
       </view>
     </view>
-    <view class="hero-sync" wx:if="{{boardSyncLabel}}">{{boardSyncLabel}}</view>
+    <view class="hero-sync {{boardSyncTone === 'warn' ? 'hero-sync--warn' : ''}}" wx:if="{{boardSyncLabel}}">{{boardSyncLabel}}</view>
   </view>
 
   <view class="main-tabs">
@@ -150,7 +150,15 @@
       <text class="feed-count">{{activities.length}} 场</text>
     </view>
 
-    <block wx:if="{{activities.length > 0}}">
+    <view wx:if="{{boardLoading && activities.length === 0}}" class="feed-loading">
+      <view class="skeleton-card" wx:for="{{[1,2,3]}}" wx:key="*this">
+        <view class="skeleton-line skeleton-line--title"></view>
+        <view class="skeleton-line"></view>
+        <view class="skeleton-line skeleton-line--short"></view>
+      </view>
+    </view>
+
+    <block wx:elif="{{activities.length > 0}}">
       <block wx:for="{{activities}}" wx:key="id">
         <view class="post-card" data-id="{{item.id}}" bindtap="openActivityDetail">
           <view class="post-head">
@@ -163,10 +171,10 @@
               <view class="host-meta">{{item.timeLabel}} · {{item.campusName}}</view>
             </view>
             <view
-              class="join-pill {{item.canJoin ? '' : 'join-pill--muted'}}"
+              class="join-pill {{item.canJoin ? '' : 'join-pill--muted'}} {{joiningId === item.id ? 'join-pill--busy' : ''}}"
               data-id="{{item.id}}"
-              catchtap="joinActivity"
-            >{{item.canJoin ? '+1' : item.joinLabel}}</view>
+              catchtap="onJoinPillTap"
+            >{{joiningId === item.id ? '加入中' : (item.canJoin ? '+1' : item.joinLabel)}}</view>
           </view>
 
           <view class="post-title">{{item.title}}</view>
@@ -228,7 +236,7 @@
         <view class="chip-row chip-row--wrap">
           <block wx:for="{{goals}}" wx:key="key">
             <view
-              class="soft-chip {{goal === item.key ? 'soft-chip--active' : ''}}"
+              class="soft-chip {{goal === item.key ? 'soft-chip--active' : ''}} {{status === 'matching' ? 'soft-chip--disabled' : ''}}"
               data-goal="{{item.key}}"
               bindtap="selectGoal"
             >{{item.name}}</view>
@@ -242,7 +250,7 @@
           <block wx:for="{{campuses}}" wx:key="key">
             <view
               wx:if="{{item.key !== 'all'}}"
-              class="soft-chip {{campus === item.key ? 'soft-chip--active' : ''}}"
+              class="soft-chip {{campus === item.key ? 'soft-chip--active' : ''}} {{status === 'matching' ? 'soft-chip--disabled' : ''}}"
               data-campus="{{item.key}}"
               bindtap="selectCampus"
             >{{item.name}}</view>
@@ -267,7 +275,10 @@
         </view>
 
         <view wx:if="{{status === 'matching'}}" class="match-wait">
-          已等待 {{waitSeconds}} 秒 · 同校区优先
+          已等待 {{waitSeconds}} 秒 · 还剩 {{remainingSeconds}} 秒
+        </view>
+        <view wx:if="{{status === 'matching'}}" class="match-progress">
+          <view class="match-progress-fill" style="width: {{matchProgress}}%;"></view>
         </view>
 
         <view wx:if="{{matchedUser}}" class="matched-card">
@@ -282,18 +293,23 @@
           <button
             class="ghost-btn ghost-btn--block"
             hover-class="btn-hover"
+            loading="{{cancelling}}"
+            disabled="{{cancelling}}"
             bindtap="cancelMatch"
-          >先不找了</button>
+          >{{cancelling ? '正在取消…' : '先不找了'}}</button>
         </block>
         <block wx:elif="{{status === 'matched'}}">
           <button
             class="primary-btn primary-btn--block"
             hover-class="btn-hover"
+            loading="{{enteringRoom}}"
+            disabled="{{enteringRoom}}"
             bindtap="enterMatchRoom"
-          >进入聊天室</button>
+          >{{enteringRoom ? '正在进入…' : '进入聊天室'}}</button>
           <button
             class="ghost-btn ghost-btn--block"
             hover-class="btn-hover"
+            disabled="{{enteringRoom}}"
             bindtap="rematchFromSuccess"
           >再匹配一次</button>
         </block>
@@ -301,8 +317,23 @@
           <button
             class="primary-btn primary-btn--block"
             hover-class="btn-hover"
+            loading="{{startingMatch}}"
+            disabled="{{startingMatch}}"
             bindtap="startMatch"
           >{{status === 'failed' ? '再试一次' : '开始匹配'}}</button>
+          <button
+            wx:if="{{status === 'failed' && (failKind === 'timeout' || failKind === 'offline')}}"
+            class="ghost-btn ghost-btn--block"
+            hover-class="btn-hover"
+            disabled="{{startingMatch}}"
+            bindtap="startDemoMatch"
+          >用演示继续</button>
+          <button
+            wx:if="{{status === 'failed'}}"
+            class="ghost-btn ghost-btn--block"
+            hover-class="btn-hover"
+            bindtap="goPlaza"
+          >去逛逛广场</button>
         </block>
       </view>
     </view>
@@ -334,7 +365,10 @@
           <view class="post-card post-card--mine">
             <view class="mine-card-head">
               <view class="post-title">{{item.title}}</view>
-              <text class="mine-status mine-status--{{item.statusTone}}">{{item.statusLabel}}</text>
+              <view class="mine-head-meta">
+                <text wx:if="{{item.unreadText}}" class="unread-pill">{{item.unreadText}}</text>
+                <text class="mine-status mine-status--{{item.statusTone}}">{{item.statusLabel}}</text>
+              </view>
             </view>
             <view class="post-location">{{item.timeLabel}} · {{item.campusName}} · {{item.sportName}}</view>
             <view class="post-tags">
@@ -374,11 +408,15 @@
 
 <login-modal
   show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
   bind:close="onLoginModalClose"
   bind:success="onLoginModalSuccess"
 />
 <student-verify-modal
   show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
   bind:close="onStudentVerifyModalClose"
   bind:confirm="onStudentVerifyModalConfirm"
 />
