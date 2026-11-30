@@ -1,2 +1,15 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep binaries out of CRLF / text conversion so checkout stays valid
+*.onnx binary
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.mp3 binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
