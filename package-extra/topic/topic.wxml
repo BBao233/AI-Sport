@@ -1,0 +1,80 @@
+<view class="page">
+  <view class="topic-head">
+    <view class="topic-card">
+      <view class="topic-row">
+        <view>
+          <text class="topic-title">{{topic.title}}</text>
+          <text class="topic-desc">{{topic.desc}}</text>
+          <text class="topic-online">{{discussingCount}} 人在聊</text>
+        </view>
+        <view class="topic-count">{{messages.length}}</view>
+      </view>
+      <view class="topic-tags">
+        <text wx:for="{{topic.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showEmptyGuide}}" class="topic-empty-guide">
+    还没有人发言，用下方快捷回复开聊吧——现在约有 {{discussingCount}} 人在附近逛话题。
+  </view>
+
+  <view class="safe-note">
+    <text class="safe-title">友好讨论提醒</text>
+    <text class="safe-desc">不发布联系方式、医疗承诺或攻击性内容，遇到不适内容请及时举报和屏蔽。</text>
+    <view class="safe-actions">
+      <view class="safe-link" bindtap="goRules">查看社区规范</view>
+      <view class="safe-link" bindtap="reportTopic">举报话题</view>
+    </view>
+  </view>
+
+  <scroll-view
+    class="chat-scroll"
+    scroll-y
+    scroll-with-animation
+    scroll-into-view="{{scrollIntoView}}"
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="message-list">
+      <block wx:for="{{messages}}" wx:key="id">
+        <view wx:if="{{item.type === 'system'}}" class="system-message">{{item.content}}</view>
+        <view wx:else id="topic-msg-{{item.id}}" class="message-row {{item.mine ? 'message-row--mine' : ''}}">
+          <view class="avatar">{{item.avatar}}</view>
+          <view class="bubble-wrap">
+            <view class="message-meta">
+              <text>{{item.name}}</text>
+              <text>{{item.time}}</text>
+            </view>
+            <view class="bubble">{{item.content}}</view>
+            <view wx:if="{{!item.mine}}" class="message-actions">
+              <text data-id="{{item.id}}" data-name="{{item.name}}" bindtap="reportMessage">举报</text>
+              <text data-id="{{item.id}}" data-name="{{item.name}}" bindtap="blockUser">屏蔽</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view id="topic-bottom" class="list-bottom"></view>
+    </view>
+  </scroll-view>
+
+  <view class="quick-row">
+    <block wx:for="{{quickReplies}}" wx:key="*this">
+      <view class="quick-reply" data-text="{{item}}" bindtap="useQuickReply">{{item}}</view>
+    </block>
+  </view>
+
+  <view class="composer">
+    <input
+      class="composer-input"
+      value="{{draft}}"
+      maxlength="120"
+      confirm-type="send"
+      placeholder="围绕今日话题友好讨论..."
+      placeholder-class="composer-placeholder"
+      bindinput="onDraftInput"
+      bindconfirm="sendMessage"
+    />
+    <button class="send-btn" bindtap="sendMessage" disabled="{{!canSend}}">发送</button>
+  </view>
+</view>

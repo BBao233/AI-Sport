@@ -138,6 +138,19 @@ dist
 # WeChat Mini Program
 project.private.config.json
 miniprogram_npm/
+server/.env
+server/data/
+
+# Local AI / pose services
+services/.venv/
+services/.env
+services/__pycache__/
+
+# Local merge scratch
+_merge_tmp/
+
+# Local extracted fonts for PDF generation
+scripts/fonts/
 
 # OS
 .DS_Store
