@@ -54,6 +54,9 @@ Page({
     ],
     exercise: 'squat',
     exerciseName: '深蹲',
+    cameraError: false,
+    usingLocalDemo: false,
+    saveError: '',
   },
 
   onLoad() {
@@ -233,6 +236,9 @@ Page({
     this.setData({
       isDetecting: true,
       connecting: true,
+      cameraError: false,
+      usingLocalDemo: false,
+      saveError: '',
       statusText: '正在连接…',
       lastCount: 0,
       lastFeedback: '',
@@ -299,22 +305,30 @@ Page({
       minutes: Math.min(300, Math.max(0, elapsedMin)),
     })
 
-    if (!saved) return
+    if (!saved) {
+      this.setData({ saveError: '这次计数没记下，停一下再试' })
+      wx.showToast({ title: '没记下，请稍后再试', icon: 'none' })
+      return
+    }
     this._poseSaved = true
+    this.setData({ saveError: '' })
     this.refreshHomeSummary()
     wx.showToast({ title: `已记下 ${name} ${total} 次`, icon: 'none' })
   },
 
   onCameraError(e) {
     console.error('[Camera]', e.detail)
-    wx.showToast({
-      title: '摄像头打开失败',
-      icon: 'none',
-    })
     this.setData({
+      cameraError: true,
       statusText: '摄像头打开失败',
       lastFeedback: '请检查权限，或换真机预览后再试。',
     })
+  },
+
+  async onRetryCamera() {
+    this.setData({ cameraError: false })
+    this._cleanupSession('重新开始')
+    await this.onStartCapture()
   },
 
   _setStatus(statusText, toast) {
@@ -371,8 +385,9 @@ Page({
     const label = poseDemo.exerciseLabel(this._currentExercise())
     this.setData({
       connecting: false,
+      usingLocalDemo: true,
       statusText: '正在计数',
-      lastFeedback: `好，现在做${label}，整个人留在画面里`,
+      lastFeedback: `检测服务没连上，先在本机帮你数${label}。整个人留在画面里`,
     })
     poseEvent.emitStatus({ status: 'local_demo', message: '本机计数' })
     wx.nextTick(() => this._initPoseCanvas())
@@ -424,6 +439,7 @@ Page({
 
     this.setData({
       connecting: false,
+      usingLocalDemo: false,
       statusText: '已连接，正在检测',
     })
     this._stopLocalDemo()
@@ -669,6 +685,8 @@ Page({
       this.setData({
         isDetecting: false,
         connecting: false,
+        cameraError: false,
+        usingLocalDemo: false,
         statusText: statusText || '未连接',
       })
       poseEvent.emitStatus({

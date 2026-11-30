@@ -14,7 +14,14 @@
       value="{{draft}}"
       bindinput="onInput"
     />
-    <button class="submit" hover-class="submit--hover" bindtap="onSubmit">发给我们</button>
+    <view wx:if="{{submitError}}" class="submit-error">{{submitError}}</view>
+    <button
+      class="submit"
+      hover-class="submit--hover"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+      bindtap="onSubmit"
+    >发给我们</button>
     <text wx:if="{{sent}}" class="thanks">收到了，谢谢你写下来。</text>
   </view>
 </view>
