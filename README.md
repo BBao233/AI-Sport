@@ -19,7 +19,7 @@ git clone https://github.com/BBao233/AI-Sport.git
 cd AI-Sport
 ```
 
-不要提交 `backends/plaza/.env`、密钥、ONNX 权重、`node_modules`。姿态模型由 rtmlib 在首次运行时下载。
+不要提交 `backends/plaza/.env`、密钥、ONNX 权重、演示 GIF、`node_modules`。姿态模型由 rtmlib 在首次运行时下载。演示动图见上游 Good-GYM，不进本仓库。
 
 ## 用微信开发者工具打开
 

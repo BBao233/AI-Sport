@@ -70,6 +70,7 @@ coverage.xml
 *.npz
 *.npy
 *.onnx
+*.gif
 
 # User data
 *.sqlite3

@@ -167,6 +167,10 @@ __pycache__/
 *.pt
 *.ckpt
 
+# Vendor demo GIFs (upstream only; they are ~14MB and bloat default clone)
+vendor/good-gym/assets/*.gif
+Good-GYM-master/assets/*.gif
+
 # Local merge scratch
 _merge_tmp/
 
