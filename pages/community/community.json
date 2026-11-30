@@ -1,5 +1,7 @@
 {
   "navigationBarTitleText": "找搭子",
-  "enablePullDownRefresh": false,
+  "navigationBarBackgroundColor": "#f6f5f1",
+  "backgroundColor": "#f6f5f1",
+  "enablePullDownRefresh": true,
   "usingComponents": {}
 }

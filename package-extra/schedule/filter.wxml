@@ -1,0 +1,81 @@
+<view class="page">
+  <view class="intro">
+    <view class="intro-title">按条件找局</view>
+    <view class="intro-desc">设置时间、项目、经验和性别要求，回到广场查看匹配结果。</view>
+  </view>
+
+  <view class="card">
+    <view class="section">
+      <view class="section-title">什么时候</view>
+      <view class="picker-grid">
+        <picker mode="date" value="{{scheduleDate}}" bindchange="onScheduleDateChange">
+          <view class="picker-card">
+            <text class="picker-label">预约日期</text>
+            <text class="picker-value">{{scheduleDate || '请选择'}}</text>
+          </view>
+        </picker>
+        <picker mode="time" value="{{scheduleTimeValue}}" bindchange="onScheduleTimeChange">
+          <view class="picker-card">
+            <text class="picker-label">意向时间</text>
+            <text class="picker-value">{{scheduleTimeValue}}</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">玩什么</view>
+      <view class="field-label">运动项目</view>
+      <view class="chip-row">
+        <view class="chip {{scheduleSport === 'all' ? 'chip--active' : ''}}" data-field="scheduleSport" data-value="all" bindtap="selectScheduleField">不限</view>
+        <block wx:for="{{sportOptions}}" wx:key="key">
+          <view class="chip {{scheduleSport === item.key ? 'chip--active' : ''}}" data-field="scheduleSport" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+      <view class="field-label field-label--spaced">校区</view>
+      <view class="chip-row">
+        <block wx:for="{{campuses}}" wx:key="key">
+          <view class="chip {{scheduleCampus === item.key ? 'chip--active' : ''}}" data-field="scheduleCampus" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+      <view class="field-label field-label--spaced">运动目标</view>
+      <view class="chip-row">
+        <block wx:for="{{goalOptions}}" wx:key="key">
+          <view class="chip {{scheduleGoal === item.key ? 'chip--active' : ''}}" data-field="scheduleGoal" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">组局要求</view>
+      <view class="field-label">经验要求</view>
+      <view class="chip-row">
+        <block wx:for="{{experienceOptions}}" wx:key="key">
+          <view class="chip {{scheduleExperience === item.key ? 'chip--active' : ''}}" data-field="scheduleExperience" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+      <view class="field-label field-label--spaced">性别要求</view>
+      <view class="chip-row">
+        <block wx:for="{{genderOptions}}" wx:key="key">
+          <view class="chip {{scheduleGender === item.key ? 'chip--active' : ''}}" data-field="scheduleGender" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+      <view class="field-label field-label--spaced">人数规模</view>
+      <view class="chip-row">
+        <block wx:for="{{groupSizeOptions}}" wx:key="key">
+          <view class="chip {{scheduleGroupSize === item.key ? 'chip--active' : ''}}" data-field="scheduleGroupSize" data-value="{{item.key}}" bindtap="selectScheduleField">{{item.name}}</view>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">补充说明</view>
+      <textarea class="textarea" placeholder="例如：希望找会双打的同学" value="{{preferenceNote}}" maxlength="120" bindinput="onPreferenceNoteInput" />
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="ghost-btn" hover-class="btn-hover" bindtap="resetScheduleForm">重置</button>
+    <button class="primary-btn" hover-class="btn-hover" bindtap="applyFilter">应用到广场</button>
+  </view>
+</view>
