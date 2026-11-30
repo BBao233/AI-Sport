@@ -527,7 +527,7 @@ Page({
   _startFrameCapture() {
     this._stopFrameCapture()
 
-    const cameraContext = wx.createCameraContext('camera')
+    const cameraContext = wx.createCameraContext()
     this._frameListener = cameraContext.onCameraFrame((frame) => {
       if (!this._socketReady || !this.data.isDetecting) return
 
@@ -550,6 +550,9 @@ Page({
         this.setData({ statusText: '画面采集失败' })
       }
     })
+    if (this._frameListener && typeof this._frameListener.start === 'function') {
+      this._frameListener.start()
+    }
   },
 
   _stopFrameCapture() {
