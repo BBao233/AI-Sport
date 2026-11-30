@@ -14,6 +14,16 @@
   justify-content: space-between;
 }
 
+.login-hint {
+  margin-bottom: 16rpx;
+  padding: 18rpx 22rpx;
+  color: #2c7a6b;
+  font-size: 24rpx;
+  line-height: 1.5;
+  background: #eef6f3;
+  border-radius: 16rpx;
+}
+
 .hero {
   align-items: flex-start;
   gap: 20rpx;
@@ -284,6 +294,15 @@
   border-radius: 999rpx;
 }
 
+.quick-train--busy {
+  color: #ffffff;
+  background: #2c7a6b;
+}
+
+.quick-train--disabled {
+  opacity: 0.45;
+}
+
 .quick-train-hint {
   display: block;
   margin-top: 12rpx;
@@ -408,6 +427,23 @@
   font-weight: 700;
   background: #2c7a6b;
   border-radius: 20rpx;
+}
+
+.training-submit--disabled {
+  color: #8a857c;
+  background: #f0eeea;
+}
+
+.field-error {
+  display: block;
+  margin-top: 8rpx;
+  color: #b45309;
+  font-size: 22rpx;
+}
+
+.field-input--error {
+  border-color: #fed7aa;
+  background: #fff7ed;
 }
 
 .record-row {

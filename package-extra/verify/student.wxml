@@ -12,11 +12,14 @@
     <view class="promise-item">这是一次性验证，通过后长期有效</view>
   </view>
 
+  <view wx:if="{{submitError}}" class="error-banner">{{submitError}}</view>
+
   <!-- 已通过：展示验证成功 + 解除绑定 -->
   <view wx:if="{{status === 'verified'}}" class="card success-card">
     <view class="success-icon">✓</view>
     <view class="success-title">验证成功</view>
     <view class="success-desc">学生身份已通过，可以找搭子、组局了</view>
+    <button class="primary-btn success-action" bindtap="goCommunity" hover-class="btn-hover">去找搭子</button>
     <button class="unbind-btn" bindtap="onUnbindTap" hover-class="unbind-btn--hover">解除绑定</button>
   </view>
 
@@ -32,6 +35,7 @@
         class="primary-btn demo-pass-btn"
         bindtap="onDemoApprove"
       >演示通过</button>
+      <button class="ghost-btn ghost-btn--block pending-browse" bindtap="goCommunity">先去逛逛广场</button>
     </view>
 
     <view class="method-card method-card--disabled">
@@ -67,15 +71,21 @@
   <view wx:else class="card">
     <view class="card-title">验证方式（任选其一）</view>
 
-    <view class="method-card" bindtap="onUnionPayTap">
+    <view class="method-card">
       <view class="method-head">
         <view class="method-icon method-icon--blue">闪</view>
         <view>
           <view class="method-name">云闪付大学生认证</view>
-          <view class="method-desc">跳转云闪付完成大学生身份认证</view>
+          <view class="method-desc">{{unionpayDesc}}</view>
         </view>
       </view>
-      <view class="method-action">去认证</view>
+      <button
+        class="primary-btn method-btn"
+        hover-class="btn-hover"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bindtap="onUnionPayTap"
+      >{{unionpayAction}}</button>
     </view>
 
     <view class="method-card method-card--photo">
@@ -90,10 +100,21 @@
       <view wx:if="{{photoPath}}" class="photo-preview">
         <image class="photo-image" src="{{photoPath}}" mode="aspectFill" />
       </view>
+      <view wx:else class="photo-empty">还没选照片。拍学生证信息页即可，审核只看身份。</view>
 
       <view class="photo-actions">
-        <button class="ghost-btn photo-action-btn" bindtap="onChoosePhoto">选择照片</button>
-        <button class="primary-btn photo-action-btn" bindtap="onSubmitPhoto">提交审核</button>
+        <button
+          class="ghost-btn photo-action-btn"
+          loading="{{choosingPhoto}}"
+          disabled="{{choosingPhoto || submitting}}"
+          bindtap="onChoosePhoto"
+        >{{photoPath ? '重选照片' : '选择照片'}}</button>
+        <button
+          class="primary-btn photo-action-btn"
+          loading="{{submitting}}"
+          disabled="{{!photoPath || submitting}}"
+          bindtap="onSubmitPhoto"
+        >提交审核</button>
       </view>
     </view>
   </view>
@@ -109,11 +130,15 @@
 
 <login-modal
   show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
   bind:close="onLoginModalClose"
   bind:success="onLoginModalSuccess"
 />
 <student-verify-modal
   show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
   bind:close="onStudentVerifyModalClose"
   bind:confirm="onStudentVerifyModalConfirm"
 />
