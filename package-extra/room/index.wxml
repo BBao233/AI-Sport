@@ -34,6 +34,10 @@
 
     <block wx:if="{{activeTab === 'chat'}}">
       <scroll-view class="chat-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+        <view wx:if="{{chatEmpty}}" class="chat-empty">
+          <text class="chat-empty-title">还没有人说话</text>
+          <text class="chat-empty-desc">先打个招呼，约好时间和见面地点。</text>
+        </view>
         <block wx:for="{{messages}}" wx:key="id">
           <view class="msg msg--{{item.role}}">
             <text wx:if="{{item.role === 'partner' && item.senderName}}" class="msg-name">{{item.senderName}}</text>
@@ -43,8 +47,8 @@
         <view id="room-bottom"></view>
       </scroll-view>
       <view class="chat-input-row">
-        <input class="chat-input" placeholder="约时间、地点…" value="{{draft}}" bindinput="onDraftInput" confirm-type="send" bindconfirm="sendMessage" />
-        <view class="send-btn {{canSend ? 'send-btn--active' : ''}}" bindtap="sendMessage">发送</view>
+        <input class="chat-input" placeholder="约时间、地点…" value="{{draft}}" bindinput="onDraftInput" confirm-type="send" bindconfirm="sendMessage" disabled="{{roomMissing || sending}}" />
+        <view class="send-btn {{canSend && !sending ? 'send-btn--active' : 'send-btn--disabled'}}" bindtap="sendMessage">{{sending ? '发送中' : '发送'}}</view>
       </view>
     </block>
 
@@ -60,7 +64,7 @@
           <text class="field-label">对方联系方式</text>
           <view class="partner-contact">{{partnerContact || '匹配后可见'}}</view>
         </view>
-        <button class="copy-btn" bindtap="copyContact">复制对方联系方式</button>
+        <button class="copy-btn {{partnerContact ? '' : 'copy-btn--disabled'}}" disabled="{{!partnerContact}}" bindtap="copyContact">{{partnerContact ? '复制对方联系方式' : '对方还没留下联系方式'}}</button>
       </view>
     </block>
 

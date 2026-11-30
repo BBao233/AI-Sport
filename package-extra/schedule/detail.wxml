@@ -1,0 +1,123 @@
+<view class="page" wx:if="{{activityLoading}}">
+  <view class="empty-state">
+    <view class="empty-mark">…</view>
+    <view class="empty-title">正在打开这局</view>
+    <view class="empty-desc">稍等一下，正在同步组局信息。</view>
+  </view>
+</view>
+
+<view class="page" wx:elif="{{activityMissing}}">
+  <view class="empty-state">
+    <view class="empty-mark">失</view>
+    <view class="empty-title">这局已经找不到了</view>
+    <view class="empty-desc">可能已结束或还没同步过来。回广场看看别的局吧。</view>
+    <button class="secondary-btn" hover-class="btn-hover" bindtap="goPlaza">回找搭子</button>
+  </view>
+</view>
+
+<view class="page" wx:elif="{{activity}}">
+  <view class="hero">
+    <view class="hero-top">
+      <view class="sport-badge">{{activity.sportName}}</view>
+      <view wx:if="{{activity.hot}}" class="hot-badge">热门</view>
+      <view wx:if="{{activity.isAlmostFull}}" class="warn-badge">即将满员</view>
+    </view>
+    <view class="hero-title">{{activity.title}}</view>
+    <view class="hero-meta">
+      <text>{{activity.timeLabel}}</text>
+      <text>{{activity.campusName}}</text>
+      <text>{{activity.goalName}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">这场局</view>
+    <view class="info-row">
+      <text class="info-label">地点</text>
+      <text class="info-value">{{activity.location}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">经验</text>
+      <text class="info-value">{{activity.experienceName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">性别</text>
+      <text class="info-value">{{activity.genderReqName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">人数</text>
+      <text class="info-value">{{activity.memberCount}} / {{activity.maxMembers}} 人</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{activity.fillPercent}}%;"></view>
+    </view>
+    <view wx:if="{{activity.note}}" class="info-note">{{activity.note}}</view>
+    <view class="tag-row">
+      <text wx:for="{{activity.tags}}" wx:key="*this" class="tag">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">已加入 {{activity.memberCount}} 人</view>
+    <view class="member-list">
+      <block wx:for="{{activity.members}}" wx:key="id">
+        <view class="member-item">
+          <view class="member-avatar">{{item.avatarText}}</view>
+          <view class="member-copy">
+            <view class="member-name">
+              {{item.nickname}}
+              <text wx:if="{{item.isHost}}" class="host-tag">发起人</text>
+              <text wx:if="{{item.id === userId}}" class="me-tag">我</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="action-bar">
+    <button
+      wx:if="{{activity.canJoin}}"
+      class="primary-btn"
+      hover-class="btn-hover"
+      loading="{{actionBusy}}"
+      disabled="{{actionBusy}}"
+      bindtap="onJoinTap"
+    >{{actionBusy ? '加入中…' : '+1 加入组局'}}</button>
+
+    <block wx:elif="{{activity.joined}}">
+      <button
+        class="secondary-btn"
+        hover-class="btn-hover"
+        loading="{{actionBusy}}"
+        disabled="{{actionBusy}}"
+        bindtap="onEnterRoomTap"
+      >进入群聊</button>
+      <view wx:if="{{isCurrentUserHost}}" class="host-tip">你是发起人，直接进群聊就行</view>
+      <button
+        wx:if="{{!isCurrentUserHost}}"
+        class="ghost-btn"
+        hover-class="btn-hover"
+        disabled="{{actionBusy}}"
+        bindtap="onLeaveTap"
+      >退出组局</button>
+    </block>
+
+    <view wx:if="{{activity.status === 'full' && !activity.joined}}" class="full-tip">这局已经满员，看看其他组局吧</view>
+  </view>
+</view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

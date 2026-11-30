@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>未读与空聊天</title>
+  <style>
+    body { margin: 0; background: #e8e4dc; font-family: -apple-system, "PingFang SC", sans-serif; display: flex; gap: 16px; padding: 16px; }
+    .phone { width: 390px; min-height: 844px; padding: 20px 16px 32px; box-sizing: border-box; background: #f6f5f1; }
+    .h { color: #2c2a26; font-size: 17px; font-weight: 600; }
+    .sub { margin-top: 6px; color: #8a857c; font-size: 13px; }
+    .card { margin-top: 16px; padding: 16px; background: #fff; border: 1px solid #ebe8e2; border-radius: 16px; }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .title { color: #2c2a26; font-size: 16px; font-weight: 600; }
+    .pills { display: flex; gap: 6px; }
+    .unread { min-width: 18px; padding: 2px 7px; color: #fff; font-size: 11px; font-weight: 700; background: #e07a5f; border-radius: 999px; text-align: center; }
+    .st { padding: 2px 8px; color: #2c7a6b; font-size: 11px; font-weight: 700; background: #eef6f3; border-radius: 6px; }
+    .meta { margin-top: 8px; color: #8a857c; font-size: 13px; }
+    .header { display: flex; align-items: center; gap: 10px; padding: 14px; background: #fff; border: 1px solid #ebe8e2; border-radius: 16px; }
+    .av { width: 36px; height: 36px; color: #fff; font-size: 14px; font-weight: 700; line-height: 36px; text-align: center; background: #2c7a6b; border-radius: 50%; }
+    .chat { margin-top: 12px; height: 420px; padding: 28px 12px; background: #fff; border: 1px solid #ebe8e2; border-radius: 16px; text-align: center; }
+    .empty-t { color: #2c2a26; font-size: 14px; font-weight: 700; }
+    .empty-d { margin-top: 6px; color: #8a857c; font-size: 12px; }
+    .sys { display: inline-block; margin-top: 18px; padding: 8px 12px; color: #8a857c; font-size: 12px; background: #f6f5f1; border-radius: 10px; }
+    .input { display: flex; gap: 8px; margin-top: 10px; }
+    .box { flex: 1; height: 42px; line-height: 42px; padding: 0 14px; color: #b8b2a8; background: #fff; border: 1px solid #ebe8e2; border-radius: 999px; font-size: 14px; }
+    .send { width: 64px; height: 42px; line-height: 42px; text-align: center; color: #8a857c; background: #f0eeea; border-radius: 999px; font-size: 14px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="h">我的局</div>
+    <div class="sub">共 1 场，点进去就能聊</div>
+    <div class="card">
+      <div class="row">
+        <div class="title">周末羽毛球双打缺 2 人</div>
+        <div class="pills"><span class="unread">2</span><span class="st">组局中</span></div>
+      </div>
+      <div class="meta">周六 15:00 · 思明 · 羽毛球</div>
+    </div>
+  </div>
+  <div class="phone">
+    <div class="header">
+      <div class="av">群</div>
+      <div>
+        <div class="title">周末羽毛球双打缺 2 人</div>
+        <div class="meta">3/6 人 · 翔安体育馆 3 号场</div>
+      </div>
+    </div>
+    <div class="chat">
+      <div class="empty-t">还没有人说话</div>
+      <div class="empty-d">先打个招呼，约好时间和见面地点。</div>
+      <div class="sys">欢迎加入「周末羽毛球双打缺 2 人」，当前 3/6 人。</div>
+    </div>
+    <div class="input">
+      <div class="box">约时间、地点…</div>
+      <div class="send">发送</div>
+    </div>
+  </div>
+</body>
+</html>

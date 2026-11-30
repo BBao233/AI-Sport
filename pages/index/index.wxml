@@ -1,17 +1,115 @@
 <view class="page">
-  <!-- 未开始：引导区 -->
   <block wx:if="{{!isDetecting}}">
-    <view class="hero">
-      <text class="title">AI 动作捕捉</text>
-      <text class="desc">开启摄像头，实时识别运动姿态与动作规范</text>
+    <view class="greeting">
+      <view class="greeting-copy">
+        <text class="title">你好，今天想怎么动？</text>
+        <view class="profile-tags">
+          <text class="profile-tag">{{targetLabel}}目标</text>
+          <text class="profile-tag profile-tag--quiet">{{activityLabel}}</text>
+        </view>
+        <text class="today-hint">{{todayHint}}</text>
+        <text class="today-action" bindtap="onTodayAction">{{todayAction.text}}</text>
+      </view>
+      <view class="week-ring">
+        <text class="week-value">{{weekDone}}/{{weekGoal}}</text>
+        <text class="week-label">本周运动</text>
+      </view>
     </view>
-    <button class="primary-btn" bindtap="onStartCapture" loading="{{connecting}}" disabled="{{connecting}}">
-      开始检测
-    </button>
-    <text class="hint-text">请允许使用摄像头权限</text>
+
+    <view class="hero-detect" bindtap="onStartCapture">
+      <view class="hero-detect-bg"></view>
+      <view class="hero-detect-content">
+        <view class="hero-detect-copy">
+          <text class="hero-badge">对着镜头练</text>
+          <text class="hero-title">动作检测</text>
+          <text class="hero-desc">选好动作，做的时候我帮你数</text>
+          <view class="exercise-row">
+            <view
+              wx:for="{{exerciseOptions}}"
+              wx:key="key"
+              class="exercise-chip {{exercise === item.key ? 'exercise-chip--on' : ''}}"
+              data-key="{{item.key}}"
+              catchtap="onPickExercise"
+            >{{item.name}}</view>
+          </view>
+        </view>
+        <view class="hero-detect-action">
+          <text class="hero-btn-text">开始</text>
+          <text class="hero-btn-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="viz-card" bindtap="goLedger">
+      <view class="viz-head">
+        <text class="section-title">本周概览</text>
+        <text class="viz-link">记录 ›</text>
+      </view>
+      <view class="week-chart">
+        <block wx:for="{{weekCalendar}}" wx:key="label">
+          <view class="week-col {{item.isToday ? 'week-col--today' : ''}}">
+            <view class="week-bar-wrap">
+              <view class="week-bar" style="height: {{item.kcalBar}}%;"></view>
+            </view>
+            <view class="week-dots">
+              <view class="week-dot week-dot--train" wx:if="{{item.trainings > 0}}"></view>
+              <view class="week-dot week-dot--meal" wx:if="{{item.meals > 0}}"></view>
+            </view>
+            <text class="week-label">{{item.label}}</text>
+          </view>
+        </block>
+      </view>
+      <text class="chart-legend">柱子是热量，蓝点是练过，黄点是记过吃的</text>
+      <view class="ring-row">
+        <view class="ring-item">
+          <view class="mini-ring mini-ring--kcal">
+            <text class="mini-ring-value">{{kcalProgress}}%</text>
+          </view>
+          <text class="ring-caption">热量</text>
+        </view>
+        <view class="ring-item">
+          <view class="mini-ring mini-ring--protein">
+            <text class="mini-ring-value">{{proteinProgress}}%</text>
+          </view>
+          <text class="ring-caption">蛋白</text>
+        </view>
+        <view class="ring-item">
+          <view class="stat-block">
+            <text class="stat-num">{{todayMeals}}</text>
+            <text class="stat-unit">餐</text>
+          </view>
+          <text class="ring-caption">已记餐</text>
+        </view>
+        <view class="ring-item">
+          <view class="stat-block">
+            <text class="stat-num">{{todayTrainings}}</text>
+            <text class="stat-unit">次</text>
+          </view>
+          <text class="ring-caption">训练</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="shortcut-row">
+      <view class="shortcut" bindtap="goLedger">
+        <view class="shortcut-icon shortcut-icon--ledger">记</view>
+        <text class="shortcut-label">记录</text>
+      </view>
+      <view class="shortcut" bindtap="goDiet">
+        <view class="shortcut-icon shortcut-icon--diet">食</view>
+        <text class="shortcut-label">饮食</text>
+      </view>
+      <view class="shortcut" bindtap="goBuddy">
+        <view class="shortcut-icon shortcut-icon--buddy">搭</view>
+        <text class="shortcut-label">找搭子</text>
+      </view>
+      <view class="shortcut" bindtap="goQa">
+        <view class="shortcut-icon shortcut-icon--ai">问</view>
+        <text class="shortcut-label">教练</text>
+      </view>
+    </view>
   </block>
 
-  <!-- 检测中：摄像头 + 骨架画布 -->
   <block wx:else>
     <view class="camera-wrapper">
       <camera
@@ -26,18 +124,37 @@
     </view>
 
     <view class="detect-panel">
-      <view class="status-row">
-        <text class="status-label">状态</text>
-        <text class="status-value">{{statusText}}</text>
+      <view class="detect-count-wrap">
+        <text class="detect-count">{{lastCount}}</text>
+        <text class="detect-count-unit">次 {{exerciseName}}</text>
       </view>
-      <view class="status-row" wx:if="{{lastCount > 0}}">
-        <text class="status-label">计数</text>
-        <text class="status-value">{{lastCount}} 次</text>
+      <view class="exercise-row exercise-row--detect">
+        <view
+          wx:for="{{exerciseOptions}}"
+          wx:key="key"
+          class="exercise-chip exercise-chip--dark {{exercise === item.key ? 'exercise-chip--on' : ''}}"
+          data-key="{{item.key}}"
+          catchtap="onPickExercise"
+        >{{item.name}}</view>
       </view>
-      <view class="feedback-row" wx:if="{{lastFeedback}}">
-        <text class="feedback-text">{{lastFeedback}}</text>
-      </view>
-      <button class="stop-btn" bindtap="onStopCapture">停止检测</button>
+      <text class="detect-feedback">{{lastFeedback || statusText}}</text>
+      <text class="detect-save-hint" wx:if="{{lastCount > 0}}">停下后，这次会计进今天的训练</text>
+      <button class="stop-btn" bindtap="onStopCapture">先停一下</button>
     </view>
   </block>
 </view>
+
+<login-modal
+  show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
+  bind:close="onLoginModalClose"
+  bind:success="onLoginModalSuccess"
+/>
+<student-verify-modal
+  show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
+  bind:close="onStudentVerifyModalClose"
+  bind:confirm="onStudentVerifyModalConfirm"
+/>

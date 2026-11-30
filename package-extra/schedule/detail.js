@@ -11,8 +11,11 @@ Page({
   data: {
     activityId: '',
     activity: null,
+    activityMissing: false,
+    activityLoading: true,
     userId: '',
     isCurrentUserHost: false,
+    actionBusy: false,
   },
 
   onLoad(options) {
@@ -49,8 +52,11 @@ Page({
   loadActivity() {
     const activity = scheduleService.getActivityById(this.data.activityId, this.data.userId)
     if (!activity) {
-      wx.showToast({ title: '组局不存在', icon: 'none' })
-      setTimeout(() => wx.navigateBack(), 600)
+      this.setData({
+        activity: null,
+        activityMissing: true,
+        activityLoading: false,
+      })
       return
     }
 
@@ -60,19 +66,26 @@ Page({
 
     this.setData({
       activity,
+      activityMissing: false,
+      activityLoading: false,
       isCurrentUserHost,
     })
   },
 
   async onJoinTap() {
     const activity = this.data.activity
-    if (!activity || !activity.canJoin) return
+    if (!activity || !activity.canJoin || this.data.actionBusy) return
 
-    const ok = await authGate.requireStudentVerified(this)
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '加入组局前确认学生身份',
+      desc: '组局是校园功能。验证一次后，就可以 +1 进群聊。',
+    })
     if (!ok) return
 
+    this.setData({ actionBusy: true })
     const userInfo = authService.getCurrentUser()
     const result = scheduleService.joinActivity(activity.id, userInfo)
+    this.setData({ actionBusy: false })
 
     wx.showToast({
       title: result.message,
@@ -94,7 +107,7 @@ Page({
 
   onLeaveTap() {
     const activity = this.data.activity
-    if (!activity || !activity.joined || this.data.isCurrentUserHost) return
+    if (!activity || !activity.joined || this.data.isCurrentUserHost || this.data.actionBusy) return
 
     wx.showModal({
       title: '退出组局',
@@ -114,7 +127,11 @@ Page({
   },
 
   async enterRoom(activity) {
-    const ok = await authGate.requireStudentVerified(this)
+    if (this.data.actionBusy) return
+    const ok = await authGate.requireStudentVerified(this, {
+      title: '进群聊前确认学生身份',
+      desc: '聊天室只对已验证的同学开放。',
+    })
     if (!ok) return
 
     const userInfo = authService.getCurrentUser()
@@ -129,10 +146,15 @@ Page({
     const previous = matchService.getRoomContext()
     const context = scheduleService.buildRoomContext(target, userInfo, previous)
     matchService.saveRoomContext(context)
+    matchService.markRoomRead(target.roomId, Date.now())
 
     wx.navigateTo({
       url: `/package-extra/room/index?roomId=${target.roomId}&activityId=${target.id}`,
     })
+  },
+
+  goPlaza() {
+    wx.switchTab({ url: '/pages/community/community' })
   },
 
   onEnterRoomTap() {
