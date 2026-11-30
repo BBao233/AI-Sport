@@ -64,6 +64,51 @@ async function main() {
   assert(done.status === 'matched', `demo should match after wait, got ${done.status}`)
   assert(done.targetUser && done.targetUser.nickname, 'demo match should include a user')
 
+  const missingTitle = scheduleService.validateCreatePayload({
+    title: '',
+    location: '体育馆',
+    eventDate: '2026-12-01',
+    eventTime: '15:00',
+    sport: 'badminton',
+    campus: 'siming',
+    maxMembers: 6,
+  })
+  assert(missingTitle.field === 'title', 'create validation should mark title field')
+
+  const localOnly = {
+    id: 'act_local',
+    title: '本机刚发的局',
+    sport: 'run',
+    campus: 'siming',
+    roomId: 'room_local',
+    maxMembers: 4,
+    members: [{ id: 'u1', nickname: '我', avatarText: '我', isHost: true }],
+    createdAt: Date.now(),
+  }
+  const remoteSeed = {
+    id: 'act_1001',
+    title: '远端局',
+    sport: 'badminton',
+    campus: 'siming',
+    roomId: 'room_1001',
+    maxMembers: 4,
+    members: [{ id: 'u2', nickname: '他', avatarText: '他', isHost: true }],
+    createdAt: Date.now() - 1000,
+  }
+  const merged = scheduleService.mergePlazaActivities([remoteSeed], [localOnly, remoteSeed])
+  assert(merged.some((item) => item.id === 'act_local'), 'just-created local activity should survive remote refresh')
+  assert(merged.some((item) => item.id === 'act_1001'), 'remote activity should remain')
+
+  const mergedMsgs = matchService.mergeRoomMessages(
+    [
+      { id: 1, role: 'system', content: '欢迎', sentAt: 1 },
+      { id: 'me-1', role: 'me', content: '嗨', sendStatus: 'failed', sentAt: 2 },
+    ],
+    [{ id: 'other-1', role: 'partner', content: '好', sentAt: 3 }]
+  )
+  assert(mergedMsgs.some((item) => item.id === 'me-1' && item.sendStatus === 'failed'), 'failed send should survive poll')
+  assert(mergedMsgs.some((item) => item.id === 'other-1'), 'remote messages should merge in')
+
   console.log('buddy experience checks passed')
 }
 

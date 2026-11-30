@@ -204,6 +204,25 @@
   border-bottom-right-radius: 8rpx;
 }
 
+.msg--failed .msg-text {
+  background: #b91c1c;
+}
+
+.msg-retry,
+.msg-sending {
+  display: block;
+  margin: 8rpx 8rpx 0;
+  font-size: 22rpx;
+}
+
+.msg-retry {
+  color: #b91c1c;
+}
+
+.msg-sending {
+  color: #8a857c;
+}
+
 .chat-input-row {
   gap: 12rpx;
   margin-top: 14rpx;

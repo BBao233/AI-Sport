@@ -562,6 +562,9 @@ Page({
     this.setData({ joiningId: activityId })
     const userInfo = authService.getCurrentUser()
     const result = scheduleService.joinActivity(activityId, userInfo)
+    if (result.sharePromise) {
+      await result.sharePromise
+    }
     this.setData({ joiningId: '' })
 
     wx.showToast({
@@ -623,6 +626,7 @@ Page({
         if (!res.confirm) return
 
         const result = scheduleService.leaveActivity(activityId, this.data.userId)
+        if (result.sharePromise) result.sharePromise
         wx.showToast({ title: result.message, icon: result.ok ? 'success' : 'none' })
         if (!result.ok) return
 

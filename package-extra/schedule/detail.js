@@ -16,6 +16,8 @@ Page({
     userId: '',
     isCurrentUserHost: false,
     actionBusy: false,
+    shareHint: '',
+    sharing: false,
   },
 
   onLoad(options) {
@@ -47,6 +49,37 @@ Page({
       scheduleService.saveSharedActivities(list)
     }
     this.loadActivity()
+    this.updateShareHint(list)
+  },
+
+  updateShareHint(remoteList) {
+    const id = this.data.activityId
+    if (!id || !this.data.activity) {
+      this.setData({ shareHint: '' })
+      return
+    }
+    if (!Array.isArray(remoteList)) {
+      this.setData({ shareHint: '' })
+      return
+    }
+    const remoteHas = remoteList.some((item) => item && item.id === id)
+    this.setData({
+      shareHint: remoteHas ? '' : '这局还只在这台手机上，点下面可以再同步到共享组局。',
+    })
+  },
+
+  async retryShare() {
+    const activity = this.data.activity
+    if (!activity || this.data.sharing) return
+    this.setData({ sharing: true })
+    const shared = await scheduleService.shareActivity(activity)
+    this.setData({ sharing: false })
+    if (shared) {
+      this.setData({ shareHint: '' })
+      wx.showToast({ title: '已同步到共享组局', icon: 'success' })
+      return
+    }
+    wx.showToast({ title: '同步还没成功，稍后再试', icon: 'none' })
   },
 
   loadActivity() {
@@ -85,6 +118,9 @@ Page({
     this.setData({ actionBusy: true })
     const userInfo = authService.getCurrentUser()
     const result = scheduleService.joinActivity(activity.id, userInfo)
+    if (result.sharePromise) {
+      await result.sharePromise
+    }
     this.setData({ actionBusy: false })
 
     wx.showToast({
@@ -116,6 +152,7 @@ Page({
         if (!res.confirm) return
 
         const result = scheduleService.leaveActivity(activity.id, this.data.userId)
+        if (result.sharePromise) result.sharePromise
         wx.showToast({ title: result.message, icon: result.ok ? 'success' : 'none' })
 
         if (!result.ok) return
@@ -147,10 +184,18 @@ Page({
     const context = scheduleService.buildRoomContext(target, userInfo, previous)
     matchService.saveRoomContext(context)
     matchService.markRoomRead(target.roomId, Date.now())
-
+    this.setData({ actionBusy: true })
     wx.navigateTo({
       url: `/package-extra/room/index?roomId=${target.roomId}&activityId=${target.id}`,
+      complete: () => {
+        this.setData({ actionBusy: false })
+      },
     })
+  },
+
+  async retrySync() {
+    this.setData({ activityLoading: true, activityMissing: false })
+    await this.refreshSharedActivity()
   },
 
   goPlaza() {

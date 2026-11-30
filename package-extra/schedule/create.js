@@ -3,6 +3,7 @@ const authService = require('../../utils/auth-service')
 const authGate = require('../../utils/auth-gate')
 const userPrefs = require('../../utils/user-prefs')
 const nutritionService = require('../../utils/nutrition-service')
+const studentVerifyService = require('../../utils/student-verify-service')
 
 Page({
   behaviors: [require('../../behaviors/with-auth-gate')],
@@ -35,21 +36,45 @@ Page({
     tagInput: '',
     tags: [],
     submitting: false,
+    needGate: false,
+    canSubmit: false,
+    fieldErrors: {
+      title: '',
+      location: '',
+      eventDate: '',
+    },
   },
 
   async onLoad() {
     const today = scheduleService.formatDate(new Date())
     this.setData({ minDate: today })
+    await this.ensureCreateAccess()
+  },
 
+  onShow() {
+    this.syncAuthState()
+    if (this.data.needGate && studentVerifyService.isVerified()) {
+      this.ensureCreateAccess()
+    }
+  },
+
+  async ensureCreateAccess() {
     const ok = await authGate.requireStudentVerified(this, {
       title: '发起组局前确认学生身份',
       desc: '发局给同学看之前，先确认你是在校学生。',
     })
     if (!ok) {
-      setTimeout(() => wx.navigateBack(), 300)
-      return
+      this.setData({ needGate: true })
+      return false
     }
+    this.setData({ needGate: false })
     this.applySavedPreference()
+    this.refreshCanSubmit()
+    return true
+  },
+
+  retryCreateAccess() {
+    this.ensureCreateAccess()
   },
 
   applySavedPreference() {
@@ -92,20 +117,33 @@ Page({
   },
 
   onInput(e) {
+    if (this.data.submitting) return
     const field = e.currentTarget.dataset.field
-    this.setData({ [field]: e.detail.value })
+    const patch = { [field]: e.detail.value }
+    if (this.data.fieldErrors[field]) {
+      patch.fieldErrors = Object.assign({}, this.data.fieldErrors, { [field]: '' })
+    }
+    this.setData(patch)
+    this.refreshCanSubmit()
   },
 
   selectChip(e) {
+    if (this.data.submitting || this.data.needGate) return
     const { field, value } = e.currentTarget.dataset
     this.setData({ [field]: value })
   },
 
   onDateChange(e) {
-    this.setData({ eventDate: e.detail.value })
+    if (this.data.submitting) return
+    this.setData({
+      eventDate: e.detail.value,
+      fieldErrors: Object.assign({}, this.data.fieldErrors, { eventDate: '' }),
+    })
+    this.refreshCanSubmit()
   },
 
   onTimeChange(e) {
+    if (this.data.submitting) return
     this.setData({ eventTime: e.detail.value })
   },
 
@@ -114,8 +152,9 @@ Page({
     this.setData({ maxMembers: values[e.detail.value] || 6 })
   },
 
-  addTag() {
-    const tag = this.data.tagInput.trim()
+  addTag(e) {
+    if (this.data.submitting) return
+    const tag = ((e && e.detail && e.detail.value) || this.data.tagInput || '').trim()
     if (!tag) return
     if (tag.length > 12) {
       wx.showToast({ title: '单个标签最多 12 字', icon: 'none' })
@@ -170,6 +209,15 @@ Page({
     }
   },
 
+  refreshCanSubmit() {
+    const title = (this.data.title || '').trim()
+    const location = (this.data.location || '').trim()
+    const eventDate = (this.data.eventDate || '').trim()
+    this.setData({
+      canSubmit: title.length >= 2 && location.length >= 2 && !!eventDate,
+    })
+  },
+
   async submitForm() {
     if (this.data.submitting) return
 
@@ -177,16 +225,27 @@ Page({
       title: '发起组局前确认学生身份',
       desc: '发局给同学看之前，先确认你是在校学生。',
     })
-    if (!ok) return
+    if (!ok) {
+      this.setData({ needGate: true })
+      return
+    }
+    this.setData({ needGate: false })
 
     const payload = this.buildPayload()
     const validation = scheduleService.validateCreatePayload(payload)
     if (!validation.ok) {
+      const fieldErrors = {
+        title: '',
+        location: '',
+        eventDate: '',
+      }
+      if (validation.field) fieldErrors[validation.field] = validation.message
+      this.setData({ fieldErrors })
       wx.showToast({ title: validation.message, icon: 'none' })
       return
     }
 
-    this.setData({ submitting: true })
+    this.setData({ submitting: true, fieldErrors: { title: '', location: '', eventDate: '' } })
 
     const userInfo = authService.getCurrentUser()
     const result = scheduleService.createActivity(payload, userInfo)
@@ -197,9 +256,14 @@ Page({
       return
     }
 
+    let shared = true
+    if (result.sharePromise) {
+      shared = await result.sharePromise
+    }
+
     wx.showToast({
-      title: result.message,
-      icon: 'success',
+      title: shared ? '组局发布成功' : '已发布到这台手机，共享同步稍后再试',
+      icon: shared ? 'success' : 'none',
     })
 
     setTimeout(() => {
@@ -207,7 +271,7 @@ Page({
         url: `/package-extra/schedule/detail?id=${result.activity.id}`,
         fail: () => {
           this.setData({ submitting: false })
-          wx.navigateBack()
+          wx.switchTab({ url: '/pages/community/community' })
         },
       })
     }, 400)
