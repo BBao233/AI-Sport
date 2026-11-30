@@ -11,7 +11,7 @@ Page({
 
   data: {
     mainTabs: [
-      { key: 'plaza', name: '逛逛' },
+      { key: 'plaza', name: '广场' },
       { key: 'instant', name: '马上约' },
       { key: 'mine', name: '我的局' },
     ],
@@ -29,7 +29,7 @@ Page({
       { key: 'fatloss', name: '减脂' },
       { key: 'muscle', name: '增肌' },
       { key: 'run', name: '跑步' },
-      { key: 'casual', name: '随便动动' },
+      { key: 'casual', name: '轻松活动' },
     ],
     plazaCampus: 'all',
     plazaSport: 'all',
@@ -61,7 +61,7 @@ Page({
     selectedCampusName: '思明',
     status: 'idle',
     statusTitle: '想找谁一起练？',
-    statusDesc: '选好偏好，我们帮你在同校区找现在有空的人。',
+    statusDesc: '选择项目与校区后开始匹配',
     coreText: '我',
     onlineCount: 128,
     boardSyncLabel: '',
@@ -207,7 +207,7 @@ Page({
         {
           status: 'idle',
           statusTitle: '想找谁一起练？',
-          statusDesc: '选好偏好，我们帮你在同校区找现在有空的人。',
+          statusDesc: '选择项目与校区后开始匹配',
           coreText: '我',
           waitSeconds: 0,
           remainingSeconds: this.data.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
@@ -346,7 +346,7 @@ Page({
     if (activeTab === 'mine') {
       const ok = await authGate.requireLogin(this, {
         title: '登录后查看我的局',
-        desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+        desc: '查看已加入或发起的组局',
       })
       if (!ok) return
       this.ensureUserInfo()
@@ -471,8 +471,8 @@ Page({
 
   async openFilterPage() {
     const ok = await authGate.requireLogin(this, {
-      title: '登录后才能保存筛选',
-      desc: '登录后可以记住校区、项目这些偏好，下次打开还在。',
+      title: '登录后保存筛选',
+      desc: '登录后可保存筛选条件',
     })
     if (!ok) return
     wx.navigateTo({ url: '/package-extra/schedule/filter' })
@@ -497,7 +497,7 @@ Page({
     if (key === 'mine') {
       const ok = await authGate.requireLogin(this, {
         title: '登录后查看我的局',
-        desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+        desc: '查看已加入或发起的组局',
       })
       if (!ok) return
       this.ensureUserInfo()
@@ -555,7 +555,7 @@ Page({
 
     const ok = await authGate.requireStudentVerified(this, {
       title: '加入组局前确认学生身份',
-      desc: '组局是校园功能。验证一次后，就可以 +1 进群聊。',
+      desc: '需完成学生验证',
     })
     if (!ok) return
 
@@ -593,7 +593,7 @@ Page({
   async enterMyRoom(event) {
     const ok = await authGate.requireStudentVerified(this, {
       title: '进群聊前确认学生身份',
-      desc: '聊天室只对已验证的同学开放，避免无关账号进群。',
+      desc: '需完成学生验证',
     })
     if (!ok) return
 
@@ -639,7 +639,7 @@ Page({
   async goLoginForMine() {
     const ok = await authGate.requireLogin(this, {
       title: '登录后查看我的局',
-      desc: '加入或发起的组局会出现在这里，点进去就能继续聊。',
+      desc: '查看已加入或发起的组局',
     })
     if (!ok) return
     this.ensureUserInfo()
@@ -650,7 +650,7 @@ Page({
   async goCreateActivity() {
     const ok = await authGate.requireStudentVerified(this, {
       title: '发起组局前确认学生身份',
-      desc: '发局给同学看之前，先确认你是在校学生。',
+      desc: '发布前需完成学生验证',
     })
     if (!ok) return
 
@@ -691,7 +691,7 @@ Page({
   async beginMatch(options = {}) {
     const ok = await authGate.requireStudentVerified(this, {
       title: '开始匹配前确认学生身份',
-      desc: '马上约只在同校同学之间配对。验证一次后就可以继续。',
+      desc: '需完成学生验证',
     })
     if (!ok) return
 
@@ -702,10 +702,10 @@ Page({
     this.clearTimers()
     this.setData({
       status: 'matching',
-      statusTitle: demo ? '演示配对中…' : '正在帮你找人…',
+      statusTitle: demo ? '演示匹配中' : '匹配中',
       statusDesc: demo
-        ? '这是单人演示，几秒后会配上一位示例同学，方便你看聊天室。'
-        : '同一校区有人同时点马上约，会直接配上。超时后不会随便塞一个演示同学。',
+        ? '演示模式，即将匹配示例同学'
+        : '同校区同时发起即匹配',
       coreText: '搜',
       waitSeconds: 0,
       remainingSeconds: this.data.timeoutSeconds || matchService.MATCH_TIMEOUT_SECONDS,
@@ -775,8 +775,8 @@ Page({
     }
 
     this.resetMatchIdle({
-      statusTitle: '好的，先不找了',
-      statusDesc: '想试的话，改改条件再点一次就行。',
+      statusTitle: '已取消',
+      statusDesc: '可调整条件后重新匹配',
     })
   },
 
@@ -866,8 +866,8 @@ Page({
 
     this.setData({
       status: 'matched',
-      statusTitle: '找到了！',
-      statusDesc: '可以进入聊天室约见面地点，也可以再匹配一次。',
+      statusTitle: '已匹配',
+      statusDesc: '可进入聊天室',
       coreText: '成',
       matchedUser,
       roomId: result.roomId,
@@ -900,8 +900,8 @@ Page({
 
   rematchFromSuccess() {
     this.resetMatchIdle({
-      statusTitle: '再试一轮？',
-      statusDesc: '可以改改目标或校区，再点开始匹配。',
+      statusTitle: '重新匹配',
+      statusDesc: '可调整项目或校区',
     })
   },
 
@@ -916,17 +916,17 @@ Page({
       await matchService.cancelMatch(matchId)
     }
 
-    this.showFailed('20 秒内同校区没有人同时在约。可以再试一次，或先去广场组局。', 'timeout')
+    this.showFailed('同校区暂无同时发起的匹配，可重试或前往广场', 'timeout')
   },
 
   showFailed(message, failKind = 'error') {
     this.invalidateMatchSession()
     this.clearTimers()
     const titles = {
-      timeout: '这轮没有配上',
-      offline: '连不上组局服务',
-      network: '匹配暂时中断',
-      error: '这次没找到合适的人',
+      timeout: '暂未匹配',
+      offline: '组局服务不可用',
+      network: '匹配中断',
+      error: '未找到匹配',
     }
     this.setData({
       status: 'failed',

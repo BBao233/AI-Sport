@@ -61,7 +61,7 @@ Page({
   async ensureCreateAccess() {
     const ok = await authGate.requireStudentVerified(this, {
       title: '发起组局前确认学生身份',
-      desc: '发局给同学看之前，先确认你是在校学生。',
+      desc: '发布前需完成学生验证',
     })
     if (!ok) {
       this.setData({ needGate: true })
@@ -192,7 +192,7 @@ Page({
       title: (title || '').trim(),
       sport: this.data.sport,
       goal: this.data.goal,
-      goalName: goalItem ? goalItem.name : '随便动动',
+      goalName: goalItem ? goalItem.name : '轻松活动',
       campus: this.data.campus,
       location: (location || '').trim(),
       eventDate,
@@ -223,7 +223,7 @@ Page({
 
     const ok = await authGate.requireStudentVerified(this, {
       title: '发起组局前确认学生身份',
-      desc: '发局给同学看之前，先确认你是在校学生。',
+      desc: '发布前需完成学生验证',
     })
     if (!ok) {
       this.setData({ needGate: true })

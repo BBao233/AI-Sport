@@ -1,6 +1,6 @@
 const dailyTopic = {
   title: '食堂减脂餐最难坚持哪一步？',
-  desc: '可以聊点餐经验、记录麻烦点，也可以分享今天吃了什么。',
+  desc: '点餐、记录与今日饮食',
   tags: ['每日话题', '减脂', '校园饮食'],
 }
 
@@ -8,7 +8,7 @@ const topicMessages = [
   {
     id: 1,
     type: 'system',
-    content: '今日讨论已开启。先围绕话题交流，保持友好和具体。',
+    content: '讨论已开启，请围绕话题交流。',
   },
 ]
 

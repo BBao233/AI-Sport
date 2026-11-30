@@ -1,7 +1,7 @@
 <view class="page">
   <view class="intro">
     <view class="intro-title">按条件找局</view>
-    <view class="intro-desc">设置时间、项目、经验和性别要求，回到广场查看匹配结果。</view>
+    <view class="intro-desc">设置时间、项目与要求</view>
   </view>
 
   <view class="card">

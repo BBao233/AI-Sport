@@ -3,7 +3,7 @@
     <view class="room-empty">
       <view class="room-empty-mark">失</view>
       <view class="room-empty-title">房间信息丢失</view>
-      <view class="room-empty-desc">可能是匹配已取消，或本地会话已清理。请返回找搭子重新匹配或进入组局。</view>
+      <view class="room-empty-desc">会话已失效，请返回重新匹配或进入组局</view>
       <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
     </view>
   </block>
@@ -35,14 +35,14 @@
     <block wx:if="{{activeTab === 'chat'}}">
       <scroll-view class="chat-list" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
         <view wx:if="{{chatEmpty}}" class="chat-empty">
-          <text class="chat-empty-title">还没有人说话</text>
-          <text class="chat-empty-desc">先打个招呼，约好时间和见面地点。</text>
+          <text class="chat-empty-title">暂无消息</text>
+          <text class="chat-empty-desc">可约定时间与地点</text>
         </view>
         <block wx:for="{{messages}}" wx:key="id">
           <view class="msg msg--{{item.role}} {{item.sendStatus === 'failed' ? 'msg--failed' : ''}}">
             <text wx:if="{{item.role === 'partner' && item.senderName}}" class="msg-name">{{item.senderName}}</text>
             <text class="msg-text">{{item.content}}</text>
-            <text wx:if="{{item.sendStatus === 'failed'}}" class="msg-retry" data-id="{{item.id}}" catchtap="retryMessage">没发出去，点这里重试</text>
+            <text wx:if="{{item.sendStatus === 'failed'}}" class="msg-retry" data-id="{{item.id}}" catchtap="retryMessage">发送失败，点击重试</text>
             <text wx:elif="{{item.sendStatus === 'sending'}}" class="msg-sending">发送中…</text>
           </view>
         </block>
@@ -57,7 +57,7 @@
     <block wx:else>
       <view class="contact-panel">
         <text class="contact-title">自行交换联系方式</text>
-        <text class="contact-desc">不想在聊天里反复确认时，可以直接留微信或手机号。</text>
+        <text class="contact-desc">可填写微信或手机号</text>
         <view class="contact-field">
           <text class="field-label">我的联系方式</text>
           <input class="field-input" placeholder="微信号 / 手机号" value="{{myContact}}" bindinput="onContactInput" />

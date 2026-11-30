@@ -3,8 +3,8 @@
     <view class="intro">
       <view>
         <text class="kicker">饮食</text>
-        <text class="title">吃了什么？</text>
-        <text class="subtitle">随便写，缺的我帮你估</text>
+        <text class="title">记录饮食</text>
+        <text class="subtitle">填写后自动估算</text>
       </view>
       <view class="goal-chip" bindtap="goNutrition">我的记录</view>
     </view>
@@ -15,7 +15,7 @@
       <text class="today-target">/ {{todaySummary.targetKcal}} kcal</text>
     </view>
     <view wx:elif="{{!isLoggedIn}}" class="today-bar today-bar--hint" bindtap="onTodayHintTap">
-      <text class="today-label">登录后这一餐会记进今天</text>
+      <text class="today-label">登录后记入今日</text>
     </view>
 
     <view class="mode-tabs">
@@ -36,7 +36,7 @@
     <view class="manual-panel">
       <view class="manual-lead">
         <text class="manual-title">自由记录一餐</text>
-        <text class="manual-desc">菜名、热量、随口描述都行，缺的我来补</text>
+        <text class="manual-desc">可填菜名或热量，缺项自动估算</text>
       </view>
 
       <view class="meal-key-row">
@@ -72,7 +72,7 @@
           <input class="mini-input" type="number" placeholder="碳水" value="{{manualMeal.carb}}" data-field="carb" bindinput="onManualInput" />
           <input class="mini-input" type="number" placeholder="脂肪" value="{{manualMeal.fat}}" data-field="fat" bindinput="onManualInput" />
         </view>
-        <text class="field-hint">都可以空着，会按常见份量估一个大概</text>
+        <text class="field-hint">未填项按常见份量估算</text>
 
         <button
           class="ai-btn"
@@ -80,7 +80,7 @@
           loading="{{aiEstimating}}"
           disabled="{{aiEstimating || busySaving}}"
           bindtap="runAiEstimate"
-        >帮我估一下</button>
+        >估算热量</button>
 
         <view wx:if="{{aiEstimateError}}" class="ai-error">
           <view class="ai-error-text">{{aiEstimateError}}</view>
@@ -107,7 +107,7 @@
       </view>
 
       <view class="manual-tip">
-        信息不全时会按常见份量估一个大概，仅供参考。
+        估算值仅供参考。
       </view>
     </view>
   </block>
@@ -211,7 +211,7 @@
       <view wx:if="{{filteredFoods.length === 0}}" class="empty-card">
         <view class="empty-mark">空</view>
         <view class="empty-title">暂时没有对上的菜</view>
-        <view class="empty-desc">不在食堂吃的话，切到「自己记」，写个名字就能估。</view>
+        <view class="empty-desc">无匹配菜品，可使用「自己记」。</view>
         <button class="empty-action" bindtap="switchToManual">去自己记</button>
       </view>
 

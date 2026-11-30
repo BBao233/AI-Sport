@@ -2,7 +2,7 @@
   <view class="empty-state">
     <view class="empty-mark">…</view>
     <view class="empty-title">正在打开这局</view>
-    <view class="empty-desc">稍等一下，正在同步组局信息。</view>
+    <view class="empty-desc">正在同步</view>
   </view>
 </view>
 
@@ -10,7 +10,7 @@
   <view class="empty-state">
     <view class="empty-mark">失</view>
     <view class="empty-title">这局已经找不到了</view>
-    <view class="empty-desc">可能已结束或还没同步过来。可以再同步一次，或回广场看看别的局。</view>
+    <view class="empty-desc">组局不存在或未同步</view>
     <button class="secondary-btn" hover-class="btn-hover" loading="{{activityLoading}}" bindtap="retrySync">再同步一次</button>
     <button class="ghost-btn" hover-class="btn-hover" bindtap="goPlaza">回找搭子</button>
   </view>
@@ -98,7 +98,7 @@
         disabled="{{actionBusy}}"
         bindtap="onEnterRoomTap"
       >进入群聊</button>
-      <view wx:if="{{isCurrentUserHost}}" class="host-tip">你是发起人，直接进群聊就行</view>
+      <view wx:if="{{isCurrentUserHost}}" class="host-tip">发起人可直接进入群聊</view>
       <button
         wx:if="{{!isCurrentUserHost}}"
         class="ghost-btn"
@@ -108,7 +108,7 @@
       >退出组局</button>
     </block>
 
-    <view wx:if="{{activity.status === 'full' && !activity.joined}}" class="full-tip">这局已经满员，看看其他组局吧</view>
+    <view wx:if="{{activity.status === 'full' && !activity.joined}}" class="full-tip">已满员</view>
   </view>
 </view>
 

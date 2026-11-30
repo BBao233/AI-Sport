@@ -6,7 +6,7 @@ const plazaApi = require('./plaza-api')
 // 主包不可 require 分包 package-extra/data，预览数据放主包内
 const DAILY_TOPIC_PREVIEW = {
   title: '食堂减脂餐最难坚持哪一步？',
-  desc: '可以聊点餐经验、记录麻烦点，也可以分享今天吃了什么。',
+  desc: '点餐、记录与今日饮食',
   tags: ['每日话题', '减脂', '校园饮食'],
 }
 
@@ -58,7 +58,7 @@ const GOAL_OPTIONS = [
   { key: 'fatloss', name: '减脂' },
   { key: 'muscle', name: '增肌' },
   { key: 'run', name: '跑步' },
-  { key: 'casual', name: '随便动动' },
+  { key: 'casual', name: '轻松活动' },
 ]
 
 const SORT_OPTIONS = [
@@ -69,11 +69,11 @@ const SORT_OPTIONS = [
 ]
 
 const QUICK_ENTRIES = [
-  { key: 'instant', name: '马上约', desc: '现在就能练', icon: '约' },
-  { key: 'filter', name: '慢慢挑', desc: '按条件找', icon: '筛' },
-  { key: 'topic', name: '今日话题', desc: '热聊一下', icon: '题' },
-  { key: 'create', name: '我来组', desc: '缺人你来发', icon: '组' },
-  { key: 'mine', name: '我的局', desc: '已加入的', icon: '我' },
+  { key: 'instant', name: '马上约', desc: '即时匹配', icon: '约' },
+  { key: 'filter', name: '筛选', desc: '条件筛选', icon: '筛' },
+  { key: 'topic', name: '今日话题', desc: '今日讨论', icon: '题' },
+  { key: 'create', name: '发起', desc: '发布组局', icon: '组' },
+  { key: 'mine', name: '我的局', desc: '已加入', icon: '我' },
 ]
 
 const CAMPUS_MAP = {
@@ -173,7 +173,7 @@ function createSeedActivities() {
       sport: 'badminton',
       sportName: '羽毛球',
       goal: 'casual',
-      goalName: '随便动动',
+      goalName: '轻松活动',
       campus: 'xiangan',
       campusName: '翔安',
       location: '翔安体育馆 3 号场',
@@ -265,7 +265,7 @@ function createSeedActivities() {
       sport: 'script',
       sportName: '剧本杀',
       goal: 'casual',
-      goalName: '随便动动',
+      goalName: '轻松活动',
       campus: 'siming',
       campusName: '思明',
       location: '校外剧本馆 · 大学路',
@@ -299,7 +299,7 @@ function createSeedActivities() {
       sport: 'football',
       sportName: '足球',
       goal: 'casual',
-      goalName: '随便动动',
+      goalName: '轻松活动',
       campus: 'siming',
       campusName: '思明',
       location: '思明足球场',
@@ -646,12 +646,12 @@ function resolvePlazaEmptyState(options = {}) {
     return {
       reason: 'search',
       mark: '搜',
-      title: `没有找到「${keyword}」相关的局`,
-      desc: appendOnlineHint('换个关键词试试，或者清掉搜索再逛逛', onlineCount),
+      title: `没有找到「${keyword}」`,
+      desc: appendOnlineHint('可更换关键词或清空搜索', onlineCount),
       primaryAction: 'clearSearch',
       primaryText: '清空搜索',
       secondaryAction: 'openFilter',
-      secondaryText: '改改筛选',
+      secondaryText: '调整筛选',
     }
   }
 
@@ -659,12 +659,12 @@ function resolvePlazaEmptyState(options = {}) {
     return {
       reason: 'filter',
       mark: '筛',
-      title: '当前筛选太窄了',
-      desc: appendOnlineHint('取消精准筛选，或改改条件再找一轮', onlineCount),
+      title: '没有符合筛选的组局',
+      desc: appendOnlineHint('可取消筛选或调整条件', onlineCount),
       primaryAction: 'clearFilter',
-      primaryText: '取消精准筛选',
+      primaryText: '取消筛选',
       secondaryAction: 'openFilter',
-      secondaryText: '改改筛选',
+      secondaryText: '调整筛选',
     }
   }
 
@@ -672,22 +672,22 @@ function resolvePlazaEmptyState(options = {}) {
     return {
       reason: 'chip',
       mark: '空',
-      title: '这个条件下暂时没有局',
-      desc: appendOnlineHint('重置校区、项目或「只看今天」后再看看', onlineCount),
+      title: '暂无组局',
+      desc: appendOnlineHint('可重置校区、项目或日期', onlineCount),
       primaryAction: 'resetChips',
-      primaryText: '重置快捷条件',
+      primaryText: '重置条件',
       secondaryAction: 'create',
-      secondaryText: '我来组一局',
+      secondaryText: '发起组局',
     }
   }
 
   return {
     reason: 'default',
     mark: '约',
-    title: '这会儿还没有合适的局',
-    desc: appendOnlineHint('自己发一个等人来 +1，或者去马上约找现在有空的人', onlineCount),
+    title: '暂无组局',
+    desc: appendOnlineHint('可发起组局或即时匹配', onlineCount),
     primaryAction: 'create',
-    primaryText: '我来组一局',
+    primaryText: '发起组局',
     secondaryAction: 'goInstant',
     secondaryText: '去马上约',
   }
@@ -1121,7 +1121,7 @@ function createActivity(payload, userInfo) {
     sport: payload.sport,
     sportName: sportOption ? sportOption.name : payload.sport,
     goal: payload.goal || 'casual',
-    goalName: payload.goalName || '随便动动',
+    goalName: payload.goalName || '轻松活动',
     campus: payload.campus,
     campusName,
     location,

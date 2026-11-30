@@ -41,10 +41,10 @@
     "borderStyle": "white",
     "list": [
       {
-        "pagePath": "pages/index/index",
-        "text": "首页",
-        "iconPath": "assets/tabbar/home.png",
-        "selectedIconPath": "assets/tabbar/home-active.png"
+        "pagePath": "pages/ledger/ledger",
+        "text": "记录",
+        "iconPath": "assets/tabbar/ledger.png",
+        "selectedIconPath": "assets/tabbar/ledger-active.png"
       },
       {
         "pagePath": "pages/diet/diet",
@@ -53,10 +53,10 @@
         "selectedIconPath": "assets/tabbar/diet-active.png"
       },
       {
-        "pagePath": "pages/ledger/ledger",
-        "text": "记录",
-        "iconPath": "assets/tabbar/ledger.png",
-        "selectedIconPath": "assets/tabbar/ledger-active.png"
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
       },
       {
         "pagePath": "pages/community/community",

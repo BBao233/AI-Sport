@@ -1,13 +1,13 @@
 <view class="page">
   <view wx:if="{{needGate}}" class="gate-banner">
-    <view class="gate-title">发布前先确认身份</view>
-    <view class="gate-desc">登录并完成学生验证后，同学才能看到你发的局。</view>
+    <view class="gate-title">发布前需验证</view>
+    <view class="gate-desc">需登录并完成学生验证</view>
     <button class="gate-btn" hover-class="btn-hover" bindtap="retryCreateAccess">去确认</button>
   </view>
 
   <view class="intro">
     <view class="intro-title">组一局</view>
-    <view class="intro-desc">时间、项目、在哪见面写清楚，同学看到就能 +1。</view>
+    <view class="intro-desc">填写时间、项目与地点</view>
   </view>
 
   <view class="card">

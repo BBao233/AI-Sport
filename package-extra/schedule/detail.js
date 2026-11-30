@@ -64,7 +64,7 @@ Page({
     }
     const remoteHas = remoteList.some((item) => item && item.id === id)
     this.setData({
-      shareHint: remoteHas ? '' : '这局还只在这台手机上，点下面可以再同步到共享组局。',
+      shareHint: remoteHas ? '' : '仅保存在本机，可同步到共享组局',
     })
   },
 
@@ -111,7 +111,7 @@ Page({
 
     const ok = await authGate.requireStudentVerified(this, {
       title: '加入组局前确认学生身份',
-      desc: '组局是校园功能。验证一次后，就可以 +1 进群聊。',
+      desc: '需完成学生验证',
     })
     if (!ok) return
 
@@ -167,7 +167,7 @@ Page({
     if (this.data.actionBusy) return
     const ok = await authGate.requireStudentVerified(this, {
       title: '进群聊前确认学生身份',
-      desc: '聊天室只对已验证的同学开放。',
+      desc: '需完成学生验证',
     })
     if (!ok) return
 

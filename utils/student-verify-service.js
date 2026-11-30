@@ -48,7 +48,7 @@ function getStatusMeta() {
     return {
       status: record.status,
       label: '已验证',
-      desc: '可以找搭子、组局、即时约了',
+      desc: '可找搭子、组局',
       tone: 'success',
     }
   }
@@ -57,7 +57,7 @@ function getStatusMeta() {
     return {
       status: record.status,
       label: '审核中',
-      desc: '审核通过后就能用找搭子功能，不用重复提交',
+      desc: '审核通过后可用',
       tone: 'pending',
     }
   }
@@ -65,7 +65,7 @@ function getStatusMeta() {
   return {
     status: STATUS.UNVERIFIED,
     label: '未验证',
-    desc: '找搭子需要先确认一次学生身份',
+    desc: '找搭子需学生验证',
     tone: 'default',
   }
 }

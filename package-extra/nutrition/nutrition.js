@@ -213,7 +213,7 @@ Page({
   async runAiEstimate() {
     const meal = this.data.manualMeal
     if (!nutritionAiService.hasAnyInput(meal)) {
-      wx.showToast({ title: '随便写点吃了什么', icon: 'none' })
+      wx.showToast({ title: '请填写餐食', icon: 'none' })
       return
     }
 

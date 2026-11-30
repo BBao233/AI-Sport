@@ -177,8 +177,8 @@ Page({
 
   promptLoginToSave() {
     return authGate.requireLogin(this, {
-      title: '先登录再记这一餐',
-      desc: '登录后，食堂菜和自己记的热量才会进今天的台账。',
+      title: '登录后记录',
+      desc: '登录后可保存今日饮食。',
     })
   },
 
@@ -236,7 +236,7 @@ Page({
   applyLocalEstimate() {
     const meal = this.data.manualMeal
     if (!nutritionAiService.hasAnyInput(meal)) {
-      wx.showToast({ title: '随便写点吃了什么', icon: 'none' })
+      wx.showToast({ title: '请填写餐食', icon: 'none' })
       return
     }
     this.applyEstimateToForm(nutritionAiService.getLocalEstimate(meal))
@@ -246,7 +246,7 @@ Page({
   async runAiEstimate() {
     const meal = this.data.manualMeal
     if (!nutritionAiService.hasAnyInput(meal)) {
-      wx.showToast({ title: '随便写点吃了什么', icon: 'none' })
+      wx.showToast({ title: '请填写餐食', icon: 'none' })
       return
     }
 

@@ -3,8 +3,8 @@ const authGate = require('../../utils/auth-gate')
 const runtimeConfig = require('../../utils/runtime-config')
 
 const LOGIN_COPY = {
-  title: '先登录再验证',
-  desc: '登录后才能提交学生身份，通过后就可以找搭子、组局。',
+  title: '登录后验证',
+  desc: '登录后可提交学生验证',
 }
 
 Page({

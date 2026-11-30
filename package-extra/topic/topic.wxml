@@ -16,7 +16,7 @@
   </view>
 
   <view wx:if="{{showEmptyGuide}}" class="topic-empty-guide">
-    还没有人发言，用下方快捷回复开聊吧——现在约有 {{discussingCount}} 人在附近逛话题。
+    暂无发言 · {{discussingCount}} 人在讨论
   </view>
 
   <view class="safe-note">

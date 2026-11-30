@@ -1,11 +1,11 @@
 <view class="page">
   <view wx:if="{{!isLoggedIn}}" class="login-hint" bindtap="onLoginHintTap">
-    登录后，打卡和训练才会记进今天
+    登录后可记录
   </view>
 
   <view class="hero">
     <view>
-      <text class="title">今天记了这些</text>
+      <text class="title">今日记录</text>
       <text class="subtitle">{{today}} · {{targets.goalLabel}}</text>
     </view>
     <view class="hero-kcal {{summary.progress.kcal.over ? 'hero-kcal--over' : ''}}">
@@ -16,7 +16,7 @@
   </view>
 
   <view class="checkin-card">
-    <text class="checkin-title">今天身体怎么样</text>
+    <text class="checkin-title">今日状态</text>
     <view class="checkin-row">
       <view
         wx:for="{{checkinChoices}}"
@@ -60,7 +60,7 @@
         bindtap="onQuickTraining"
       >{{savingQuickKey === item.key ? '记下…' : item.name}}</view>
     </view>
-    <text class="quick-train-hint">点一下就记上。要改组数或时长，用下面这张表。</text>
+    <text class="quick-train-hint">点选即记录，明细在下方填写</text>
 
     <view class="kind-switch">
       <view
@@ -157,8 +157,8 @@
 
     <view wx:if="{{!day.trainings.length}}" class="empty-tip-card ui-empty">
       <view class="ui-empty__mark">练</view>
-      <text class="ui-empty__title">{{isLoggedIn ? '今天还没记训练' : '登录后才能把训练记进今天'}}</text>
-      <text class="ui-empty__desc">{{isLoggedIn ? '点上面四个快捷项，或自己填一项。' : '先登录，点快捷项或自己填一项就会进台账。'}}</text>
+      <text class="ui-empty__title">{{isLoggedIn ? '今日无训练记录' : '登录后可记录训练'}}</text>
+      <text class="ui-empty__desc">{{isLoggedIn ? '使用快捷项或下方表单' : '登录后可添加'}}</text>
     </view>
 
     <block wx:for="{{day.trainings}}" wx:key="id">
@@ -223,8 +223,8 @@
     </block>
     <view wx:else class="empty-tip-card ui-empty">
       <view class="ui-empty__mark">吃</view>
-      <text class="ui-empty__title">{{isLoggedIn ? '还没有饮食记录' : '登录后饮食才会进台账'}}</text>
-      <text class="ui-empty__desc">{{isLoggedIn ? '可以选食堂菜品，或直接自己填热量。' : '去饮食页选食堂或自己记，登录后会记到今天。'}}</text>
+      <text class="ui-empty__title">{{isLoggedIn ? '今日无饮食记录' : '登录后可记录饮食'}}</text>
+      <text class="ui-empty__desc">{{isLoggedIn ? '食堂选餐或自行填写' : '登录后在饮食页记录'}}</text>
     </view>
   </view>
 </view>

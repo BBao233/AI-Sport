@@ -397,22 +397,22 @@ function summarizeMeals(day, targets) {
 
   const notices = []
   if (!day.meals.length) {
-    notices.push('先记一餐，记多了我会说今天还缺什么。')
+    notices.push('今日未记录饮食')
   } else {
     if (totals.protein < targets.protein * 0.85) {
-      notices.push('蛋白还少一点，下一餐可以吃鱼、蛋、奶或豆腐。')
+      notices.push('蛋白质未达目标，可补充鱼、蛋、奶或豆腐')
     }
     if (totals.kcal < targets.kcal * 0.7) {
-      notices.push('热量看起来偏低，看看是不是漏了主食、饮料或加餐。')
+      notices.push('热量低于目标，请核对是否漏记')
     }
     if (totals.kcal > targets.kcal * 1.1) {
-      notices.push('今天吃得比目标多一点。明天三餐正常吃，少点油和甜的。')
+      notices.push('热量超过目标')
     }
     if (totals.fat > targets.fat * 1.2) {
-      notices.push('脂肪偏高，下一餐清蒸或少油就好。')
+      notices.push('脂肪超过目标')
     }
     if (!notices.length) {
-      notices.push('和目标差不多，按这个节奏继续就行。')
+      notices.push('接近今日目标')
     }
   }
 

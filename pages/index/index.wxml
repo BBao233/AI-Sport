@@ -2,7 +2,7 @@
   <block wx:if="{{!isDetecting}}">
     <view class="greeting">
       <view class="greeting-copy">
-        <text class="title">你好，今天想怎么动？</text>
+        <text class="title">今日运动</text>
         <view class="profile-tags">
           <text class="profile-tag">{{targetLabel}}目标</text>
           <text class="profile-tag profile-tag--quiet">{{activityLabel}}</text>
@@ -22,7 +22,7 @@
         <view class="hero-detect-copy">
           <text class="hero-badge">对着镜头练</text>
           <text class="hero-title">动作检测</text>
-          <text class="hero-desc">选好动作，做的时候我帮你数</text>
+          <text class="hero-desc">选择动作，自动计数</text>
           <view class="exercise-row">
             <view
               wx:for="{{exerciseOptions}}"
@@ -59,7 +59,20 @@
           </view>
         </block>
       </view>
-      <text class="chart-legend">柱子是热量，蓝点是练过，黄点是记过吃的</text>
+      <view class="chart-legend">
+        <view class="legend-item">
+          <view class="legend-swatch legend-swatch--bar"></view>
+          <text>热量</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-swatch legend-swatch--train"></view>
+          <text>训练</text>
+        </view>
+        <view class="legend-item">
+          <view class="legend-swatch legend-swatch--meal"></view>
+          <text>饮食</text>
+        </view>
+      </view>
       <view class="ring-row">
         <view class="ring-item">
           <view class="mini-ring mini-ring--kcal">
@@ -123,7 +136,7 @@
       <canvas type="2d" id="poseCanvas" class="pose-canvas"></canvas>
       <view wx:if="{{cameraError}}" class="camera-error">
         <text class="camera-error-title">摄像头没打开</text>
-        <text class="camera-error-desc">去设置开权限，或换真机再试。开发者工具里也可能打不开镜头。</text>
+        <text class="camera-error-desc">请开启摄像头权限，或使用真机。</text>
         <button class="retry-btn" bindtap="onRetryCamera">重试</button>
         <button class="exit-btn" bindtap="onStopCapture">退出检测</button>
       </view>
@@ -134,7 +147,7 @@
         <text class="detect-count">{{lastCount}}</text>
         <text class="detect-count-unit">次 {{exerciseName}}</text>
       </view>
-      <view wx:if="{{usingLocalDemo && !cameraError}}" class="local-banner">检测服务没连上，先在本机帮你数。停下后同样记进今天。</view>
+      <view wx:if="{{usingLocalDemo && !cameraError}}" class="local-banner">离线计数中，停止后记入今日</view>
       <view wx:if="{{connecting && !usingLocalDemo && !cameraError}}" class="local-banner local-banner--quiet">正在连接检测服务…</view>
       <view class="exercise-row exercise-row--detect">
         <view
@@ -146,9 +159,9 @@
         >{{item.name}}</view>
       </view>
       <text class="detect-feedback">{{lastFeedback || statusText}}</text>
-      <text class="detect-save-hint" wx:if="{{lastCount > 0 && !saveError}}">停下后，这次会计进今天的训练</text>
+      <text class="detect-save-hint" wx:if="{{lastCount > 0 && !saveError}}">停止后记入今日</text>
       <text class="detect-save-error" wx:if="{{saveError}}">{{saveError}}</text>
-      <button class="stop-btn" bindtap="onStopCapture">先停一下</button>
+      <button class="stop-btn" bindtap="onStopCapture">停止</button>
     </view>
   </block>
 </view>

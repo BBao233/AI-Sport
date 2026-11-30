@@ -5,7 +5,7 @@
       <!-- 已登录：显示昵称与掩码手机号；未登录：显示未登录文案 -->
       <text class="nickname">{{userInfo.isLoggedIn ? userInfo.nickname : '未登录'}}</text>
       <text wx:if="{{userInfo.isLoggedIn}}" class="phone-text">{{userInfo.phoneMasked}}</text>
-      <text wx:else class="phone-text phone-text--guest">登录后可记录训练、找搭子</text>
+      <text wx:else class="phone-text phone-text--guest">登录后可用</text>
       <view class="profile-tags">
         <text class="profile-tag">{{targetLabel}}</text>
         <text class="profile-tag profile-tag--quiet">{{activityLabel}}</text>
@@ -61,14 +61,14 @@
       <text class="status-label">搭子邀约</text>
     </view>
   </view>
-  <view wx:if="{{!userInfo.isLoggedIn}}" class="guest-hint">登录后，本周训练和饮食会汇总在这里。</view>
+  <view wx:if="{{!userInfo.isLoggedIn}}" class="guest-hint">登录后可查看</view>
 
   <view class="section">
     <view class="section-title">这周的目标</view>
     <view class="goal-card" bindtap="onMenuTap" data-type="campus">
       <view>
         <text class="goal-title">{{goalTitle}}</text>
-        <text class="goal-desc">{{goalDesc}} 点这里改天数。</text>
+        <text class="goal-desc">{{goalDesc}}</text>
       </view>
       <view class="goal-progress">
         <text class="goal-progress-value">{{goalProgress}}%</text>
@@ -83,7 +83,7 @@
         <view class="menu-mark">问</view>
         <view class="menu-copy">
           <text class="menu-title">运动教练</text>
-          <text class="menu-desc">有问题随时问</text>
+          <text class="menu-desc">训练 · 饮食 · 动作</text>
         </view>
         <text class="menu-arrow">›</text>
       </view>
@@ -91,7 +91,7 @@
         <view class="menu-mark">吃</view>
         <view class="menu-copy">
           <text class="menu-title">饮食记录</text>
-          <text class="menu-desc">看看今天吃了多少</text>
+          <text class="menu-desc">今日饮食</text>
         </view>
         <text class="menu-arrow">›</text>
       </view>
@@ -99,7 +99,7 @@
         <view class="menu-mark">练</view>
         <view class="menu-copy">
           <text class="menu-title">训练记录</text>
-          <text class="menu-desc">看看这周练了多少</text>
+          <text class="menu-desc">本周训练</text>
         </view>
         <text class="menu-arrow">›</text>
       </view>

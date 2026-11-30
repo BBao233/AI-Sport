@@ -75,8 +75,8 @@ Page({
 
   async onLoginTap() {
     await authGate.requireLogin(this, {
-      title: '登录后看自己的训练',
-      desc: '登录后，训练、饮食和学生验证都会记在这页。',
+      title: '登录',
+      desc: '登录后可查看训练、饮食与学生验证。',
     })
     this.refreshPage()
   },
@@ -84,7 +84,7 @@ Page({
   onLogoutTap() {
     wx.showModal({
       title: '退出登录',
-      content: '退出后，记训练和找搭子时会再请你登录。',
+      content: '退出后，记录与找搭子需重新登录。',
       success: (res) => {
         if (!res.confirm) return
 

@@ -101,8 +101,8 @@
         <input class="mini-input" type="number" placeholder="碳水g" value="{{manualMeal.carb}}" data-field="carb" bindinput="onMealInput" />
         <input class="mini-input" type="number" placeholder="脂肪g" value="{{manualMeal.fat}}" data-field="fat" bindinput="onMealInput" />
       </view>
-      <text class="field-hint">都可以空着，缺的我帮你补</text>
-      <button class="secondary-btn" loading="{{aiEstimating}}" disabled="{{aiEstimating}}" bindtap="runAiEstimate">AI 帮我估算</button>
+      <text class="field-hint">未填项自动估算</text>
+      <button class="secondary-btn" loading="{{aiEstimating}}" disabled="{{aiEstimating}}" bindtap="runAiEstimate">估算热量</button>
       <view wx:if="{{aiEstimate}}" class="ai-result">
         <text class="ai-result-line">{{aiEstimate.name}} · {{aiEstimate.kcal}} kcal</text>
         <text class="ai-result-note">{{aiEstimate.note}}</text>
@@ -129,7 +129,7 @@
         <view wx:if="{{meal.items.length === 0}}" class="empty-line-card ui-empty">
           <view class="ui-empty__mark">空</view>
           <text class="ui-empty__title">这餐还没记录</text>
-          <text class="ui-empty__desc">饮食页可以选食堂，也可以自己填热量。</text>
+          <text class="ui-empty__desc">可在饮食页选择或填写</text>
         </view>
       </view>
     </block>

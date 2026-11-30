@@ -25,8 +25,8 @@ async function requireLogin(page, copy = {}) {
 
 async function requireStudentVerified(page, copy = {}) {
   const loggedIn = await requireLogin(page, {
-    title: copy.loginTitle || '先登录再继续',
-    desc: copy.loginDesc || '登录后还需要确认一次学生身份，才能组局或马上约。',
+    title: copy.loginTitle || '请先登录',
+    desc: copy.loginDesc || '登录后需完成学生验证。',
   })
   if (!loggedIn) return false
 

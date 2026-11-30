@@ -1,13 +1,13 @@
 const WELCOME_MESSAGE = {
   id: 1,
   role: 'ai',
-  content: '你好。训练、吃饭、动作不标准，直接问就行。',
+  content: '可咨询训练、饮食与动作。',
 }
 
 const coachService = require('../utils/coach-service')
 const nutritionAi = require('../../utils/nutrition-ai-service')
 
-const NETWORK_ERROR_TEXT = '刚才没答上来，你再说一次，或者换个更具体的问法。'
+const NETWORK_ERROR_TEXT = '未获取到回复，请重试或换一种问法。'
 
 Page({
   behaviors: [require('../../behaviors/with-auth-gate')],

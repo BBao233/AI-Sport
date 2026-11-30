@@ -303,12 +303,37 @@
 .week-dot--train { background: #2c7a6b; }
 
 .chart-legend {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 28rpx;
   margin-top: 14rpx;
   color: #8a857c;
   font-size: 22rpx;
   line-height: 1.4;
 }
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-swatch--bar {
+  width: 16rpx;
+  height: 10rpx;
+  border-radius: 4rpx 4rpx 0 0;
+  background: linear-gradient(180deg, #34d399, #2c7a6b);
+}
+
+.legend-swatch--train,
+.legend-swatch--meal {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+}
+
+.legend-swatch--train { background: #2c7a6b; }
+.legend-swatch--meal { background: #f59e0b; }
 
 .week-col .week-label {
   margin-top: 6rpx;

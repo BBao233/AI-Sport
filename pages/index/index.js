@@ -387,7 +387,7 @@ Page({
       connecting: false,
       usingLocalDemo: true,
       statusText: '正在计数',
-      lastFeedback: `检测服务没连上，先在本机帮你数${label}。整个人留在画面里`,
+      lastFeedback: `离线计数 ${label}，请保持全身入镜`,
     })
     poseEvent.emitStatus({ status: 'local_demo', message: '本机计数' })
     wx.nextTick(() => this._initPoseCanvas())

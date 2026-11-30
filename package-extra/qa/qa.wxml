@@ -2,7 +2,7 @@
   <view class="coach-head">
     <view class="coach-title-row">
       <view>
-        <text class="title">{{mode === 'nutrition' ? '估一估这顿' : '有什么想问的？'}}</text>
+        <text class="title">{{mode === 'nutrition' ? '营养估算' : '教练问答'}}</text>
       </view>
     </view>
 
@@ -21,8 +21,8 @@
 
     <text class="coach-desc">
       {{mode === 'nutrition'
-        ? '描述今天吃了什么，帮你估算热量和营养。'
-        : '训练、饮食、动作问题都可以问。'}}
+        ? '输入餐食，估算热量与营养'
+        : '训练、饮食、动作'}}
     </text>
 
     <scroll-view class="prompt-scroll" scroll-x enhanced show-scrollbar="{{false}}">
@@ -109,8 +109,8 @@
         </view>
         <view class="estimate-empty ui-empty" wx:if="{{!estimateResult && !isAiTyping}}">
           <view class="ui-empty__mark">估</view>
-          <text class="ui-empty__title">还没有估算结果</text>
-          <text class="ui-empty__desc">点上方示例，或输入今天的餐食。</text>
+          <text class="ui-empty__title">暂无估算结果</text>
+          <text class="ui-empty__desc">可点选示例或输入餐食</text>
         </view>
       </view>
     </scroll-view>

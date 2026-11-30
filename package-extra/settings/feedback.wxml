@@ -1,12 +1,12 @@
 <view class="page">
   <view class="lead">
     <view class="lead-title">反馈与建议</view>
-    <view class="lead-desc">写得越具体，我们越容易改到位。</view>
+    <view class="lead-desc">请具体描述问题或建议</view>
   </view>
 
   <view class="card">
-    <text class="card-title">哪里不顺手</text>
-    <text class="card-desc">用得别扭、想加的功能，直接写在这里。</text>
+    <text class="card-title">问题或建议</text>
+    <text class="card-desc">功能问题、改进建议</text>
     <textarea
       class="draft"
       maxlength="200"

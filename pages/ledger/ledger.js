@@ -78,16 +78,16 @@ Page({
 
   promptLoginToRecord(copy) {
     return authGate.requireLogin(this, copy || {
-      title: '先登录再记训练',
-      desc: '登录后，训练和打卡才会进你今天的台账。',
+      title: '登录后记录',
+      desc: '登录后可保存今日训练与打卡。',
     })
   },
 
   async onLoginHintTap() {
     if (this.data.isLoggedIn) return
     await this.promptLoginToRecord({
-      title: '先登录再记台账',
-      desc: '登录后，打卡和训练才会进你今天的台账。',
+      title: '登录后记录',
+      desc: '登录后可保存今日训练与打卡。',
     })
   },
 
@@ -107,8 +107,8 @@ Page({
 
   async goNutritionSettings() {
     const ok = await authGate.requireLogin(this, {
-      title: '先登录再改营养档案',
-      desc: '登录后才能保存身高体重和热量目标。',
+      title: '登录后修改',
+      desc: '登录后可保存营养目标。',
     })
     if (!ok) return
     wx.navigateTo({ url: '/package-extra/nutrition/nutrition' })
@@ -162,8 +162,8 @@ Page({
     if (!key || key === this.data.day.checkin) return
 
     const ok = await this.promptLoginToRecord({
-      title: '先登录再打卡',
-      desc: '登录后，今天的身体状态才会记进你的台账。',
+      title: '登录后打卡',
+      desc: '登录后可保存今日状态。',
     })
     if (!ok) return
 
@@ -241,8 +241,8 @@ Page({
 
   async removeMeal(e) {
     const ok = await this.promptLoginToRecord({
-      title: '先登录再改记录',
-      desc: '登录后才能删除今天已经记下的饮食。',
+      title: '登录后修改',
+      desc: '登录后可删除饮食记录。',
     })
     if (!ok) return
 
@@ -265,8 +265,8 @@ Page({
 
   async removeTraining(e) {
     const ok = await this.promptLoginToRecord({
-      title: '先登录再改记录',
-      desc: '登录后才能删除今天已经记下的训练。',
+      title: '登录后修改',
+      desc: '登录后可删除训练记录。',
     })
     if (!ok) return
 

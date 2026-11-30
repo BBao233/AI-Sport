@@ -1,8 +1,8 @@
 <view class="page">
   <view class="hero">
     <view class="hero-kicker">找搭子</view>
-    <view class="hero-title">今天想找人一起动吗？</view>
-    <view class="hero-sub">干净约一场，少一点来回确认</view>
+    <view class="hero-title">同校约练</view>
+    <view class="hero-sub">组局与即时匹配</view>
     <view class="hero-stats">
       <view class="hero-stat">
         <text class="hero-stat-value">{{boardStats.openCount}}</text>
@@ -227,12 +227,12 @@
   <block wx:elif="{{activeTab === 'instant'}}">
     <view class="sheet">
       <view class="sheet-lead">
-        <view class="sheet-title">不想等？直接约一个</view>
-        <view class="sheet-desc">选好练什么、在哪个校区，帮你找现在有空的同学。</view>
+        <view class="sheet-title">即时匹配</view>
+        <view class="sheet-desc">选择项目与校区后开始匹配</view>
       </view>
 
       <view class="sheet-block">
-        <view class="sheet-label">想达成什么</view>
+        <view class="sheet-label">目标</view>
         <view class="chip-row chip-row--wrap">
           <block wx:for="{{goals}}" wx:key="key">
             <view
@@ -245,7 +245,7 @@
       </view>
 
       <view class="sheet-block">
-        <view class="sheet-label">在哪个校区</view>
+        <view class="sheet-label">校区</view>
         <view class="chip-row chip-row--wrap">
           <block wx:for="{{campuses}}" wx:key="key">
             <view
@@ -333,7 +333,7 @@
             class="ghost-btn ghost-btn--block"
             hover-class="btn-hover"
             bindtap="goPlaza"
-          >去逛逛广场</button>
+          >返回广场</button>
         </block>
       </view>
     </view>
@@ -343,17 +343,17 @@
     <view class="sheet">
       <view class="sheet-lead">
         <view class="sheet-title">我的局</view>
-        <view class="sheet-desc" wx:if="{{!isLoggedIn}}">登录后可查看你加入和发起的组局</view>
-        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0 && boardStats.hostCount > 0}}">共 {{boardStats.myCount}} 场（含 {{boardStats.hostCount}} 场我发起的），点进去就能聊</view>
-        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0}}">共 {{boardStats.myCount}} 场，点进去就能聊</view>
-        <view class="sheet-desc" wx:else>还没有加入的局，去逛逛广场吧</view>
+        <view class="sheet-desc" wx:if="{{!isLoggedIn}}">登录后可查看</view>
+        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0 && boardStats.hostCount > 0}}">共 {{boardStats.myCount}} 场，含 {{boardStats.hostCount}} 场发起</view>
+        <view class="sheet-desc" wx:elif="{{boardStats.myCount > 0}}">共 {{boardStats.myCount}} 场</view>
+        <view class="sheet-desc" wx:else>暂无已加入的组局</view>
       </view>
 
       <block wx:if="{{!isLoggedIn}}">
         <view class="empty-state">
           <view class="empty-mark">登</view>
           <view class="empty-title">登录后查看我的局</view>
-          <view class="empty-desc">加入或发起的组局都会出现在这里</view>
+          <view class="empty-desc">已加入或发起的组局</view>
           <view class="empty-actions">
             <button class="primary-btn" hover-class="btn-hover" bindtap="goLoginForMine">去登录</button>
           </view>
@@ -396,10 +396,10 @@
 
       <view wx:else class="empty-state">
         <view class="empty-mark">空</view>
-        <view class="empty-title">还没有加入任何局</view>
-        <view class="empty-desc">去广场逛逛，看到合适的直接 +1 就行</view>
+        <view class="empty-title">暂无组局</view>
+        <view class="empty-desc">可在广场加入组局</view>
         <view class="empty-actions">
-          <button class="primary-btn" hover-class="btn-hover" bindtap="goPlaza">去逛逛</button>
+          <button class="primary-btn" hover-class="btn-hover" bindtap="goPlaza">去广场</button>
         </view>
       </view>
     </view>

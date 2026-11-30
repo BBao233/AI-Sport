@@ -1,12 +1,12 @@
 <view class="page">
   <view class="lead">
     <view class="lead-title">校区与频率</view>
-    <view class="lead-desc">这些偏好会用于找搭子和饮食估算。</view>
+    <view class="lead-desc">用于找搭子与饮食估算</view>
   </view>
 
   <view class="card">
     <text class="card-title">常在哪个校区</text>
-    <text class="card-desc">找搭子时会先按这里筛</text>
+    <text class="card-desc">匹配时优先使用</text>
     <view class="chip-row">
       <view
         wx:for="{{campuses}}"
@@ -19,8 +19,8 @@
   </view>
 
   <view class="card">
-    <text class="card-title">平时动得多吗</text>
-    <text class="card-desc">用来估算每天大概该吃多少</text>
+    <text class="card-title">活动量</text>
+    <text class="card-desc">用于估算每日摄入</text>
     <view class="chip-row">
       <view
         wx:for="{{activities}}"

@@ -18,7 +18,7 @@
   <view wx:if="{{status === 'verified'}}" class="card success-card">
     <view class="success-icon">✓</view>
     <view class="success-title">验证成功</view>
-    <view class="success-desc">学生身份已通过，可以找搭子、组局了</view>
+    <view class="success-desc">已通过，可找搭子、组局</view>
     <button class="primary-btn success-action" bindtap="goCommunity" hover-class="btn-hover">去找搭子</button>
     <button class="unbind-btn" bindtap="onUnbindTap" hover-class="unbind-btn--hover">解除绑定</button>
   </view>
@@ -28,14 +28,14 @@
     <view class="pending-panel">
       <view class="pending-title">审核中</view>
       <view class="pending-desc">
-        材料已提交。正式环境会由人工审核；现在可以先按演示通过，继续试用找搭子。
+        已提交，等待审核。开发环境可演示通过。
       </view>
       <button
         wx:if="{{showDevTools}}"
         class="primary-btn demo-pass-btn"
         bindtap="onDemoApprove"
       >演示通过</button>
-      <button class="ghost-btn ghost-btn--block pending-browse" bindtap="goCommunity">先去逛逛广场</button>
+      <button class="ghost-btn ghost-btn--block pending-browse" bindtap="goCommunity">返回广场</button>
     </view>
 
     <view class="method-card method-card--disabled">

@@ -66,31 +66,18 @@ function getWeekCalendar() {
 
 function buildTodayHint(weekDone, weekGoal, todayMeals, todayTrainings) {
   const left = Math.max(weekGoal - weekDone, 0)
-  if (todayTrainings > 0 && todayMeals > 0) {
-    return left
-      ? `今天练过，吃的也记了。这周还差 ${left} 天。`
-      : '今天练过，吃的也记了。这周的天数已经够了。'
-  }
-  if (todayTrainings > 0) {
-    return left
-      ? `今天练过了。这周还差 ${left} 天，吃饭也记得记一笔。`
-      : '今天练过了，这周的运动天数已经够。'
-  }
-  if (todayMeals > 0) {
-    return left
-      ? `吃的记上了。这周还差 ${left} 天，有空就动一下。`
-      : '吃的记上了，这周运动天数也够了。'
-  }
-  return left
-    ? `今天还是空白。这周还差 ${left} 天，先记一餐或练一次。`
-    : '这周天数够了。今天想记就记一笔。'
+  const weekText = left ? `本周还差 ${left} 天` : '本周已达标'
+  if (todayTrainings > 0 && todayMeals > 0) return `今日已记录 · ${weekText}`
+  if (todayTrainings > 0) return `已训练 · ${weekText}`
+  if (todayMeals > 0) return `已记饮食 · ${weekText}`
+  return left ? `今日未记录 · ${weekText}` : weekText
 }
 
 function buildTodayAction(weekDone, weekGoal, todayMeals, todayTrainings) {
   const left = Math.max(weekGoal - weekDone, 0)
-  if (!todayMeals) return { text: '去记一餐', action: 'diet' }
-  if (!todayTrainings && left) return { text: '去练一下', action: 'train' }
-  return { text: '看今天的记录', action: 'ledger' }
+  if (!todayMeals) return { text: '记饮食', action: 'diet' }
+  if (!todayTrainings && left) return { text: '去训练', action: 'train' }
+  return { text: '查看记录', action: 'ledger' }
 }
 
 function getHomeSummary() {
@@ -131,11 +118,8 @@ function getMineSummary() {
     weekTraining: trainingCount,
     mealRecords: mealCount,
     buddyInvites: 0,
-    goalTitle: `这周先练满 ${weekGoal} 天`,
-    goalDesc:
-      profile.target === 'fatloss'
-        ? '按当前目标，先把运动频率做稳定。'
-        : '按当前目标，先把训练节奏做稳定。',
+    goalTitle: `每周训练 ${weekGoal} 天`,
+    goalDesc: '点击修改',
     goalProgress: progress,
   }
 }
