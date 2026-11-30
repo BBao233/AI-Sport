@@ -241,6 +241,26 @@
   background: #f0eeea;
 }
 
+.share-hint {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  color: #92400e;
+  font-size: 24rpx;
+  line-height: 1.5;
+  background: #fff7ed;
+  border-radius: 16rpx;
+}
+
+.share-retry {
+  flex: 0 0 auto;
+  color: #2c7a6b;
+  font-weight: 700;
+}
+
 .full-tip {
   text-align: center;
   color: #8a857c;

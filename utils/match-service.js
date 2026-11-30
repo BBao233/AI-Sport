@@ -328,6 +328,29 @@ function countUnreadMessages(messages, options = {}) {
   }).length
 }
 
+function mergeRoomMessages(localMessages, remoteMessages) {
+  const kept = {}
+  ;(localMessages || []).forEach((item) => {
+    if (!item) return
+    if (item.role === 'system') {
+      kept[`system-${item.id}`] = item
+      return
+    }
+    if (item.id != null) kept[item.id] = item
+  })
+  ;(remoteMessages || []).forEach((item) => {
+    if (!item || item.id == null) return
+    const existing = kept[item.id]
+    if (existing && (existing.sendStatus === 'failed' || existing.sendStatus === 'sending')) {
+      return
+    }
+    kept[item.id] = item
+  })
+  const next = Object.keys(kept).map((key) => kept[key])
+  next.sort((a, b) => (Number(a.sentAt) || 0) - (Number(b.sentAt) || 0))
+  return next
+}
+
 function latestMessageAt(messages) {
   if (!Array.isArray(messages) || !messages.length) return Date.now()
   return messages.reduce((latest, item) => {
@@ -370,5 +393,6 @@ module.exports = {
   getRoomLastReadAt,
   countUnreadMessages,
   countUnreadForRoom,
+  mergeRoomMessages,
   latestMessageAt,
 }

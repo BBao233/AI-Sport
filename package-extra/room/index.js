@@ -175,17 +175,12 @@ Page({
     const remote = await plazaApi.listMessages(roomId)
     if (!remote) return
     const incoming = remote.map((item) => this.presentMessage(item))
-    const kept = {}
-    ;(this.data.messages || []).forEach((item) => {
-      if (item && item.role === 'system') kept[`system-${item.id}`] = item
-    })
-    incoming.forEach((item) => {
-      if (item && item.id != null) kept[item.id] = item
-    })
-    const next = Object.keys(kept).map((key) => kept[key])
-    next.sort((a, b) => (a.sentAt || 0) - (b.sentAt || 0))
+    const next = matchService.mergeRoomMessages(this.data.messages, incoming)
     const prev = this.data.messages || []
-    if (next.length === prev.length && next.every((item, index) => item.id === prev[index].id && item.role === prev[index].role)) {
+    if (
+      next.length === prev.length &&
+      next.every((item, index) => item.id === prev[index].id && item.role === prev[index].role && item.sendStatus === prev[index].sendStatus)
+    ) {
       return
     }
     this.setData({ messages: next, chatEmpty: this.isChatEmpty(next) })
@@ -252,6 +247,7 @@ Page({
       role: 'me',
       sentAt: Date.now(),
       content,
+      sendStatus: 'sending',
     }
 
     this.setData({
@@ -263,13 +259,39 @@ Page({
     })
     this.persistContext()
     this.scrollToBottom()
+    await this.finishSend(message, content)
+  },
 
-    const pushed = await plazaApi.pushMessage(this.data.roomId, message)
+  async retryMessage(e) {
+    const id = e.currentTarget.dataset.id
+    const message = (this.data.messages || []).find((item) => item.id === id)
+    if (!message || this.data.sending) return
+    this.patchMessage(id, { sendStatus: 'sending' })
+    this.setData({ sending: true })
+    await this.finishSend(message, message.content)
+  },
+
+  patchMessage(id, patch) {
+    const messages = (this.data.messages || []).map((item) =>
+      item.id === id ? Object.assign({}, item, patch) : item
+    )
+    this.setData({ messages })
+    this.persistContext()
+  },
+
+  async finishSend(message, content) {
+    const payload = Object.assign({}, message, { sendStatus: undefined })
+    delete payload.sendStatus
+    const pushed = await plazaApi.pushMessage(this.data.roomId, payload)
+    const ok = !!pushed
+    this.patchMessage(message.id, { sendStatus: ok ? 'sent' : 'failed' })
     this.setData({ sending: false })
-    if (!pushed && plazaApi.getLastError()) {
-      wx.showToast({ title: '已保存在本机，对方可能还看不到', icon: 'none' })
-    }
     this.markCurrentRoomRead(this.data.messages)
+
+    if (!ok) {
+      wx.showToast({ title: '没发出去，点消息可以重试', icon: 'none' })
+      return
+    }
 
     const partnerId = this.data.matchedUser && this.data.matchedUser.id
     const soloDemo = !this.data.isGroup && String(partnerId || '').indexOf('u_200') === 0
@@ -284,6 +306,7 @@ Page({
         role: 'partner',
         sentAt: Date.now(),
         content: this.pickReply(content),
+        sendStatus: 'sent',
       }
       this.setData({ messages: this.data.messages.concat(reply) })
       this.persistContext()
@@ -336,6 +359,7 @@ Page({
         if (!res.confirm) return
 
         const result = scheduleService.leaveActivity(this.data.activityId, this.data.userId)
+        if (result.sharePromise) result.sharePromise
         wx.showToast({ title: result.message, icon: result.ok ? 'success' : 'none' })
 
         if (!result.ok) return

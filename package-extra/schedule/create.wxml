@@ -1,4 +1,10 @@
 <view class="page">
+  <view wx:if="{{needGate}}" class="gate-banner">
+    <view class="gate-title">发布前先确认身份</view>
+    <view class="gate-desc">登录并完成学生验证后，同学才能看到你发的局。</view>
+    <button class="gate-btn" hover-class="btn-hover" bindtap="retryCreateAccess">去确认</button>
+  </view>
+
   <view class="intro">
     <view class="intro-title">组一局</view>
     <view class="intro-desc">时间、项目、在哪见面写清楚，同学看到就能 +1。</view>
@@ -7,7 +13,8 @@
   <view class="card">
     <view class="field">
       <text class="label">组局标题</text>
-      <input class="input" placeholder="例如：周末羽毛球双打缺 2 人" value="{{title}}" data-field="title" bindinput="onInput" />
+      <input class="input {{fieldErrors.title ? 'input--error' : ''}}" placeholder="例如：周末羽毛球双打缺 2 人" value="{{title}}" data-field="title" bindinput="onInput" disabled="{{submitting || needGate}}" />
+      <text wx:if="{{fieldErrors.title}}" class="field-error">{{fieldErrors.title}}</text>
     </view>
 
     <view class="field">
@@ -16,7 +23,7 @@
         <picker mode="date" start="{{minDate}}" value="{{eventDate}}" bindchange="onDateChange">
           <view class="picker-card">
             <text class="picker-label">日期</text>
-            <text class="picker-value">{{eventDate || '选择日期'}}</text>
+            <text class="picker-value {{fieldErrors.eventDate ? 'picker-value--error' : ''}}">{{eventDate || '选择日期'}}</text>
           </view>
         </picker>
         <picker mode="time" value="{{eventTime}}" bindchange="onTimeChange">
@@ -26,6 +33,7 @@
           </view>
         </picker>
       </view>
+      <text wx:if="{{fieldErrors.eventDate}}" class="field-error">{{fieldErrors.eventDate}}</text>
     </view>
 
     <view class="field">
@@ -58,7 +66,8 @@
 
     <view class="field">
       <text class="label">见面地点</text>
-      <input class="input" placeholder="例如：翔安体育馆 3 号场" value="{{location}}" data-field="location" bindinput="onInput" />
+      <input class="input {{fieldErrors.location ? 'input--error' : ''}}" placeholder="例如：翔安体育馆 3 号场" value="{{location}}" data-field="location" bindinput="onInput" disabled="{{submitting || needGate}}" />
+      <text wx:if="{{fieldErrors.location}}" class="field-error">{{fieldErrors.location}}</text>
     </view>
 
     <view class="field">
@@ -118,7 +127,7 @@
     <view class="field">
       <text class="label">标签（最多 3 个）</text>
       <view class="tag-input-row">
-        <input class="input tag-input" placeholder="例如：新手友好" value="{{tagInput}}" data-field="tagInput" bindinput="onInput" />
+        <input class="input tag-input" placeholder="例如：新手友好" value="{{tagInput}}" data-field="tagInput" bindinput="onInput" confirm-type="done" bindconfirm="addTag" disabled="{{submitting || needGate}}" />
         <view class="tag-add" bindtap="addTag">添加</view>
       </view>
       <view class="chip-row">
@@ -130,12 +139,12 @@
   </view>
 
   <button
-    class="submit-btn {{submitting ? 'submit-btn--disabled' : ''}}"
+    class="submit-btn {{submitting || needGate || !canSubmit ? 'submit-btn--disabled' : ''}}"
     hover-class="btn-hover"
     loading="{{submitting}}"
-    disabled="{{submitting}}"
+    disabled="{{submitting || needGate}}"
     bindtap="submitForm"
-  >{{submitting ? '发布中…' : '发布组局'}}</button>
+  >{{submitting ? '发布中…' : (canSubmit ? '发布组局' : '先填标题、地点和日期')}}</button>
 </view>
 
 <login-modal

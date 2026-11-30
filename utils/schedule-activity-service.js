@@ -476,15 +476,48 @@ function saveActivities(activities) {
   wx.setStorageSync(STORAGE_KEY, activities)
 }
 
+const LOCAL_ONLY_KEEP_MS = 15 * 60 * 1000
+
+function mergePlazaActivities(remoteList, localList) {
+  const byId = {}
+  ;(remoteList || []).forEach((item) => {
+    if (item && item.id) byId[item.id] = normalizeActivity(item)
+  })
+  const now = Date.now()
+  ;(localList || []).forEach((item) => {
+    if (!item || !item.id) return
+    const local = normalizeActivity(item)
+    const remote = byId[local.id]
+    if (!remote) {
+      if (now - (Number(local.createdAt) || 0) <= LOCAL_ONLY_KEEP_MS) {
+        byId[local.id] = local
+      }
+      return
+    }
+    const localMembers = (local.members || []).length
+    const remoteMembers = (remote.members || []).length
+    if (localMembers > remoteMembers || (Number(local.createdAt) || 0) > (Number(remote.createdAt) || 0)) {
+      byId[local.id] = local
+    }
+  })
+  return Object.keys(byId).map((id) => byId[id])
+}
+
 function saveSharedActivities(list) {
   if (!isHealthyActivityList(list)) return []
-  const normalized = list.map((item) => normalizeActivity(item))
-  saveActivities(normalized)
-  return normalized
+  let local = []
+  try {
+    local = wx.getStorageSync(STORAGE_KEY) || []
+  } catch (err) {
+    local = []
+  }
+  const merged = mergePlazaActivities(list, local)
+  saveActivities(merged)
+  return merged
 }
 
 function shareActivity(activity) {
-  plazaApi.pushActivity(activity).catch(() => {})
+  return plazaApi.pushActivity(activity).then((data) => !!data)
 }
 
 function getJoinedMap() {
@@ -938,7 +971,6 @@ function joinActivity(activityId, userInfo) {
   const normalized = normalizeActivity(activity)
   activities[index] = normalized
   saveActivities(activities)
-  shareActivity(normalized)
 
   const joinedMap = getJoinedMap()
   joinedMap[activityId] = userInfo.id
@@ -948,6 +980,7 @@ function joinActivity(activityId, userInfo) {
     ok: true,
     message: '加入成功，已进组局群聊',
     activity: withMembership(normalized, userInfo.id),
+    sharePromise: shareActivity(normalized),
   }
 }
 
@@ -974,7 +1007,6 @@ function leaveActivity(activityId, userId) {
   const normalized = normalizeActivity(activity)
   activities[index] = normalized
   saveActivities(activities)
-  shareActivity(normalized)
 
   const joinedMap = getJoinedMap()
   if (joinedMap[activityId] === userId) {
@@ -986,6 +1018,7 @@ function leaveActivity(activityId, userId) {
     ok: true,
     message: '已退出组局',
     activity: withMembership(normalized, userId),
+    sharePromise: shareActivity(normalized),
   }
 }
 
@@ -999,21 +1032,21 @@ function validateCreatePayload(payload = {}) {
   const maxMembers = Number(payload.maxMembers)
 
   if (!title) {
-    return { ok: false, message: '请填写组局标题' }
+    return { ok: false, field: 'title', message: '请填写组局标题' }
   }
   if (title.length < 2 || title.length > 40) {
-    return { ok: false, message: '标题需为 2-40 个字' }
+    return { ok: false, field: 'title', message: '标题需为 2-40 个字' }
   }
 
   if (!location) {
-    return { ok: false, message: '请填写见面地点' }
+    return { ok: false, field: 'location', message: '请填写见面地点' }
   }
   if (location.length < 2 || location.length > 40) {
-    return { ok: false, message: '地点需为 2-40 个字' }
+    return { ok: false, field: 'location', message: '地点需为 2-40 个字' }
   }
 
   if (!eventDate) {
-    return { ok: false, message: '请选择活动日期' }
+    return { ok: false, field: 'eventDate', message: '请选择活动日期' }
   }
 
   const today = formatDate(new Date())
@@ -1120,7 +1153,6 @@ function createActivity(payload, userInfo) {
 
   activities.unshift(activity)
   saveActivities(activities)
-  shareActivity(activity)
 
   const joinedMap = getJoinedMap()
   joinedMap[id] = userInfo.id
@@ -1130,6 +1162,7 @@ function createActivity(payload, userInfo) {
     ok: true,
     message: '组局发布成功',
     activity: withMembership(activity, userInfo.id),
+    sharePromise: shareActivity(activity),
   }
 }
 
@@ -1206,6 +1239,8 @@ module.exports = {
   getPlazaFeed,
   getDailyTopicPreview,
   saveSharedActivities,
+  mergePlazaActivities,
+  shareActivity,
   getBootstrapActivities,
   isHealthyActivityList,
   joinActivity,

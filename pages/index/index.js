@@ -173,7 +173,10 @@ Page({
   async onStartCapture() {
     if (this.data.isDetecting || this._connecting) return
 
-    const ok = await authGate.requireLogin(this)
+    const ok = await authGate.requireLogin(this, {
+      title: '登录后开始动作检测',
+      desc: '登录后这次计数会记进今天的训练。',
+    })
     if (!ok) return
 
     wx.getSetting({
@@ -244,31 +247,28 @@ Page({
     return this.data.exercise || this._lastExercise || DEFAULT_EXERCISE
   },
 
-  async goDiet() {
-    const ok = await authGate.requireLogin(this)
-    if (!ok) return
+  goDiet() {
     wx.switchTab({ url: '/pages/diet/diet' })
   },
 
-  async goBuddy() {
+  goBuddy() {
     wx.switchTab({ url: '/pages/community/community' })
   },
 
   async goQa() {
-    const ok = await authGate.requireLogin(this)
+    const ok = await authGate.requireLogin(this, {
+      title: '登录后问教练',
+      desc: '登录后才能把训练和饮食问题问给教练。',
+    })
     if (!ok) return
     wx.navigateTo({ url: '/package-extra/qa/qa' })
   },
 
-  async goNutrition() {
-    const ok = await authGate.requireLogin(this)
-    if (!ok) return
+  goNutrition() {
     wx.switchTab({ url: '/pages/ledger/ledger' })
   },
 
-  async goLedger() {
-    const ok = await authGate.requireLogin(this)
-    if (!ok) return
+  goLedger() {
     wx.switchTab({ url: '/pages/ledger/ledger' })
   },
 

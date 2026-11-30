@@ -10,7 +10,7 @@ App({
   globalData: {
     userInfo: null,
     // 业务版本；上传微信时请与开发者工具填写的版本保持一致
-    appVersion: '1.1.0',
-    appVersionName: '找搭子体验改进',
+    appVersion: '1.1.1',
+    appVersionName: '组局发布与聊天重试',
   },
 })
