@@ -10,7 +10,7 @@ App({
   globalData: {
     userInfo: null,
     // 业务版本；上传微信时请与开发者工具填写的版本保持一致
-    appVersion: '1.1.3',
-    appVersionName: '我的与登录失败态',
+    appVersion: '1.1.4',
+    appVersionName: '真实 bug 扫',
   },
 })

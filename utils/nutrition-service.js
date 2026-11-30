@@ -84,8 +84,12 @@ function getProfile() {
 
 function saveProfile(profile) {
   const nextProfile = sanitizeProfile(profile)
-  wx.setStorageSync(PROFILE_KEY, nextProfile)
-  return nextProfile
+  try {
+    wx.setStorageSync(PROFILE_KEY, nextProfile)
+    return nextProfile
+  } catch (err) {
+    return null
+  }
 }
 
 function getEmptyDay(dateKey) {

@@ -96,7 +96,12 @@ Page({
   },
 
   goManualDiet() {
-    wx.setStorageSync('diet-record-mode', 'manual')
+    try {
+      wx.setStorageSync('diet-record-mode', 'manual')
+    } catch (err) {
+      wx.showToast({ title: '没切过去，请稍后再试', icon: 'none' })
+      return
+    }
     wx.switchTab({ url: '/pages/diet/diet' })
   },
 
