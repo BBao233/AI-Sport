@@ -3,6 +3,7 @@
     <view class="mark">登</view>
     <view class="title">{{title || '先登录一下'}}</view>
     <view class="desc">{{desc || '用微信手机号登录后，就能记录训练、查饮食、找搭子啦。'}}</view>
+    <view wx:if="{{loginError}}" class="error">{{loginError}}</view>
     <button
       class="primary-btn"
       open-type="getPhoneNumber"
@@ -11,9 +12,14 @@
       disabled="{{loggingIn}}"
       hover-class="btn-hover"
     >
-      微信手机号快捷登录
+      {{loginError ? '再试一次' : '微信手机号快捷登录'}}
     </button>
-    <view class="tip">登录即表示同意《用户协议》和《隐私政策》</view>
-    <view class="ghost-btn" bindtap="onCloseTap">先看看，暂不登录</view>
+    <view class="tip">
+      登录即表示同意
+      <text class="tip-link" catchtap="onOpenAgreement">《用户协议》</text>
+      和
+      <text class="tip-link" catchtap="onOpenPrivacy">《隐私政策》</text>
+    </view>
+    <view class="ghost-btn {{loggingIn ? 'ghost-btn--disabled' : ''}}" bindtap="onCloseTap">先看看，暂不登录</view>
   </view>
 </view>

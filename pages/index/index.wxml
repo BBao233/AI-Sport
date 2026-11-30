@@ -121,6 +121,12 @@
         binderror="onCameraError"
       />
       <canvas type="2d" id="poseCanvas" class="pose-canvas"></canvas>
+      <view wx:if="{{cameraError}}" class="camera-error">
+        <text class="camera-error-title">摄像头没打开</text>
+        <text class="camera-error-desc">去设置开权限，或换真机再试。开发者工具里也可能打不开镜头。</text>
+        <button class="retry-btn" bindtap="onRetryCamera">重试</button>
+        <button class="exit-btn" bindtap="onStopCapture">退出检测</button>
+      </view>
     </view>
 
     <view class="detect-panel">
@@ -128,6 +134,8 @@
         <text class="detect-count">{{lastCount}}</text>
         <text class="detect-count-unit">次 {{exerciseName}}</text>
       </view>
+      <view wx:if="{{usingLocalDemo && !cameraError}}" class="local-banner">检测服务没连上，先在本机帮你数。停下后同样记进今天。</view>
+      <view wx:if="{{connecting && !usingLocalDemo && !cameraError}}" class="local-banner local-banner--quiet">正在连接检测服务…</view>
       <view class="exercise-row exercise-row--detect">
         <view
           wx:for="{{exerciseOptions}}"
@@ -138,7 +146,8 @@
         >{{item.name}}</view>
       </view>
       <text class="detect-feedback">{{lastFeedback || statusText}}</text>
-      <text class="detect-save-hint" wx:if="{{lastCount > 0}}">停下后，这次会计进今天的训练</text>
+      <text class="detect-save-hint" wx:if="{{lastCount > 0 && !saveError}}">停下后，这次会计进今天的训练</text>
+      <text class="detect-save-error" wx:if="{{saveError}}">{{saveError}}</text>
       <button class="stop-btn" bindtap="onStopCapture">先停一下</button>
     </view>
   </block>

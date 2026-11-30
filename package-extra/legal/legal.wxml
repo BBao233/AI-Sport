@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="hero">
+    <text class="title">{{title}}</text>
+    <text class="lead">{{lead}}</text>
+    <text wx:if="{{versionText}}" class="version">{{versionText}}</text>
+  </view>
+
+  <view class="section" wx:for="{{sections}}" wx:key="title">
+    <text class="section-title">{{item.title}}</text>
+    <text class="section-desc">{{item.desc}}</text>
+  </view>
+
+  <view wx:if="{{type === 'about'}}" class="feedback-link" bindtap="goFeedback">意见反馈 ›</view>
+</view>

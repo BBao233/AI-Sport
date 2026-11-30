@@ -23,7 +23,8 @@
         "webview/webview",
         "settings/notice",
         "settings/preference",
-        "settings/feedback"
+        "settings/feedback",
+        "legal/legal"
       ]
     }
   ],

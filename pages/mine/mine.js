@@ -74,22 +74,27 @@ Page({
   },
 
   async onLoginTap() {
-    await authGate.requireLogin(this)
+    await authGate.requireLogin(this, {
+      title: '登录后看自己的训练',
+      desc: '登录后，训练、饮食和学生验证都会记在这页。',
+    })
     this.refreshPage()
   },
 
-  // 退出登录并刷新页面状态
   onLogoutTap() {
     wx.showModal({
       title: '退出登录',
-      content: '退出后点击功能时会再次弹出登录授权。',
+      content: '退出后，记训练和找搭子时会再请你登录。',
       success: (res) => {
         if (!res.confirm) return
 
         const result = auth.logout()
+        if (!result.ok) {
+          wx.showToast({ title: result.message || '退出失败', icon: 'none' })
+          return
+        }
         auth.applySessionToApp(app)
         this.refreshPage()
-
         wx.showToast({
           title: result.message || '已退出登录',
           icon: 'none',
@@ -99,32 +104,45 @@ Page({
   },
 
   onGoVerify() {
-    wx.navigateTo({ url: studentVerifyService.getVerifyPageUrl() })
+    wx.navigateTo({
+      url: studentVerifyService.getVerifyPageUrl(),
+      fail: () => wx.showToast({ title: '打不开验证页', icon: 'none' }),
+    })
   },
 
   async onGoQa() {
-    const ok = await authGate.requireLogin(this)
+    const ok = await authGate.requireLogin(this, {
+      title: '登录后问教练',
+      desc: '登录后才能把训练和饮食问题问给教练。',
+    })
     if (!ok) return
-    wx.navigateTo({ url: '/package-extra/qa/qa' })
+    wx.navigateTo({
+      url: '/package-extra/qa/qa',
+      fail: () => wx.showToast({ title: '打不开教练页', icon: 'none' }),
+    })
   },
 
-  async onGoNutrition() {
-    const ok = await authGate.requireLogin(this)
-    if (!ok) return
+  onGoNutrition() {
     wx.switchTab({ url: '/pages/ledger/ledger' })
   },
 
-  async onMenuTap(e) {
+  goLegal(e) {
+    const type = e.currentTarget.dataset.type || 'about'
+    wx.navigateTo({
+      url: `/package-extra/legal/legal?type=${type}`,
+      fail: () => wx.showToast({ title: '暂时打不开这一页', icon: 'none' }),
+    })
+  },
+
+  onMenuTap(e) {
     const type = e.currentTarget.dataset.type
-    const routes = {
+    const tabRoutes = {
       'food-record': '/pages/ledger/ledger',
       'training-record': '/pages/ledger/ledger',
     }
 
-    if (routes[type]) {
-      const ok = await authGate.requireLogin(this)
-      if (!ok) return
-      wx.switchTab({ url: routes[type] })
+    if (tabRoutes[type]) {
+      wx.switchTab({ url: tabRoutes[type] })
       return
     }
 
@@ -133,7 +151,6 @@ Page({
       return
     }
 
-    // 进入提醒设置子页
     if (type === 'notice') {
       wx.navigateTo({ url: '/package-extra/settings/notice' })
       return
@@ -147,6 +164,10 @@ Page({
     if (type === 'feedback') {
       wx.navigateTo({ url: '/package-extra/settings/feedback' })
       return
+    }
+
+    if (type === 'agreement' || type === 'privacy' || type === 'about') {
+      this.goLegal(e)
     }
   },
 })

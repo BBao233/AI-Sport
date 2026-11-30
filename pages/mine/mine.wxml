@@ -61,6 +61,7 @@
       <text class="status-label">搭子邀约</text>
     </view>
   </view>
+  <view wx:if="{{!userInfo.isLoggedIn}}" class="guest-hint">登录后，本周训练和饮食会汇总在这里。</view>
 
   <view class="section">
     <view class="section-title">这周的目标</view>
@@ -126,18 +127,34 @@
       <text>反馈与建议</text>
       <text class="setting-value">去填写 ›</text>
     </view>
+    <view class="setting-item" bindtap="onMenuTap" data-type="agreement">
+      <text>用户协议</text>
+      <text class="setting-value">›</text>
+    </view>
+    <view class="setting-item" bindtap="onMenuTap" data-type="privacy">
+      <text>隐私政策</text>
+      <text class="setting-value">›</text>
+    </view>
+    <view class="setting-item" bindtap="onMenuTap" data-type="about">
+      <text>关于</text>
+      <text class="setting-value">›</text>
+    </view>
   </view>
 
-  <view class="version-foot">版本 {{appVersion}} · {{appVersionName}}</view>
+  <view class="version-foot" bindtap="goLegal" data-type="about">版本 {{appVersion}} · {{appVersionName}}</view>
 </view>
 
 <login-modal
   show="{{showLoginModal}}"
+  title="{{loginModalTitle}}"
+  desc="{{loginModalDesc}}"
   bind:close="onLoginModalClose"
   bind:success="onLoginModalSuccess"
 />
 <student-verify-modal
   show="{{showStudentVerifyModal}}"
+  title="{{verifyModalTitle}}"
+  desc="{{verifyModalDesc}}"
   bind:close="onStudentVerifyModalClose"
   bind:confirm="onStudentVerifyModalConfirm"
 />

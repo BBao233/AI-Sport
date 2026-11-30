@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="hero">
+    <text class="title">聊之前看一眼</text>
+    <text class="desc">话题、打卡和找搭子都走这里。说清楚、别打扰别人、约练留在小程序里。</text>
+  </view>
+
+  <view class="rule-list">
+    <block wx:for="{{rules}}" wx:key="title">
+      <view class="rule-card">
+        <view class="rule-index">{{index + 1}}</view>
+        <view class="rule-copy">
+          <text class="rule-title">{{item.title}}</text>
+          <text class="rule-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="safety-panel">
+    <text class="panel-title">健康建议边界</text>
+    <text class="panel-desc">讨论经验可以，替代医生诊断不行。若存在持续疼痛、伤病、疾病或特殊体质，请优先咨询专业人士。</text>
+  </view>
+
+  <view class="action-panel">
+    <view class="action-row" bindtap="goFeedback">
+      <text>发现广告、辱骂或危险建议</text>
+      <text class="action-value">去反馈</text>
+    </view>
+    <view class="action-row" bindtap="goFeedback">
+      <text>不想再看到某位用户</text>
+      <text class="action-value">去反馈</text>
+    </view>
+    <view class="action-row" bindtap="goFeedback">
+      <text>涉及隐私或安全问题</text>
+      <text class="action-value">去反馈</text>
+    </view>
+  </view>
+</view>
