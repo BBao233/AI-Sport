@@ -16,10 +16,10 @@
 
 动作检测 WebSocket（`poseSocket`）需**单独部署** Python 姿态服务（默认 `ws://127.0.0.1:8000/ws/pose`），与本 Node 服务分开。
 
-本地只演示找搭子/组局时，可用轻量 Python 服务（同样写 `server/data/plaza-state.json`，重启可保留）：
+本地只演示找搭子/组局时，可用轻量 Python 服务（同样写 `backends/plaza/data/plaza-state.json`，重启可保留）：
 
 ```bash
-cd server
+cd backends/plaza
 npm run plaza
 # 等价于：python3 plaza_server.py
 ```
@@ -31,7 +31,7 @@ npm run plaza
 ## 一、本地开发
 
 ```bash
-cd server
+cd backends/plaza
 cp .env.example .env   # 若还没有 .env
 # 编辑 .env，填入 DEEPSEEK_API_KEY
 npm install
@@ -40,7 +40,7 @@ npm run dev
 
 浏览器访问：http://127.0.0.1:8787/health
 
-小程序端保持 `utils/runtime-config.js` 中 `ENV = 'development'`（默认），会请求：
+小程序端保持 `utils/runtime-config.overrides.js` 中 `ENV = 'development'`（默认），会请求：
 
 - `http://127.0.0.1:8787`（组局 / 马上约 / 聊天）
 - `http://127.0.0.1:8787/api/chat`
@@ -54,13 +54,15 @@ npm run dev
 
 ## 二、上线前小程序配置
 
-1. 复制配置模板：
+1. 编辑仓库已带的覆盖文件（可提交，不含密钥）：
 
 ```bash
-cp utils/runtime-config.local.example.js utils/runtime-config.local.js
+# 仓库根目录
+# 已有 utils/runtime-config.overrides.js；若误删可从 example 复制
+cp utils/runtime-config.overrides.example.js utils/runtime-config.overrides.js
 ```
 
-2. 编辑 `utils/runtime-config.local.js`（已纳入仓库，勿再使用 ai-config.local.js）：
+2. 编辑 `utils/runtime-config.overrides.js`：
 
 ```js
 module.exports = {
@@ -69,7 +71,7 @@ module.exports = {
 }
 ```
 
-3. **不要**在生产环境于小程序内配置 DeepSeek Key。生产环境 AI 只走线上 server，Key 只放在 `server/.env`。
+3. **不要**在生产环境于小程序内配置 DeepSeek Key。生产环境 AI 只走线上服务，Key 只放在 `backends/plaza/.env`。
 
 4. 重新上传小程序代码并提交审核。
 
@@ -86,7 +88,7 @@ module.exports = {
 ### 2. 上传代码并安装
 
 ```bash
-cd server
+cd backends/plaza
 npm install --production
 ```
 
@@ -207,7 +209,7 @@ server {
 
 ## 五、上线检查清单
 
-- [ ] `runtime-config.local.js` 中 `ENV` 为 `production`
+- [ ] `runtime-config.overrides.js` 中 `ENV` 为 `production`
 - [ ] `productionBase` 为真实 HTTPS 域名
 - [ ] 服务器 `.env` 已配置 `DEEPSEEK_API_KEY`
 - [ ] 正式登录：`MOCK_LOGIN=false` 且配置微信 AppID / AppSecret
