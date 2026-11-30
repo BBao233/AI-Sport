@@ -41,45 +41,39 @@ class RTMPoseProcessor:
         try:
             print(f"Initializing RTMPose model (mode: {mode}, backend: {self.backend}, device: {self.device})")
             
-            # Check if local model files exist
             models_dir = self.get_models_dir()
-            if os.path.exists(models_dir):
-                # Try to use local models
-                det_model = os.path.join(models_dir, 'yolox_nano_8xb8-300e_humanart-40f6f0d0.onnx')
-                
-                # Select different pose detection models based on mode
-                if mode == 'lightweight':
-                    pose_model = os.path.join(models_dir, 'rtmpose-t_simcc-body7_pt-body7_420e-256x192-026a1439_20230504.onnx')
-                    pose_input_size = (192, 256)
-                elif mode == 'performance':
-                    pose_model = os.path.join(models_dir, 'rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx')
-                    pose_input_size = (192, 256)
-                else:  # balanced
-                    pose_model = os.path.join(models_dir, 'rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.onnx')
-                    pose_input_size = (192, 256)
-                
-                if os.path.exists(det_model) and os.path.exists(pose_model):
-                    print(f"Using local model files ({mode} mode)")
-                    self.wholebody = Wholebody(
-                        det=det_model,
-                        det_input_size=(416, 416),
-                        pose=pose_model,
-                        pose_input_size=pose_input_size,
-                        backend=self.backend,
-                        device=self.device
-                    )
-                    print("RTMPose local model initialization successful")
-                    return
-                else:
-                    print("Local model files incomplete, using online download")
-            else:
-                print("models directory doesn't exist, using online download")
+            det_model = os.path.join(models_dir, 'yolox_nano_8xb8-300e_humanart-40f6f0d0.onnx')
+
+            if mode == 'lightweight':
+                pose_model = os.path.join(models_dir, 'rtmpose-t_simcc-body7_pt-body7_420e-256x192-026a1439_20230504.onnx')
+                pose_input_size = (192, 256)
+            elif mode == 'performance':
+                pose_model = os.path.join(models_dir, 'rtmpose-m_simcc-body7_pt-body7_420e-256x192-e48f03d0_20230504.onnx')
+                pose_input_size = (192, 256)
+            else:  # balanced
+                pose_model = os.path.join(models_dir, 'rtmpose-s_simcc-body7_pt-body7_420e-256x192-acd4a1ef_20230504.onnx')
+                pose_input_size = (192, 256)
+
+            if os.path.exists(det_model) and os.path.exists(pose_model):
+                print(f"Using local model files ({mode} mode)")
                 self.wholebody = Wholebody(
-                    mode=mode,
+                    det=det_model,
+                    det_input_size=(416, 416),
+                    pose=pose_model,
+                    pose_input_size=pose_input_size,
                     backend=self.backend,
                     device=self.device
                 )
-                print("RTMPose online model initialization successful")
+                print("RTMPose local model initialization successful")
+                return
+
+            print("Local model files missing, using online download")
+            self.wholebody = Wholebody(
+                mode=mode,
+                backend=self.backend,
+                device=self.device
+            )
+            print("RTMPose online model initialization successful")
             
         except Exception as e:
             print(f"RTMPose initialization failed: {e}")

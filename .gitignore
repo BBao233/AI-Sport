@@ -146,6 +146,13 @@ services/.venv/
 services/.env
 services/__pycache__/
 
+# Pose / ML weights (download at runtime; do not commit)
+*.onnx
+*.h5
+*.pth
+*.pt
+*.ckpt
+
 # Local merge scratch
 _merge_tmp/
 
