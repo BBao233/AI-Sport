@@ -1,6 +1,6 @@
-const localConfig = require('./runtime-config.local')
+const localConfig = require('./runtime-config.overrides')
 
-// 发布前：1) 填好 productionBase  2) 把 runtime-config.local.js 中 ENV 改为 'production'
+// 发布前：1) 填好 productionBase  2) 把 runtime-config.overrides.js 中 ENV 改为 'production'
 const ENV = localConfig.ENV || 'development'
 const PRODUCTION_BASE = localConfig.productionBase || 'https://api.your-domain.com'
 
