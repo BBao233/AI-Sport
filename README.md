@@ -14,9 +14,10 @@ tools/                           测试脚本与 HTML 预览（不进小程序�
 
 ## 克隆
 
+公开仓库，请用 **HTTPS**（未配置 GitHub SSH 公钥时，`git@github.com:` 会 `Permission denied (publickey)`）。`main` 历史已改写去掉 ONNX 和演示 GIF；旧目录不能 `git pull`，删掉后重新 clone。
+
 ```bash
 git clone https://github.com/BBao233/AI-Sport.git
-cd AI-Sport
 ```
 
 不要提交 `backends/plaza/.env`、密钥、ONNX 权重、演示 GIF、`node_modules`。姿态模型由 rtmlib 在首次运行时下载。演示动图见上游 Good-GYM，不进本仓库。
