@@ -1,7 +1,7 @@
 <view class="page">
   <view class="lead">
     <view class="lead-title">校区与频率</view>
-    <view class="lead-desc">用于找搭子与饮食估算</view>
+    <view class="lead-desc">用于招募与饮食估算</view>
   </view>
 
   <view class="card">

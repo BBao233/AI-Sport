@@ -12,7 +12,7 @@
     <view class="empty-title">这局已经找不到了</view>
     <view class="empty-desc">组局不存在或未同步</view>
     <button class="secondary-btn" hover-class="btn-hover" loading="{{activityLoading}}" bindtap="retrySync">再同步一次</button>
-    <button class="ghost-btn" hover-class="btn-hover" bindtap="goPlaza">回找搭子</button>
+    <button class="ghost-btn" hover-class="btn-hover" bindtap="goPlaza">返回招募</button>
   </view>
 </view>
 

@@ -48,7 +48,7 @@ function getStatusMeta() {
     return {
       status: record.status,
       label: '已验证',
-      desc: '可找搭子、组局',
+      desc: '可招募、组局',
       tone: 'success',
     }
   }
@@ -65,7 +65,7 @@ function getStatusMeta() {
   return {
     status: STATUS.UNVERIFIED,
     label: '未验证',
-    desc: '找搭子需学生验证',
+    desc: '招募需学生验证',
     tone: 'default',
   }
 }

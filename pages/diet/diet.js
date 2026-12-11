@@ -37,6 +37,7 @@ Page({
       kcal: 0,
       targetKcal: 0,
     },
+    todayMeals: [],
     keyword: '',
     activeCampus: 'siming',
     activeTargets: [],
@@ -128,7 +129,7 @@ Page({
 
   refreshTodaySummary() {
     if (!authService.isLoggedIn()) {
-      this.setData({ todaySummary: { kcal: 0, targetKcal: 0 } })
+      this.setData({ todaySummary: { kcal: 0, targetKcal: 0 }, todayMeals: [] })
       return
     }
 
@@ -142,7 +143,32 @@ Page({
         kcal: summary.totals.kcal,
         targetKcal: targets.kcal,
       },
+      todayMeals: (day.meals || []).map((meal) => ({
+        ...meal,
+        mealLabel: (nutritionService.MEAL_META[meal.mealKey] || nutritionService.MEAL_META.snack).label,
+      })),
     })
+  },
+
+  async removeMeal(e) {
+    const ok = await this.promptLoginToSave()
+    if (!ok) return
+
+    const { confirm } = await wx.showModal({
+      title: '删除饮食',
+      content: '确定删除这条饮食记录吗？',
+      confirmText: '删除',
+      confirmColor: '#dc2626',
+    })
+    if (!confirm) return
+
+    const saved = nutritionService.removeMealEntry(e.currentTarget.dataset.id)
+    if (!saved) {
+      wx.showToast({ title: '没删掉，请稍后再试', icon: 'none' })
+      return
+    }
+    this.refreshTodaySummary()
+    wx.showToast({ title: '已删除', icon: 'none' })
   },
 
   switchRecordMode(e) {
@@ -403,6 +429,6 @@ Page({
   },
 
   goNutrition() {
-    wx.switchTab({ url: '/pages/ledger/ledger' })
+    wx.navigateTo({ url: '/package-extra/nutrition/nutrition' })
   },
 })

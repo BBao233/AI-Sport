@@ -34,7 +34,7 @@ Page({
     wx.setStorageSync('push_partner', value)
     this.setData({ pushPartner: value })
     wx.showToast({
-      title: value ? '找搭子消息提醒已开启' : '找搭子消息提醒已关闭',
+      title: value ? '招募消息提醒已开启' : '招募消息提醒已关闭',
       icon: 'none',
     })
   },

@@ -1,7 +1,7 @@
 <view class="page">
   <view class="hero">
     <text class="title">社区规则</text>
-    <text class="desc">适用于话题、打卡与找搭子</text>
+    <text class="desc">适用于话题、打卡与招募</text>
   </view>
 
   <view class="rule-list">

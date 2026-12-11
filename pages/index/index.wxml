@@ -8,7 +8,7 @@
           <text class="profile-tag profile-tag--quiet">{{activityLabel}}</text>
         </view>
         <text class="today-hint">{{todayHint}}</text>
-        <text class="today-action" bindtap="onTodayAction">{{todayAction.text}}</text>
+        <text wx:if="{{todayAction.text}}" class="today-action" bindtap="onTodayAction">{{todayAction.text}}</text>
       </view>
       <view class="week-ring">
         <text class="week-value">{{weekDone}}/{{weekGoal}}</text>
@@ -40,10 +40,9 @@
       </view>
     </view>
 
-    <view class="viz-card" bindtap="goLedger">
+    <view class="viz-card">
       <view class="viz-head">
         <text class="section-title">本周概览</text>
-        <text class="viz-link">记录 ›</text>
       </view>
       <view class="week-chart">
         <block wx:for="{{weekCalendar}}" wx:key="label">
@@ -66,7 +65,7 @@
         </view>
         <view class="legend-item">
           <view class="legend-swatch legend-swatch--train"></view>
-          <text>训练</text>
+          <text>运动</text>
         </view>
         <view class="legend-item">
           <view class="legend-swatch legend-swatch--meal"></view>
@@ -91,30 +90,30 @@
             <text class="stat-num">{{todayMeals}}</text>
             <text class="stat-unit">餐</text>
           </view>
-          <text class="ring-caption">已记餐</text>
+          <text class="ring-caption">饮食</text>
         </view>
         <view class="ring-item">
           <view class="stat-block">
             <text class="stat-num">{{todayTrainings}}</text>
             <text class="stat-unit">次</text>
           </view>
-          <text class="ring-caption">训练</text>
+          <text class="ring-caption">运动</text>
         </view>
       </view>
     </view>
 
     <view class="shortcut-row">
       <view class="shortcut" bindtap="goLedger">
-        <view class="shortcut-icon shortcut-icon--ledger">记</view>
-        <text class="shortcut-label">记录</text>
+        <view class="shortcut-icon shortcut-icon--ledger">动</view>
+        <text class="shortcut-label">运动</text>
       </view>
       <view class="shortcut" bindtap="goDiet">
         <view class="shortcut-icon shortcut-icon--diet">食</view>
         <text class="shortcut-label">饮食</text>
       </view>
       <view class="shortcut" bindtap="goBuddy">
-        <view class="shortcut-icon shortcut-icon--buddy">搭</view>
-        <text class="shortcut-label">找搭子</text>
+        <view class="shortcut-icon shortcut-icon--buddy">招</view>
+        <text class="shortcut-label">招募</text>
       </view>
       <view class="shortcut" bindtap="goQa">
         <view class="shortcut-icon shortcut-icon--ai">问</view>

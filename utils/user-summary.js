@@ -38,22 +38,28 @@ const WEEK_LABELS = ['日', '一', '二', '三', '四', '五', '六']
 
 function getWeekCalendar() {
   const now = new Date()
+  const weekday = now.getDay()
+  const mondayOffset = weekday === 0 ? -6 : 1 - weekday
+  const monday = new Date(now)
+  monday.setDate(now.getDate() + mondayOffset)
+  const todayKey = nutritionService.getDateKey(now)
   const days = []
   let maxKcal = 1
 
-  for (let i = 6; i >= 0; i -= 1) {
-    const date = new Date(now)
-    date.setDate(now.getDate() - i)
+  for (let i = 0; i < 7; i += 1) {
+    const date = new Date(monday)
+    date.setDate(monday.getDate() + i)
     const dateKey = nutritionService.getDateKey(date)
     const day = nutritionService.getDay(dateKey)
     const kcal = day.meals.reduce((sum, meal) => sum + (Number(meal.kcal) || 0), 0)
     if (kcal > maxKcal) maxKcal = kcal
+    const isToday = dateKey === todayKey
     days.push({
-      label: i === 0 ? '今' : WEEK_LABELS[date.getDay()],
+      label: isToday ? '今' : WEEK_LABELS[date.getDay()],
       meals: day.meals.length,
       trainings: day.trainings.length,
       kcal: Math.round(kcal),
-      isToday: i === 0,
+      isToday,
     })
   }
 
@@ -77,7 +83,7 @@ function buildTodayAction(weekDone, weekGoal, todayMeals, todayTrainings) {
   const left = Math.max(weekGoal - weekDone, 0)
   if (!todayMeals) return { text: '记饮食', action: 'diet' }
   if (!todayTrainings && left) return { text: '去训练', action: 'train' }
-  return { text: '查看记录', action: 'ledger' }
+  return { text: '', action: '' }
 }
 
 function getHomeSummary() {

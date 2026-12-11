@@ -1,7 +1,7 @@
 <view class="page">
   <view class="hero">
     <view>
-      <text class="title">今天的营养和训练</text>
+      <text class="title">今日饮食</text>
       <text class="subtitle">{{today}} · {{targets.goalLabel}}</text>
     </view>
     <view class="hero-kcal">
@@ -145,63 +145,10 @@
         <view class="checkin-chip {{day.checkin === item.key ? 'checkin-chip--active' : ''}}" data-key="{{item.key}}" bindtap="onCheckinTap">{{item.label}}</view>
       </block>
     </view>
-    <textarea class="reflection" maxlength="240" placeholder="写一句：今天哪餐最稳？哪次想改？训练感受如何？" value="{{day.reflection}}" bindinput="onReflectionInput" />
+    <textarea class="reflection" maxlength="240" placeholder="今天哪一餐最合适，下一餐想怎么调" value="{{day.reflection}}" bindinput="onReflectionInput" />
     <button class="secondary-btn" bindtap="saveReflection">保存今天反思</button>
   </view>
 
-  <view class="section training-section">
-    <view class="panel-head">
-      <text class="panel-title">训练组登记</text>
-      <text class="quiet">{{day.trainings.length || 0}} 条</text>
-    </view>
-    <view class="kind-switch">
-      <view
-        class="kind-chip {{trainingForm.kind === 'strength' ? 'kind-chip--active' : ''}}"
-        data-kind="strength"
-        bindtap="onTrainingKindChange"
-      >力量</view>
-      <view
-        class="kind-chip {{trainingForm.kind === 'cardio' ? 'kind-chip--active' : ''}}"
-        data-kind="cardio"
-        bindtap="onTrainingKindChange"
-      >有氧</view>
-    </view>
-    <input
-      class="wide-input"
-      placeholder="{{trainingForm.kind === 'cardio' ? '例如：夜跑、骑行' : '动作，如 深蹲'}}"
-      value="{{trainingForm.name}}"
-      data-field="name"
-      bindinput="onTrainingInput"
-    />
-    <view class="macro-form training-form" wx:if="{{trainingForm.kind === 'strength'}}">
-      <input class="mini-input" type="number" placeholder="组" value="{{trainingForm.sets}}" data-field="sets" bindinput="onTrainingInput" />
-      <input class="mini-input" type="number" placeholder="次数" value="{{trainingForm.reps}}" data-field="reps" bindinput="onTrainingInput" />
-      <input class="mini-input" type="digit" placeholder="重量kg" value="{{trainingForm.load}}" data-field="load" bindinput="onTrainingInput" />
-      <input class="mini-input" type="number" placeholder="分钟" value="{{trainingForm.minutes}}" data-field="minutes" bindinput="onTrainingInput" />
-    </view>
-    <input
-      wx:else
-      class="wide-input"
-      type="number"
-      placeholder="时长（分钟）"
-      value="{{trainingForm.minutes}}"
-      data-field="minutes"
-      bindinput="onTrainingInput"
-    />
-    <button class="secondary-btn" bindtap="addTraining">加入训练</button>
-    <block wx:for="{{day.trainings}}" wx:key="id" wx:for-item="training">
-      <view class="record-row training-row">
-        <view class="record-copy">
-          <view class="record-title">
-            <text class="record-meal" wx:if="{{training.kindLabel}}">{{training.kindLabel}}</text>
-            <text class="record-name">{{training.name}}</text>
-          </view>
-          <text class="record-meta">{{training.metaText}}</text>
-        </view>
-        <text class="remove" data-id="{{training.id}}" bindtap="removeTraining">删除</text>
-      </view>
-    </block>
-  </view>
 </view>
 
 <login-modal

@@ -75,7 +75,7 @@ Page({
     const ok = await authGate.requireLogin(this)
     if (!ok) {
       wx.navigateBack({
-        fail: () => wx.switchTab({ url: '/pages/ledger/ledger' }),
+        fail: () => wx.switchTab({ url: '/pages/diet/diet' }),
       })
       return
     }

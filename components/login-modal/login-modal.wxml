@@ -2,7 +2,7 @@
   <view class="sheet" catchtap="noop">
     <view class="mark">登</view>
     <view class="title">{{title || '登录'}}</view>
-    <view class="desc">{{desc || '登录后可记录训练、饮食，并使用找搭子。'}}</view>
+    <view class="desc">{{desc || '登录后可记录运动、饮食，并使用招募。'}}</view>
     <view wx:if="{{loginError}}" class="error">{{loginError}}</view>
     <button
       class="primary-btn"

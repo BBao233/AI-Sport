@@ -92,6 +92,50 @@ page {
   font-size: 24rpx;
 }
 
+.today-meals {
+  margin-bottom: 20rpx;
+  padding: 8rpx 24rpx;
+  background: #fff;
+  border: 1rpx solid #ebe8e2;
+  border-radius: 24rpx;
+}
+
+.today-meal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0eeea;
+}
+
+.today-meal:last-child {
+  border-bottom: none;
+}
+
+.today-meal-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.today-meal-name {
+  color: #2c2a26;
+  font-size: 28rpx;
+}
+
+.today-meal-meta {
+  margin-top: 4rpx;
+  color: #8a857c;
+  font-size: 22rpx;
+}
+
+.today-meal-remove {
+  flex-shrink: 0;
+  color: #b45309;
+  font-size: 24rpx;
+}
+
 .mode-tabs {
   display: flex;
   gap: 12rpx;

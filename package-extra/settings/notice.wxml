@@ -16,7 +16,7 @@
     <view class="push-row">
       <view class="push-left">
         <view class="push-mark">约</view>
-        <text class="push-label">找搭子消息提醒</text>
+        <text class="push-label">招募消息提醒</text>
       </view>
       <switch checked="{{pushPartner}}" bindchange="onPushPartnerChange" color="#2c7a6b" />
     </view>

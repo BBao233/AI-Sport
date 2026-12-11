@@ -42,7 +42,7 @@
     "list": [
       {
         "pagePath": "pages/ledger/ledger",
-        "text": "记录",
+        "text": "运动",
         "iconPath": "assets/tabbar/ledger.png",
         "selectedIconPath": "assets/tabbar/ledger-active.png"
       },
@@ -60,7 +60,7 @@
       },
       {
         "pagePath": "pages/community/community",
-        "text": "找搭子",
+        "text": "招募",
         "iconPath": "assets/tabbar/community.png",
         "selectedIconPath": "assets/tabbar/community-active.png"
       },

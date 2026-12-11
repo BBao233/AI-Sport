@@ -4,7 +4,7 @@
       <view class="room-empty-mark">失</view>
       <view class="room-empty-title">房间信息丢失</view>
       <view class="room-empty-desc">会话已失效，请返回重新匹配或进入组局</view>
-      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
+      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回招募</button>
     </view>
   </block>
 
@@ -78,7 +78,7 @@
         bindtap="onLeaveGroupTap"
       >退出组局</button>
       <button class="topic-btn" hover-class="btn-hover" bindtap="goDailyTopic">聊聊今日话题</button>
-      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回找搭子</button>
+      <button class="back-btn" hover-class="btn-hover" bindtap="goBack">返回招募</button>
     </view>
   </block>
 </view>

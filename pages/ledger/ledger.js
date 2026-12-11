@@ -41,20 +41,7 @@ Page({
     weekCalendar: [],
     targetLabel: '维持',
     trainingForm: { ...EMPTY_TRAINING_FORM },
-    checkinChoices: [
-      { key: 'fresh', label: '挺好' },
-      { key: 'steady', label: '还行' },
-      { key: 'hungry', label: '有点饿' },
-      { key: 'tired', label: '有点累' },
-    ],
-    quickTrainings: [
-      { key: 'squat', kind: 'strength', name: '深蹲', sets: 3, reps: 12, minutes: 0 },
-      { key: 'pushup', kind: 'strength', name: '俯卧撑', sets: 3, reps: 10, minutes: 0 },
-      { key: 'run', kind: 'cardio', name: '跑步', sets: 0, reps: 0, minutes: 20 },
-      { key: 'walk', kind: 'cardio', name: '散步', sets: 0, reps: 0, minutes: 30 },
-    ],
     busySaving: false,
-    savingQuickKey: '',
     fieldErrors: {},
     trainingSubmitDisabled: true,
   },
@@ -79,7 +66,7 @@ Page({
   promptLoginToRecord(copy) {
     return authGate.requireLogin(this, copy || {
       title: '登录后记录',
-      desc: '登录后可保存今日训练与打卡。',
+      desc: '登录后可保存今日运动。',
     })
   },
 
@@ -87,31 +74,8 @@ Page({
     if (this.data.isLoggedIn) return
     await this.promptLoginToRecord({
       title: '登录后记录',
-      desc: '登录后可保存今日训练与打卡。',
+      desc: '登录后可保存今日运动。',
     })
-  },
-
-  goDiet() {
-    wx.switchTab({ url: '/pages/diet/diet' })
-  },
-
-  goManualDiet() {
-    try {
-      wx.setStorageSync('diet-record-mode', 'manual')
-    } catch (err) {
-      wx.showToast({ title: '没切过去，请稍后再试', icon: 'none' })
-      return
-    }
-    wx.switchTab({ url: '/pages/diet/diet' })
-  },
-
-  async goNutritionSettings() {
-    const ok = await authGate.requireLogin(this, {
-      title: '登录后修改',
-      desc: '登录后可保存营养目标。',
-    })
-    if (!ok) return
-    wx.navigateTo({ url: '/package-extra/nutrition/nutrition' })
   },
 
   onTrainingKindChange(e) {
@@ -157,53 +121,6 @@ Page({
     })
   },
 
-  async onCheckinTap(e) {
-    const key = e.currentTarget.dataset.key
-    if (!key || key === this.data.day.checkin) return
-
-    const ok = await this.promptLoginToRecord({
-      title: '登录后打卡',
-      desc: '登录后可保存今日状态。',
-    })
-    if (!ok) return
-
-    const saved = nutritionService.saveReflection(this.data.day.reflection || '', key, this.data.today)
-    if (!saved) {
-      wx.showToast({ title: '这次没记下', icon: 'none' })
-      return
-    }
-    this.refreshLedger()
-  },
-
-  async onQuickTraining(e) {
-    if (this.data.busySaving || this.data.savingQuickKey) return
-
-    const ok = await this.promptLoginToRecord()
-    if (!ok) return
-
-    const key = e.currentTarget.dataset.key
-    const item = (this.data.quickTrainings || []).find((entry) => entry.key === key)
-    if (!item) return
-
-    this.setData({ savingQuickKey: key, busySaving: true })
-    const saved = nutritionService.addTrainingEntry({
-      kind: item.kind,
-      name: item.name,
-      sets: item.sets,
-      reps: item.reps,
-      load: 0,
-      minutes: item.minutes,
-    })
-    this.setData({ savingQuickKey: '', busySaving: false })
-    if (!saved) {
-      wx.showToast({ title: '这次没记上', icon: 'none' })
-      return
-    }
-    this.refreshLedger()
-    const detail = item.kind === 'cardio' ? `${item.minutes} 分钟` : `${item.sets} 组`
-    wx.showToast({ title: `已记下${item.name} ${detail}`, icon: 'none' })
-  },
-
   async addTraining() {
     if (this.data.busySaving) return
 
@@ -236,43 +153,19 @@ Page({
       trainingSubmitDisabled: true,
     })
     this.refreshLedger()
-    wx.showToast({ title: '训练已记录', icon: 'none' })
-  },
-
-  async removeMeal(e) {
-    const ok = await this.promptLoginToRecord({
-      title: '登录后修改',
-      desc: '登录后可删除饮食记录。',
-    })
-    if (!ok) return
-
-    const { confirm } = await wx.showModal({
-      title: '删除饮食记录',
-      content: '确定删除这条饮食记录吗？',
-      confirmText: '删除',
-      confirmColor: '#dc2626',
-    })
-    if (!confirm) return
-
-    const saved = nutritionService.removeMealEntry(e.currentTarget.dataset.id, this.data.today)
-    if (!saved) {
-      wx.showToast({ title: '没删掉，请稍后再试', icon: 'none' })
-      return
-    }
-    this.refreshLedger()
-    wx.showToast({ title: '已删除', icon: 'none' })
+    wx.showToast({ title: '已记入今日运动', icon: 'none' })
   },
 
   async removeTraining(e) {
     const ok = await this.promptLoginToRecord({
       title: '登录后修改',
-      desc: '登录后可删除训练记录。',
+      desc: '登录后可删除运动记录。',
     })
     if (!ok) return
 
     const { confirm } = await wx.showModal({
-      title: '删除训练记录',
-      content: '确定删除这条训练记录吗？',
+      title: '删除运动记录',
+      content: '确定删除这条运动记录吗？',
       confirmText: '删除',
       confirmColor: '#dc2626',
     })

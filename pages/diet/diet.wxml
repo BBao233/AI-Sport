@@ -18,6 +18,16 @@
       <text class="today-label">登录后记入今日</text>
     </view>
 
+    <view wx:if="{{todayMeals.length}}" class="today-meals">
+      <view wx:for="{{todayMeals}}" wx:key="id" class="today-meal">
+        <view class="today-meal-copy">
+          <text class="today-meal-name">{{item.mealLabel}} {{item.name}}</text>
+          <text class="today-meal-meta">{{item.kcal}} kcal</text>
+        </view>
+        <text class="today-meal-remove" data-id="{{item.id}}" catchtap="removeMeal">删除</text>
+      </view>
+    </view>
+
     <view class="mode-tabs">
       <view
         class="mode-tab {{recordMode === 'campus' ? 'mode-tab--active' : ''}}"

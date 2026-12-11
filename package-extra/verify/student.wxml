@@ -7,7 +7,7 @@
 
   <view class="card">
     <view class="card-title">隐私承诺</view>
-    <view class="promise-item">仅用于确认在校学生身份，解锁找搭子功能</view>
+    <view class="promise-item">仅用于确认在校学生身份，解锁招募</view>
     <view class="promise-item">验证材料不会公开展示，也不会用于其他商业用途</view>
     <view class="promise-item">这是一次性验证，通过后长期有效</view>
   </view>
@@ -18,8 +18,8 @@
   <view wx:if="{{status === 'verified'}}" class="card success-card">
     <view class="success-icon">✓</view>
     <view class="success-title">验证成功</view>
-    <view class="success-desc">已通过，可找搭子、组局</view>
-    <button class="primary-btn success-action" bindtap="goCommunity" hover-class="btn-hover">去找搭子</button>
+    <view class="success-desc">已通过，可招募、组局</view>
+    <button class="primary-btn success-action" bindtap="goCommunity" hover-class="btn-hover">去招募</button>
     <button class="unbind-btn" bindtap="onUnbindTap" hover-class="unbind-btn--hover">解除绑定</button>
   </view>
 

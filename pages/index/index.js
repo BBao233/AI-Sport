@@ -47,7 +47,7 @@ Page({
     proteinProgress: 0,
     weekCalendar: [],
     todayHint: '',
-    todayAction: { text: '去记一餐', action: 'diet' },
+    todayAction: { text: '记饮食', action: 'diet' },
     exerciseOptions: [
       { key: 'squat', name: '深蹲' },
       { key: 'pushup', name: '俯卧撑' },
@@ -271,7 +271,7 @@ Page({
   },
 
   goNutrition() {
-    wx.switchTab({ url: '/pages/ledger/ledger' })
+    wx.switchTab({ url: '/pages/diet/diet' })
   },
 
   goLedger() {

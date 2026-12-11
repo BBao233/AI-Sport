@@ -50,7 +50,7 @@
   <view class="status-panel">
     <view class="status-item">
       <text class="status-value">{{weekTraining}}</text>
-      <text class="status-label">本周训练</text>
+      <text class="status-label">本周运动</text>
     </view>
     <view class="status-item">
       <text class="status-value">{{mealRecords}}</text>
@@ -58,7 +58,7 @@
     </view>
     <view class="status-item">
       <text class="status-value">{{buddyInvites}}</text>
-      <text class="status-label">搭子邀约</text>
+      <text class="status-label">招募</text>
     </view>
   </view>
   <view wx:if="{{!userInfo.isLoggedIn}}" class="guest-hint">登录后可查看</view>
@@ -72,44 +72,6 @@
       </view>
       <view class="goal-progress">
         <text class="goal-progress-value">{{goalProgress}}%</text>
-      </view>
-    </view>
-  </view>
-
-  <view class="section">
-    <view class="section-title">常用</view>
-    <view class="menu-list">
-      <view class="menu-row" bindtap="onGoQa">
-        <view class="menu-mark">问</view>
-        <view class="menu-copy">
-          <text class="menu-title">运动教练</text>
-          <text class="menu-desc">训练 · 饮食 · 动作</text>
-        </view>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-row" bindtap="onGoNutrition">
-        <view class="menu-mark">吃</view>
-        <view class="menu-copy">
-          <text class="menu-title">饮食记录</text>
-          <text class="menu-desc">今日饮食</text>
-        </view>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-row" bindtap="onMenuTap" data-type="training-record">
-        <view class="menu-mark">练</view>
-        <view class="menu-copy">
-          <text class="menu-title">训练记录</text>
-          <text class="menu-desc">本周训练</text>
-        </view>
-        <text class="menu-arrow">›</text>
-      </view>
-      <view class="menu-row" bindtap="onMenuTap" data-type="student-verify">
-        <view class="menu-mark">证</view>
-        <view class="menu-copy">
-          <text class="menu-title">学生验证</text>
-          <text class="menu-desc">验证后可找搭子</text>
-        </view>
-        <text class="menu-arrow">›</text>
       </view>
     </view>
   </view>

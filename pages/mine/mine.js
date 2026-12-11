@@ -84,7 +84,7 @@ Page({
   onLogoutTap() {
     wx.showModal({
       title: '退出登录',
-      content: '退出后，记录与找搭子需重新登录。',
+      content: '退出后，运动与招募需重新登录。',
       success: (res) => {
         if (!res.confirm) return
 
@@ -123,7 +123,7 @@ Page({
   },
 
   onGoNutrition() {
-    wx.switchTab({ url: '/pages/ledger/ledger' })
+    wx.switchTab({ url: '/pages/diet/diet' })
   },
 
   goLegal(e) {
@@ -137,7 +137,7 @@ Page({
   onMenuTap(e) {
     const type = e.currentTarget.dataset.type
     const tabRoutes = {
-      'food-record': '/pages/ledger/ledger',
+      'food-record': '/pages/diet/diet',
       'training-record': '/pages/ledger/ledger',
     }
 
